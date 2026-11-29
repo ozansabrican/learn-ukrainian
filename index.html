@@ -222,6 +222,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
 .conj-verb span { color: #4a6275; font-weight: 500; font-size: 0.85rem; margin-left: 6px; }
 .conj-opt { font-size: 1.25rem; font-weight: 700; }
 #conj-fb-sub { white-space: pre-line; line-height: 1.6; }
+#letters-fb-sub, #words-fb-sub, #sentences-fb-sub, #nouns-fb-sub, #gverbs-fb-sub, #gnouns-fb-sub { white-space: pre-line; }
 #tconj-fb-sub { white-space: pre-line; line-height: 1.6; }
 .conj-tense.aorist { color: #e0565b; background: rgba(224,86,91,0.1); border: 1px solid rgba(224,86,91,0.35); }
 @media (max-width: 440px) { .tabs .tab-btn { font-size: 0.74rem; padding-left: 2px; padding-right: 2px; } }
@@ -312,6 +313,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="letters-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="letters-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="letters-idk" onclick="dontKnow('letters')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="letters-fb-msg"></div>
       <div class="feedback-sub" id="letters-fb-sub"></div>
@@ -336,6 +338,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="words-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="words-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="words-idk" onclick="dontKnow('words')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="words-fb-msg"></div>
       <div class="feedback-sub" id="words-fb-sub"></div>
@@ -360,6 +363,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="conj-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="conj-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="conj-idk" onclick="dontKnow('conj')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="conj-fb-msg"></div>
       <div class="feedback-sub" id="conj-fb-sub"></div>
@@ -385,6 +389,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="sentences-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="sentences-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="sentences-idk" onclick="dontKnow('sentences')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="sentences-fb-msg"></div>
       <div class="feedback-sub" id="sentences-fb-sub"></div>
@@ -409,6 +414,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="nouns-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="nouns-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="nouns-idk" onclick="dontKnow('nouns')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="nouns-fb-msg"></div>
       <div class="feedback-sub" id="nouns-fb-sub"></div>
@@ -458,6 +464,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="gverbs-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="gverbs-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="gverbs-idk" onclick="dontKnow('gverbs')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="gverbs-fb-msg"></div>
       <div class="feedback-sub" id="gverbs-fb-sub"></div>
@@ -482,6 +489,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
       <div class="pts-text" id="gnouns-pts-text">0 / 10 pts</div>
     </div>
     <div class="options-grid" id="gnouns-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="gnouns-idk" onclick="dontKnow('gnouns')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
     <div class="feedback-row">
       <div class="feedback-msg" id="gnouns-fb-msg"></div>
       <div class="feedback-sub" id="gnouns-fb-sub"></div>
@@ -2650,6 +2658,7 @@ function pickNextNoun() {
 ══════════════════════════════════════════ */
 function renderLetterQuestion() {
   letterAnswered = false;
+  showIdk('letters', true);
   letterCurrent  = pickNextLetter();
   if (letterCurrent === null) { showCompletion('letters'); return; }
 
@@ -2684,6 +2693,7 @@ function renderLetterQuestion() {
 function handleLetterAnswer(chosenIdx) {
   if (letterAnswered) return;
   letterAnswered = true;
+  showIdk('letters', false);
 
   var correct  = (chosenIdx === letterCurrent);
   var prevPts  = letterPts[letterCurrent];
@@ -2716,6 +2726,105 @@ function handleLetterAnswer(chosenIdx) {
 }
 
 /* ══════════════════════════════════════════
+   "I DON'T KNOW" — Ukrainian and German quizzes
+   (Turkish has its own, with example sentences: trDontKnow.)
+   Shows the answer instead of a guess: no points gained or lost, no
+   auto-advance, and the item comes back 3 questions later.
+══════════════════════════════════════════ */
+var IDK_RETURN_AFTER = 3;
+var UA_IDK = {
+  letters: {
+    st: function() { return { answered: letterAnswered, current: letterCurrent }; },
+    lock: function() { letterAnswered = true; },
+    queue: function(q) { if (q) letterQueue = q; return letterQueue; },
+    attr: 'data-vi',
+    text: function(i) { var it = LETTERS[i]; return it.show + ' = ' + it.pron + ' (' + it.desc + ')\n' + it.ex + ' = ' + it.exEng; }
+  },
+  words: {
+    st: function() { return { answered: wordsAnswered, current: wordsCurrent }; },
+    lock: function() { wordsAnswered = true; },
+    queue: function(q) { if (q) wordsQueue = q; return wordsQueue; },
+    attr: 'data-idx',
+    text: function(i) { var it = VOCAB[i]; return it.ukr + ' = ' + it.eng + (it.pron ? '\n' + it.pron : ''); }
+  },
+  sentences: {
+    st: function() { return { answered: sentencesAnswered, current: sentencesCurrent }; },
+    lock: function() { sentencesAnswered = true; },
+    queue: function(q) { if (q) sentencesQueue = q; return sentencesQueue; },
+    attr: 'data-idx',
+    text: function(i) { var it = VOCAB[i]; return it.ukr + ' = ' + it.eng + (it.pron ? '\n' + it.pron : ''); }
+  },
+  nouns: {
+    st: function() { return { answered: nounsAnswered, current: nounsCurrent }; },
+    lock: function() { nounsAnswered = true; },
+    queue: function(q) { if (q) nounsQueue = q; return nounsQueue; },
+    attr: 'data-idx',
+    text: function(i) { var it = NOUNS[i]; return it.ukr + ' = ' + it.eng + (it.pron ? '\n' + it.pron : ''); }
+  },
+  gverbs: {
+    st: function() { return { answered: gverbsAnswered, current: gverbsCurrent }; },
+    lock: function() { gverbsAnswered = true; },
+    queue: function(q) { if (q) gverbsQueue = q; return gverbsQueue; },
+    attr: 'data-idx',
+    text: function(i) { var it = DE_VERBS[i]; return it.de + ' = ' + it.eng; }
+  },
+  gnouns: {
+    st: function() { return { answered: gnounsAnswered, current: gnounsCurrent }; },
+    lock: function() { gnounsAnswered = true; },
+    queue: function(q) { if (q) gnounsQueue = q; return gnounsQueue; },
+    attr: 'data-idx',
+    text: function(i) { var it = DE_NOUNS[i]; return it.art + ' ' + it.de + ' = ' + it.eng + '\n' + pluralText(it); }
+  },
+  conj: {
+    st: function() { return { answered: conjAnswered, current: conjCurrent }; },
+    lock: function() { conjAnswered = true; },
+    queue: function(q) { if (q) conjQueue = q; return conjQueue; },
+    attr: 'data-form',
+    text: function(i) { return conjQ.pronoun.ua + ' ' + conjQ.correct + '\n' + conjTableText(CONJ[i], conjQ.tense); }
+  }
+};
+
+function showIdk(mode, show) {
+  var b = document.getElementById(mode + '-idk');
+  if (b) b.className = 'idk-btn' + (show ? '' : ' hidden');
+}
+/* button / D key, every language */
+function dontKnow(mode) {
+  if (trState[mode]) { trDontKnow(mode); return; }
+  var cfg = UA_IDK[mode];
+  if (!cfg) return;
+  var st = cfg.st();
+  if (st.answered || st.current === null) return;
+  cfg.lock();
+  showIdk(mode, false);
+
+  var want = mode === 'conj' ? conjQ.correct : String(st.current);
+  document.querySelectorAll('#' + mode + '-options .opt-btn').forEach(function(b) {
+    b.classList.add('locked');
+    if (b.getAttribute(cfg.attr) === want) b.classList.add('correct');
+  });
+  if (mode === 'conj') {
+    var blank = document.querySelector('#conj-prompt .blank');
+    if (blank) blank.textContent = conjQ.correct;
+    conjInputLock('conj');
+  }
+  if (document.getElementById(mode + '-pron-reveal')) revealPron(mode);
+
+  var msg = document.getElementById(mode + '-fb-msg');
+  msg.textContent = 'Here it is — no points lost';
+  msg.className = 'feedback-msg show idk';
+  var sub = document.getElementById(mode + '-fb-sub');
+  sub.textContent = cfg.text(st.current);
+  sub.className = 'feedback-sub show';
+
+  /* bring it back soon */
+  var q = cfg.queue().filter(function(i) { return i !== st.current; });
+  q.splice(Math.min(IDK_RETURN_AFTER, q.length), 0, st.current);
+  cfg.queue(q);
+  document.getElementById(mode + '-next').className = 'next-btn show';
+}
+
+/* ══════════════════════════════════════════
    SHARED VOCAB HELPER
 ══════════════════════════════════════════ */
 function revealPron(mode) {
@@ -2730,6 +2839,7 @@ function revealPron(mode) {
 ══════════════════════════════════════════ */
 function renderWordsQuestion() {
   wordsAnswered = false;
+  showIdk('words', true);
   wordsCurrent  = pickNextWord();
   if (wordsCurrent === null) { showCompletion('words'); return; }
 
@@ -2768,6 +2878,7 @@ function renderWordsQuestion() {
 function handleWordsAnswer(chosenIdx) {
   if (wordsAnswered) return;
   wordsAnswered = true;
+  showIdk('words', false);
 
   var correct = (chosenIdx === wordsCurrent);
   var prevPts = vocabPts[wordsCurrent];
@@ -2899,6 +3010,7 @@ function buildConjQuestion(item) {
 
 function renderConjQuestion() {
   conjAnswered = false;
+  showIdk('conj', true);
   conjCurrent  = pickNextConj();
   if (conjCurrent === null) {
     var left = CONJ.filter(function(_, i) { return conjPts[i] < MAX_PTS; }).length;
@@ -2954,6 +3066,7 @@ function conjTableText(item, tense) {
 function handleConjAnswer(chosen) {
   if (conjAnswered) return;
   conjAnswered = true;
+  showIdk('conj', false);
 
   var correct = (chosen === conjQ.correct);
   var prevPts = conjPts[conjCurrent];
@@ -3466,6 +3579,7 @@ function updateTrProgressCounts() {
 ══════════════════════════════════════════ */
 function renderSentencesQuestion() {
   sentencesAnswered = false;
+  showIdk('sentences', true);
   sentencesCurrent  = pickNextSentence();
   if (sentencesCurrent === null) { showCompletion('sentences'); return; }
 
@@ -3504,6 +3618,7 @@ function renderSentencesQuestion() {
 function handleSentencesAnswer(chosenIdx) {
   if (sentencesAnswered) return;
   sentencesAnswered = true;
+  showIdk('sentences', false);
 
   var correct = (chosenIdx === sentencesCurrent);
   var prevPts = vocabPts[sentencesCurrent];
@@ -3543,6 +3658,7 @@ function handleSentencesAnswer(chosenIdx) {
 ══════════════════════════════════════════ */
 function renderNounsQuestion() {
   nounsAnswered = false;
+  showIdk('nouns', true);
   nounsCurrent  = pickNextNoun();
   if (nounsCurrent === null) { showCompletion('nouns'); return; }
 
@@ -3583,6 +3699,7 @@ function renderNounsQuestion() {
 function handleNounsAnswer(chosenIdx) {
   if (nounsAnswered) return;
   nounsAnswered = true;
+  showIdk('nouns', false);
 
   var correct = (chosenIdx === nounsCurrent);
   var prevPts = nounPts[nounsCurrent];
@@ -3634,6 +3751,7 @@ function pickNextGVerb() {
 
 function renderGVerbsQuestion() {
   gverbsAnswered = false;
+  showIdk('gverbs', true);
   gverbsCurrent  = pickNextGVerb();
   if (gverbsCurrent === null) { showCompletion('gverbs'); return; }
 
@@ -3667,6 +3785,7 @@ function renderGVerbsQuestion() {
 function handleGVerbsAnswer(chosenIdx) {
   if (gverbsAnswered) return;
   gverbsAnswered = true;
+  showIdk('gverbs', false);
 
   var correct = (chosenIdx === gverbsCurrent);
   var prevPts = gVerbPts[gverbsCurrent];
@@ -3722,6 +3841,7 @@ function pluralText(item) {
 
 function renderGNounsQuestion() {
   gnounsAnswered = false;
+  showIdk('gnouns', true);
   gnounsCurrent  = pickNextGNoun();
   if (gnounsCurrent === null) { showCompletion('gnouns'); return; }
 
@@ -3760,6 +3880,7 @@ function renderGNounsQuestion() {
 function handleGNounsAnswer(chosenIdx) {
   if (gnounsAnswered) return;
   gnounsAnswered = true;
+  showIdk('gnouns', false);
 
   var correct = (chosenIdx === gnounsCurrent);
   var prevPts = gNounPts[gnounsCurrent];
@@ -4870,9 +4991,9 @@ document.addEventListener('keydown', function(e) {
     trToggleExample(tab);
     return;
   }
-  if (!answered && e.code === 'KeyD' && trState[tab]) {
+  if (!answered && e.code === 'KeyD' && (trState[tab] || UA_IDK[tab])) {
     e.preventDefault();
-    trDontKnow(tab);
+    dontKnow(tab);
     return;
   }
   if (!answered) {
