@@ -9,6 +9,7 @@ import { withKeys } from '../src/keyed.js';
 import { extractArray, readDecksFromHtml } from '../src/source.js';
 import { FileKV } from '../src/store/file-kv.js';
 import { MemoryKV, type KV } from '../src/store/kv.js';
+import { ListStore } from '../src/store/list-store.js';
 import { ProgressStore } from '../src/store/progress-store.js';
 import { CustomWordsStore } from '../src/words.js';
 
@@ -40,6 +41,7 @@ describe('API', () => {
     const kv = new MemoryKV();
     app = await buildApp({
       store: new ProgressStore(kv),
+      lists: new ListStore(kv),
       words: new CustomWordsStore(kv, decks),
       decks,
       adminPassword: 'secret-pw',
@@ -94,6 +96,36 @@ describe('API', () => {
     }
     assert.equal((await app.inject(url)).statusCode, 404, 'a rejected write must not create the profile');
   });
+
+  test('profile word lists: empty by default, replaced on PUT, validated', async () => {
+    const url = '/api/profiles/ozan/lists';
+    const empty = (await app.inject(url)).json();
+    assert.deepEqual(empty, { profileId: 'ozan', updatedAt: null, lists: {} });
+
+    const lists = {
+      tr_verbs: { hidden: ['olmak', 'gitmek'], added: [{ tr: 'taşınmak', eng: 'to move house' }] },
+      tr_nouns: { hidden: [], added: [{ tr: 'kira', eng: 'rent', ex: 'Kirayı öderim.', exEng: 'I pay the rent.' }] },
+    };
+    const put = await app.inject({ method: 'PUT', url, payload: lists });
+    assert.equal(put.statusCode, 200);
+    assert.ok(put.json().updatedAt);
+    assert.deepEqual((await app.inject(url)).json().lists, lists);
+
+    // replaced as a whole
+    await app.inject({ method: 'PUT', url, payload: { tr_verbs: { hidden: [], added: [] } } });
+    assert.deepEqual((await app.inject(url)).json().lists, { tr_verbs: { hidden: [], added: [] } });
+
+    for (const bad of [
+      { de_verbs: { hidden: [], added: [] } },
+      { tr_verbs: { hidden: [] } },
+      { tr_verbs: { hidden: [], added: [{ tr: 'x' }] } },
+      { tr_verbs: { hidden: ['<b>'], added: [] } },
+      { tr_verbs: { hidden: [], added: [{ tr: 'a', eng: 'b', extra: 1 }] } },
+    ]) {
+      assert.equal((await app.inject({ method: 'PUT', url, payload: bad })).statusCode, 400, JSON.stringify(bad));
+    }
+    assert.equal((await app.inject('/api/profiles/Bad%20Name/lists')).statusCode, 400);
+  });
 });
 
 /** Two devices writing at the same moment must not lose each other's changes. */
@@ -137,6 +169,7 @@ describe('custom words + admin', () => {
     const kv = new MemoryKV();
     app = await buildApp({
       store: new ProgressStore(kv),
+      lists: new ListStore(kv),
       words: new CustomWordsStore(kv, decks),
       decks,
       adminPassword: 'secret-pw',
@@ -242,7 +275,7 @@ describe('custom words + admin', () => {
 
   test('admin disabled without a password', async () => {
     const kv = new MemoryKV();
-    const noAdmin = await buildApp({ store: new ProgressStore(kv), words: new CustomWordsStore(kv, decks), decks });
+    const noAdmin = await buildApp({ store: new ProgressStore(kv), lists: new ListStore(kv), words: new CustomWordsStore(kv, decks), decks });
     assert.equal((await noAdmin.inject({ url: '/api/admin/check', headers: auth })).statusCode, 503);
     await noAdmin.close();
   });

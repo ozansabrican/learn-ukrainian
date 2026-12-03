@@ -4,13 +4,17 @@ import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import type { DeckName } from './decks.js';
 import { deckRoutes, type KeyedItem } from './routes/decks.js';
+import { listRoutes } from './routes/lists.js';
 import { progressRoutes } from './routes/progress.js';
 import { wordRoutes } from './routes/words.js';
+import type { ListStore } from './store/list-store.js';
 import type { ProgressStore } from './store/progress-store.js';
 import type { CustomWordsStore } from './words.js';
 
 export interface AppOptions {
   store: ProgressStore;
+  /** Each profile's own word lists (removed / added words) */
+  lists: ListStore;
   words: CustomWordsStore;
   decks: Record<DeckName, KeyedItem[]>;
   /** Enables /api/admin/* (adding words). Unset = admin disabled. */
@@ -46,13 +50,14 @@ export async function buildApp(opts: AppOptions) {
 /** Registers plugins and routes on an existing Fastify instance. */
 export async function configureApp(
   app: FastifyInstance,
-  { store, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
+  { store, lists, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
 ) {
-  await app.register(cors, { origin: corsOrigin, methods: ['GET', 'PATCH'] });
+  await app.register(cors, { origin: corsOrigin, methods: ['GET', 'PATCH', 'PUT'] });
 
   app.get('/api/health', async () => ({ ok: true }));
   deckRoutes(app, decks, words);
   progressRoutes(app, store);
+  listRoutes(app, lists);
   wordRoutes(app, words, adminPassword);
 
   app.get('/admin', async (_req, reply) => {

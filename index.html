@@ -185,6 +185,9 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
 .ex-tab { flex: 1; border: none; background: transparent; color: #4a6275; border-radius: 6px; padding: 5px 2px; font-size: 0.7rem; font-weight: 700; cursor: pointer; line-height: 1.15; }
 .ex-tab small { display: block; font-size: 0.58rem; font-weight: 600; opacity: 0.8; }
 .ex-tab.active { background: #1f3346; color: #f5c518; }
+.example-box .ex-count { font-weight: 600; letter-spacing: 0; color: #2d4a60; margin-left: 4px; }
+.example-box .ex-more { display: block; margin: 8px 0 0 auto; border: none; background: transparent; color: #8aa0b2; font-size: 0.76rem; font-weight: 700; cursor: pointer; padding: 2px 0; }
+.example-box .ex-more:hover { color: #f5c518; }
 .example-box .ex-tr .gap { display: inline-block; min-width: 3em; border-bottom: 2px solid #f5c518; }
 .kbd-note { font-size: 0.65rem; color: #2a4a60; text-align: center; margin-top: 8px; }
 @media (max-width: 440px) { .kbd-key { height: 38px; font-size: 0.92rem; } }
@@ -225,10 +228,45 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
 #letters-fb-sub, #words-fb-sub, #sentences-fb-sub, #nouns-fb-sub, #gverbs-fb-sub, #gnouns-fb-sub { white-space: pre-line; }
 #tconj-fb-sub { white-space: pre-line; line-height: 1.6; }
 .conj-tense.aorist { color: #e0565b; background: rgba(224,86,91,0.1); border: 1px solid rgba(224,86,91,0.35); }
+.conj-tense.future { color: #4caf82; background: rgba(76,175,130,0.1); border: 1px solid rgba(76,175,130,0.35); }
+.tr-tenses { flex-wrap: wrap; }
+@media (max-width: 440px) { .tr-tenses { gap: 4px; flex-wrap: nowrap; width: 100%; max-width: 340px; } .tr-tenses .tense-label { display: none; } .tr-tenses .tense-chip { flex: 1; min-width: 0; padding: 5px 2px; font-size: 0.74rem; } }
+.tense-chip.active.t-past { border-color: rgba(245,197,24,0.5); background: rgba(245,197,24,0.08); color: #f5c518; }
+.tense-chip.active.t-fut { border-color: rgba(76,175,130,0.5); background: rgba(76,175,130,0.1); color: #6fd3a3; }
+.tense-chip.active.t-aor { border-color: rgba(224,86,91,0.5); background: rgba(224,86,91,0.1); color: #f08a8e; }
 @media (max-width: 440px) { .tabs .tab-btn { font-size: 0.74rem; padding-left: 2px; padding-right: 2px; } }
 .prog-hint { font-size: 0.75rem; color: #4a6275; text-align: center; margin: -4px 0 14px; line-height: 1.5; }
 .prog-hint a { color: #8aa0b2; }
 .tile.learned { border-color: #2d7a55; background: #0f2a1c; }
+/* Turkish progress: sub-tabs, list editing */
+.tp-tabs { display: flex; gap: 4px; background: #0c151f; border-radius: 12px; padding: 4px; margin: 0 0 16px; }
+.tp-tab { flex: 1; border: none; background: transparent; color: #4a6275; border-radius: 9px; padding: 8px 4px; font-size: 0.84rem; font-weight: 700; cursor: pointer; line-height: 1.2; }
+.tp-tab .tp-count { display: block; font-size: 0.66rem; font-weight: 600; opacity: 0.8; margin-top: 1px; }
+.tp-tab.active { background: #162230; color: #f5c518; }
+.list-tools { margin-bottom: 14px; }
+.list-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; }
+.list-btn { border: 1.5px solid #1b2d3e; background: transparent; color: #8aa0b2; border-radius: 99px; padding: 6px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.list-btn:hover { border-color: #2d4a60; color: #c5d3de; }
+.list-btn.primary { border-color: rgba(245,197,24,0.5); color: #f5c518; background: rgba(245,197,24,0.06); }
+.list-note { font-size: 0.7rem; color: #3a5a72; text-align: center; margin: 2px 0 0; line-height: 1.45; }
+.add-word { max-width: 460px; margin: 10px auto 0; background: #0c151f; border: 1px solid #1b2d3e; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.add-word .add-row { display: flex; gap: 8px; }
+.add-word .add-row input { flex: 1; min-width: 0; }
+.add-word input { background: #121f2b; border: 1.5px solid #1b2d3e; border-radius: 8px; color: #fff; font-size: 16px; padding: 8px 10px; outline: none; }
+.add-word input:focus { border-color: #3d8bcd; }
+.add-word .list-btns { margin: 2px 0 0; }
+.add-msg { font-size: 0.78rem; text-align: center; margin: 0; min-height: 1em; }
+.add-msg.ok { color: #4caf82; }
+.add-msg.err { color: #e0565b; }
+@media (max-width: 440px) { .add-word .add-row { flex-direction: column; } }
+.vocab-grid.editing .tile { position: relative; border-style: dashed; }
+.vocab-grid.editing .tile:hover { border-color: #e0565b; }
+.tile-x { position: absolute; top: 3px; right: 7px; font-size: 0.85rem; font-weight: 700; color: #e0565b; line-height: 1; }
+.tile.removed { opacity: 0.4; background: transparent; }
+.tile.removed .tile-main { text-decoration: line-through; }
+.tile.removed .tile-x { color: #4caf82; }
+.vocab-grid.editing .tile.removed:hover { border-color: #4caf82; opacity: 0.7; }
+.tile.mine .tile-main::after { content: '•'; color: #f5c518; margin-left: 3px; font-size: 0.8em; vertical-align: top; }
 .tile-main { font-size: 1.25rem; font-weight: 700; color: #8fa8bc; }
 .tile.learned .tile-main { color: #4caf82; }
 .tile-sub  { font-size: 0.62rem; color: #3a5a72; margin-top: 2px; }
@@ -527,8 +565,8 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   </div>
   <div class="completion" id="tverbs-done">
     <div style="font-size:3rem">&#127881;</div>
-    <h2>Verbs mastered!</h2>
-    <p>All Turkish verbs learned.<br>Tebrikler!</p>
+    <h2 id="tverbs-done-title">Verbs mastered!</h2>
+    <p id="tverbs-done-text">All the verbs in your list learned.<br>Tebrikler!</p>
     <button class="reset-btn" onclick="resetMode('tverbs')">Start over</button>
   </div>
 </div>
@@ -555,8 +593,8 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   </div>
   <div class="completion" id="tnouns-done">
     <div style="font-size:3rem">&#127881;</div>
-    <h2>Nouns mastered!</h2>
-    <p>All Turkish nouns learned.<br>Tebrikler!</p>
+    <h2 id="tnouns-done-title">Nouns mastered!</h2>
+    <p id="tnouns-done-text">All the nouns in your list learned.<br>Tebrikler!</p>
     <button class="reset-btn" onclick="resetMode('tnouns')">Start over</button>
   </div>
 </div>
@@ -584,23 +622,28 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   <div class="completion" id="tconj-done">
     <div style="font-size:3rem">&#127942;</div>
     <h2>Conjugation mastered!</h2>
-    <p>Every verb conjugated.<br>Tebrikler!</p>
+    <p>Every verb in your list conjugated in these tenses.<br>Tebrikler!</p>
     <button class="reset-btn" onclick="resetMode('tconj')">Start over</button>
   </div>
 </div>
 
 <div class="tab-panel" id="panel-tprogress">
-  <p class="prog-hint">Tap a tile to mark it learned &middot; tap again to undo<br><a href="/admin#tr_verbs">Browse or add words</a></p>
-  <div class="prog-section">
-    <h2>Verbs &mdash; <span id="prog-tverbs-count">0</span> / <span id="prog-tverbs-total">0</span></h2>
+  <div class="tp-tabs" role="tablist">
+    <button type="button" class="tp-tab active" data-sec="tverbs" role="tab">Verbs <span class="tp-count"><span id="prog-tverbs-count">0</span>/<span id="prog-tverbs-total">0</span></span></button>
+    <button type="button" class="tp-tab" data-sec="tnouns" role="tab">Nouns <span class="tp-count"><span id="prog-tnouns-count">0</span>/<span id="prog-tnouns-total">0</span></span></button>
+    <button type="button" class="tp-tab" data-sec="tconj" role="tab">Conjugation <span class="tp-count"><span id="prog-tconj-count">0</span>/<span id="prog-tconj-total">0</span></span></button>
+  </div>
+  <div class="prog-section tp-sec" id="tp-sec-tverbs">
+    <div class="list-tools" id="tools-tverbs"></div>
     <div class="vocab-grid" id="grid-tverbs"></div>
   </div>
-  <div class="prog-section">
-    <h2>Nouns &mdash; <span id="prog-tnouns-count">0</span> / <span id="prog-tnouns-total">0</span></h2>
+  <div class="prog-section tp-sec" id="tp-sec-tnouns" style="display:none">
+    <div class="list-tools" id="tools-tnouns"></div>
     <div class="vocab-grid" id="grid-tnouns"></div>
   </div>
-  <div class="prog-section">
-    <h2>Conjugation &mdash; <span id="prog-tconj-count">0</span> / <span id="prog-tconj-total">0</span></h2>
+  <div class="prog-section tp-sec" id="tp-sec-tconj" style="display:none">
+    <p class="prog-hint">Tap a tile to mark it learned &middot; tap again to undo<br>
+      These are the verbs in your Verbs list &mdash; add or remove verbs there.</p>
     <div class="vocab-grid" id="grid-tconj"></div>
   </div>
 </div>
@@ -2532,6 +2575,210 @@ var TR_CONJ = [
   { inf: 'hissetmek', eng: 'to feel', pres: 'hissederim hissedersin hisseder hissederiz hissedersiniz hissederler' }
 ];
 
+/* More example sentences (two extra per word, four tenses each), shown with
+   "Another example". Same format as `ext`. Generated by more.py. */
+var TR_MORE_EX = {
+  verbs: {
+    "olmak": [{"aor": ["Her akşam çocuklar çok yorgun ⟦olurlar⟧.", "The children get very tired every evening."], "cont": ["Bu akşam çocuklar çok yorgun ⟦oluyorlar⟧.", "The children are getting very tired this evening."], "past": ["Dün akşam çocuklar çok yorgun ⟦oldular⟧.", "The children got very tired yesterday evening."], "fut": ["Yarın akşam çocuklar çok yorgun ⟦olacaklar⟧.", "The children will get very tired tomorrow evening."]}, {"aor": ["Kardeşim öğretmen ⟦olur⟧.", "My brother becomes a teacher."], "cont": ["Kardeşim öğretmen ⟦oluyor⟧.", "My brother is becoming a teacher."], "past": ["Kardeşim öğretmen ⟦oldu⟧.", "My brother became a teacher."], "fut": ["Kardeşim öğretmen ⟦olacak⟧.", "My brother will become a teacher."]}],
+    "gelmek": [{"aor": ["Her gün okula otobüsle ⟦geliriz⟧.", "We come to school by bus every day."], "cont": ["Bugün okula otobüsle ⟦geliyoruz⟧.", "We are coming to school by bus today."], "past": ["Dün okula otobüsle ⟦geldik⟧.", "We came to school by bus yesterday."], "fut": ["Yarın okula otobüsle ⟦geleceğiz⟧.", "We will come to school by bus tomorrow."]}, {"aor": ["Hafta sonları misafirler bize ⟦gelirler⟧.", "The guests come to our house at weekends."], "cont": ["Bu hafta sonu misafirler bize ⟦geliyorlar⟧.", "The guests are coming to our house this weekend."], "past": ["Geçen hafta sonu misafirler bize ⟦geldiler⟧.", "The guests came to our house last weekend."], "fut": ["Gelecek hafta sonu misafirler bize ⟦gelecekler⟧.", "The guests will come to our house next weekend."]}],
+    "gitmek": [{"aor": ["Hafta sonları arkadaşlarım sinemaya ⟦giderler⟧.", "My friends go to the cinema at weekends."], "cont": ["Bu hafta sonu arkadaşlarım sinemaya ⟦gidiyorlar⟧.", "My friends are going to the cinema this weekend."], "past": ["Geçen hafta sonu arkadaşlarım sinemaya ⟦gittiler⟧.", "My friends went to the cinema last weekend."], "fut": ["Gelecek hafta sonu arkadaşlarım sinemaya ⟦gidecekler⟧.", "My friends will go to the cinema next weekend."]}, {"aor": ["Her sabah işe arabayla ⟦gidersin⟧.", "You go to work by car every morning."], "cont": ["Bu sabah işe arabayla ⟦gidiyorsun⟧.", "You are going to work by car this morning."], "past": ["Dün sabah işe arabayla ⟦gittin⟧.", "You went to work by car yesterday morning."], "fut": ["Yarın sabah işe arabayla ⟦gideceksin⟧.", "You will go to work by car tomorrow morning."]}],
+    "yapmak": [{"aor": ["Her sabah spor ⟦yaparım⟧.", "I do sport every morning."], "cont": ["Bu sabah spor ⟦yapıyorum⟧.", "I am doing sport this morning."], "past": ["Dün sabah spor ⟦yaptım⟧.", "I did sport yesterday morning."], "fut": ["Yarın sabah spor ⟦yapacağım⟧.", "I will do sport tomorrow morning."]}, {"aor": ["Hafta sonları birlikte kahvaltı ⟦yaparız⟧.", "We have breakfast together at weekends."], "cont": ["Bu hafta sonu birlikte kahvaltı ⟦yapıyoruz⟧.", "We are having breakfast together this weekend."], "past": ["Geçen hafta sonu birlikte kahvaltı ⟦yaptık⟧.", "We had breakfast together last weekend."], "fut": ["Gelecek hafta sonu birlikte kahvaltı ⟦yapacağız⟧.", "We will have breakfast together next weekend."]}],
+    "etmek": [{"aor": ["Her akşam kardeşim bana telefon ⟦eder⟧.", "My brother phones me every evening."], "cont": ["Bu akşam kardeşim bana telefon ⟦ediyor⟧.", "My brother is phoning me this evening."], "past": ["Dün akşam kardeşim bana telefon ⟦etti⟧.", "My brother phoned me yesterday evening."], "fut": ["Yarın akşam kardeşim bana telefon ⟦edecek⟧.", "My brother will phone me tomorrow evening."]}, {"aor": ["Öğrenciler derste çok dikkat ⟦ederler⟧.", "The students pay a lot of attention in class."], "cont": ["Öğrenciler derste çok dikkat ⟦ediyorlar⟧.", "The students are paying a lot of attention in class."], "past": ["Öğrenciler derste çok dikkat ⟦ettiler⟧.", "The students paid a lot of attention in class."], "fut": ["Öğrenciler derste çok dikkat ⟦edecekler⟧.", "The students will pay a lot of attention in class."]}],
+    "almak": [{"aor": ["Hafta sonları annem pazardan meyve ⟦alır⟧.", "My mother buys fruit at the market at weekends."], "cont": ["Bu hafta sonu annem pazardan meyve ⟦alıyor⟧.", "My mother is buying fruit at the market this weekend."], "past": ["Geçen hafta sonu annem pazardan meyve ⟦aldı⟧.", "My mother bought fruit at the market last weekend."], "fut": ["Gelecek hafta sonu annem pazardan meyve ⟦alacak⟧.", "My mother will buy fruit at the market next weekend."]}, {"aor": ["Her hafta otobüs bileti ⟦alırım⟧.", "I buy a bus ticket every week."], "cont": ["Bu hafta otobüs bileti ⟦alıyorum⟧.", "I am buying a bus ticket this week."], "past": ["Geçen hafta otobüs bileti ⟦aldım⟧.", "I bought a bus ticket last week."], "fut": ["Gelecek hafta otobüs bileti ⟦alacağım⟧.", "I will buy a bus ticket next week."]}],
+    "vermek": [{"aor": ["Her hafta babam bana harçlık ⟦verir⟧.", "My father gives me pocket money every week."], "cont": ["Bu hafta babam bana harçlık ⟦veriyor⟧.", "My father is giving me pocket money this week."], "past": ["Geçen hafta babam bana harçlık ⟦verdi⟧.", "My father gave me pocket money last week."], "fut": ["Gelecek hafta babam bana harçlık ⟦verecek⟧.", "My father will give me pocket money next week."]}, {"aor": ["Her yaz kardeşime hediye ⟦veririm⟧.", "I give my brother a present every summer."], "cont": ["Bu yaz kardeşime hediye ⟦veriyorum⟧.", "I am giving my brother a present this summer."], "past": ["Geçen yaz kardeşime hediye ⟦verdim⟧.", "I gave my brother a present last summer."], "fut": ["Gelecek yaz kardeşime hediye ⟦vereceğim⟧.", "I will give my brother a present next summer."]}],
+    "görmek": [{"aor": ["Hafta sonları parkta arkadaşlarımızı ⟦görürüz⟧.", "We see our friends in the park at weekends."], "cont": ["Bu hafta sonu parkta arkadaşlarımızı ⟦görüyoruz⟧.", "We see our friends in the park this weekend."], "past": ["Geçen hafta sonu parkta arkadaşlarımızı ⟦gördük⟧.", "We saw our friends in the park last weekend."], "fut": ["Gelecek hafta sonu parkta arkadaşlarımızı ⟦göreceğiz⟧.", "We will see our friends in the park next weekend."]}, {"aor": ["Rüyamda seni ⟦görürüm⟧.", "I see you in my dream."], "cont": ["Rüyamda seni ⟦görüyorum⟧.", "I see you in my dream."], "past": ["Rüyamda seni ⟦gördüm⟧.", "I saw you in my dream."], "fut": ["Rüyamda seni ⟦göreceğim⟧.", "I will see you in my dream."]}],
+    "bilmek": [{"aor": ["Öğretmen cevabı ⟦bilir⟧.", "The teacher knows the answer."], "cont": ["Öğretmen cevabı ⟦biliyor⟧.", "The teacher knows the answer."], "past": ["Öğretmen cevabı ⟦bildi⟧.", "The teacher knew the answer."], "fut": ["Öğretmen cevabı ⟦bilecek⟧.", "The teacher will know the answer."]}, {"aor": ["Onun adını ⟦bilirsin⟧.", "You know his name."], "cont": ["Onun adını ⟦biliyorsun⟧.", "You know his name."], "past": ["Onun adını ⟦bildin⟧.", "You knew his name."], "fut": ["Onun adını ⟦bileceksin⟧.", "You will know his name."]}],
+    "istemek": [{"aor": ["Bir bardak su ⟦isterim⟧.", "I want a glass of water."], "cont": ["Bir bardak su ⟦istiyorum⟧.", "I want a glass of water."], "past": ["Bir bardak su ⟦istedim⟧.", "I wanted a glass of water."], "fut": ["Bir bardak su ⟦isteyeceğim⟧.", "I will want a glass of water."]}, {"aor": ["Her yaz denize gitmek ⟦isteriz⟧.", "We want to go to the sea every summer."], "cont": ["Bu yaz denize gitmek ⟦istiyoruz⟧.", "We want to go to the sea this summer."], "past": ["Geçen yaz denize gitmek ⟦istedik⟧.", "We wanted to go to the sea last summer."], "fut": ["Gelecek yaz denize gitmek ⟦isteyeceğiz⟧.", "We will want to go to the sea next summer."]}],
+    "demek": [{"aor": ["Her gün arkadaşlarım bana “merhaba” ⟦derler⟧.", "My friends say “hello” to me every day."], "cont": ["Bugün arkadaşlarım bana “merhaba” ⟦diyorlar⟧.", "My friends are saying “hello” to me today."], "past": ["Dün arkadaşlarım bana “merhaba” ⟦dediler⟧.", "My friends said “hello” to me yesterday."], "fut": ["Yarın arkadaşlarım bana “merhaba” ⟦diyecekler⟧.", "My friends will say “hello” to me tomorrow."]}, {"aor": ["Her zaman “tamam” ⟦dersin⟧.", "You say “okay” all the time."], "cont": ["Her zaman “tamam” ⟦diyorsun⟧.", "You are saying “okay” all the time."], "past": ["Her zaman “tamam” ⟦dedin⟧.", "You said “okay” all the time."], "fut": ["Her zaman “tamam” ⟦diyeceksin⟧.", "You will say “okay” all the time."]}],
+    "söylemek": [{"aor": ["Çocuk annesine doğruyu ⟦söyler⟧.", "The child tells his mother the truth."], "cont": ["Çocuk annesine doğruyu ⟦söylüyor⟧.", "The child is telling his mother the truth."], "past": ["Çocuk annesine doğruyu ⟦söyledi⟧.", "The child told his mother the truth."], "fut": ["Çocuk annesine doğruyu ⟦söyleyecek⟧.", "The child will tell his mother the truth."]}, {"aor": ["Doğum günlerinde şarkı ⟦söyleriz⟧.", "We sing songs at birthdays."], "cont": ["Doğum günlerinde şarkı ⟦söylüyoruz⟧.", "We are singing songs at birthdays."], "past": ["Doğum günlerinde şarkı ⟦söyledik⟧.", "We sang songs at birthdays."], "fut": ["Doğum günlerinde şarkı ⟦söyleyeceğiz⟧.", "We will sing songs at birthdays."]}],
+    "konuşmak": [{"aor": ["Öğretmen çok hızlı ⟦konuşur⟧.", "The teacher speaks very fast."], "cont": ["Öğretmen çok hızlı ⟦konuşuyor⟧.", "The teacher is speaking very fast."], "past": ["Öğretmen çok hızlı ⟦konuştu⟧.", "The teacher spoke very fast."], "fut": ["Öğretmen çok hızlı ⟦konuşacak⟧.", "The teacher will speak very fast."]}, {"aor": ["Her akşam telefonda annemle ⟦konuşurum⟧.", "I talk to my mother on the phone every evening."], "cont": ["Bu akşam telefonda annemle ⟦konuşuyorum⟧.", "I am talking to my mother on the phone this evening."], "past": ["Dün akşam telefonda annemle ⟦konuştum⟧.", "I talked to my mother on the phone yesterday evening."], "fut": ["Yarın akşam telefonda annemle ⟦konuşacağım⟧.", "I will talk to my mother on the phone tomorrow evening."]}],
+    "yemek": [{"aor": ["Her gün çocuklar okulda öğle yemeği ⟦yerler⟧.", "The children eat lunch at school every day."], "cont": ["Bugün çocuklar okulda öğle yemeği ⟦yiyorlar⟧.", "The children are eating lunch at school today."], "past": ["Dün çocuklar okulda öğle yemeği ⟦yediler⟧.", "The children ate lunch at school yesterday."], "fut": ["Yarın çocuklar okulda öğle yemeği ⟦yiyecekler⟧.", "The children will eat lunch at school tomorrow."]}, {"aor": ["Hafta sonları akşam yemeğini birlikte ⟦yeriz⟧.", "We eat dinner together at weekends."], "cont": ["Bu hafta sonu akşam yemeğini birlikte ⟦yiyoruz⟧.", "We are eating dinner together this weekend."], "past": ["Geçen hafta sonu akşam yemeğini birlikte ⟦yedik⟧.", "We ate dinner together last weekend."], "fut": ["Gelecek hafta sonu akşam yemeğini birlikte ⟦yiyeceğiz⟧.", "We will eat dinner together next weekend."]}],
+    "içmek": [{"aor": ["Her akşam babam çay ⟦içer⟧.", "My father drinks tea every evening."], "cont": ["Bu akşam babam çay ⟦içiyor⟧.", "My father is drinking tea this evening."], "past": ["Dün akşam babam çay ⟦içti⟧.", "My father drank tea yesterday evening."], "fut": ["Yarın akşam babam çay ⟦içecek⟧.", "My father will drink tea tomorrow evening."]}, {"aor": ["Kahvaltıda meyve suyu ⟦içeriz⟧.", "We drink juice at breakfast."], "cont": ["Kahvaltıda meyve suyu ⟦içiyoruz⟧.", "We are drinking juice at breakfast."], "past": ["Kahvaltıda meyve suyu ⟦içtik⟧.", "We drank juice at breakfast."], "fut": ["Kahvaltıda meyve suyu ⟦içeceğiz⟧.", "We will drink juice at breakfast."]}],
+    "okumak": [{"aor": ["Her akşam kızım masal ⟦okur⟧.", "My daughter reads a fairy tale every evening."], "cont": ["Bu akşam kızım masal ⟦okuyor⟧.", "My daughter is reading a fairy tale this evening."], "past": ["Dün akşam kızım masal ⟦okudu⟧.", "My daughter read a fairy tale yesterday evening."], "fut": ["Yarın akşam kızım masal ⟦okuyacak⟧.", "My daughter will read a fairy tale tomorrow evening."]}, {"aor": ["Her sabah gazete ⟦okursunuz⟧.", "You read the newspaper every morning."], "cont": ["Bu sabah gazete ⟦okuyorsunuz⟧.", "You are reading the newspaper this morning."], "past": ["Dün sabah gazete ⟦okudunuz⟧.", "You read the newspaper yesterday morning."], "fut": ["Yarın sabah gazete ⟦okuyacaksınız⟧.", "You will read the newspaper tomorrow morning."]}],
+    "yazmak": [{"aor": ["Öğrenci tahtaya ⟦yazar⟧.", "The student writes on the board."], "cont": ["Öğrenci tahtaya ⟦yazıyor⟧.", "The student is writing on the board."], "past": ["Öğrenci tahtaya ⟦yazdı⟧.", "The student wrote on the board."], "fut": ["Öğrenci tahtaya ⟦yazacak⟧.", "The student will write on the board."]}, {"aor": ["Her yaz çocuklar tatilde kartpostal ⟦yazarlar⟧.", "The children write postcards on holiday every summer."], "cont": ["Bu yaz çocuklar tatilde kartpostal ⟦yazıyorlar⟧.", "The children are writing postcards on holiday this summer."], "past": ["Geçen yaz çocuklar tatilde kartpostal ⟦yazdılar⟧.", "The children wrote postcards on holiday last summer."], "fut": ["Gelecek yaz çocuklar tatilde kartpostal ⟦yazacaklar⟧.", "The children will write postcards on holiday next summer."]}],
+    "dinlemek": [{"aor": ["Öğrenciler öğretmeni ⟦dinlerler⟧.", "The students listen to the teacher."], "cont": ["Öğrenciler öğretmeni ⟦dinliyorlar⟧.", "The students are listening to the teacher."], "past": ["Öğrenciler öğretmeni ⟦dinlediler⟧.", "The students listened to the teacher."], "fut": ["Öğrenciler öğretmeni ⟦dinleyecekler⟧.", "The students will listen to the teacher."]}, {"aor": ["Her sabah radyo ⟦dinlerim⟧.", "I listen to the radio every morning."], "cont": ["Bu sabah radyo ⟦dinliyorum⟧.", "I am listening to the radio this morning."], "past": ["Dün sabah radyo ⟦dinledim⟧.", "I listened to the radio yesterday morning."], "fut": ["Yarın sabah radyo ⟦dinleyeceğim⟧.", "I will listen to the radio tomorrow morning."]}],
+    "bakmak": [{"aor": ["Her gün annem bebeğe ⟦bakar⟧.", "My mother looks after the baby every day."], "cont": ["Bugün annem bebeğe ⟦bakıyor⟧.", "My mother is looking after the baby today."], "past": ["Dün annem bebeğe ⟦baktı⟧.", "My mother looked after the baby yesterday."], "fut": ["Yarın annem bebeğe ⟦bakacak⟧.", "My mother will look after the baby tomorrow."]}, {"aor": ["Her akşam yıldızlara ⟦bakarız⟧.", "We look at the stars every evening."], "cont": ["Bu akşam yıldızlara ⟦bakıyoruz⟧.", "We are looking at the stars this evening."], "past": ["Dün akşam yıldızlara ⟦baktık⟧.", "We looked at the stars yesterday evening."], "fut": ["Yarın akşam yıldızlara ⟦bakacağız⟧.", "We will look at the stars tomorrow evening."]}],
+    "izlemek": [{"aor": ["Her akşam babam haberleri ⟦izler⟧.", "My father watches the news every evening."], "cont": ["Bu akşam babam haberleri ⟦izliyor⟧.", "My father is watching the news this evening."], "past": ["Dün akşam babam haberleri ⟦izledi⟧.", "My father watched the news yesterday evening."], "fut": ["Yarın akşam babam haberleri ⟦izleyecek⟧.", "My father will watch the news tomorrow evening."]}, {"aor": ["Hafta sonları çocuklar çizgi film ⟦izlerler⟧.", "The children watch cartoons at weekends."], "cont": ["Bu hafta sonu çocuklar çizgi film ⟦izliyorlar⟧.", "The children are watching cartoons this weekend."], "past": ["Geçen hafta sonu çocuklar çizgi film ⟦izlediler⟧.", "The children watched cartoons last weekend."], "fut": ["Gelecek hafta sonu çocuklar çizgi film ⟦izleyecekler⟧.", "The children will watch cartoons next weekend."]}],
+    "çalışmak": [{"aor": ["Her akşam kütüphanede ⟦çalışırım⟧.", "I study in the library every evening."], "cont": ["Bu akşam kütüphanede ⟦çalışıyorum⟧.", "I am studying in the library this evening."], "past": ["Dün akşam kütüphanede ⟦çalıştım⟧.", "I studied in the library yesterday evening."], "fut": ["Yarın akşam kütüphanede ⟦çalışacağım⟧.", "I will study in the library tomorrow evening."]}, {"aor": ["Her hafta Türkçe ⟦çalışırız⟧.", "We study Turkish every week."], "cont": ["Bu hafta Türkçe ⟦çalışıyoruz⟧.", "We are studying Turkish this week."], "past": ["Geçen hafta Türkçe ⟦çalıştık⟧.", "We studied Turkish last week."], "fut": ["Gelecek hafta Türkçe ⟦çalışacağız⟧.", "We will study Turkish next week."]}],
+    "öğrenmek": [{"aor": ["Türkçe ⟦öğreniriz⟧.", "We learn Turkish."], "cont": ["Türkçe ⟦öğreniyoruz⟧.", "We are learning Turkish."], "past": ["Türkçe ⟦öğrendik⟧.", "We learned Turkish."], "fut": ["Türkçe ⟦öğreneceğiz⟧.", "We will learn Turkish."]}, {"aor": ["Her yaz çocuk bisiklet sürmeyi ⟦öğrenir⟧.", "The child learns to ride a bike every summer."], "cont": ["Bu yaz çocuk bisiklet sürmeyi ⟦öğreniyor⟧.", "The child is learning to ride a bike this summer."], "past": ["Geçen yaz çocuk bisiklet sürmeyi ⟦öğrendi⟧.", "The child learned to ride a bike last summer."], "fut": ["Gelecek yaz çocuk bisiklet sürmeyi ⟦öğrenecek⟧.", "The child will learn to ride a bike next summer."]}],
+    "öğretmek": [{"aor": ["Her akşam kardeşime matematik ⟦öğretirim⟧.", "I teach my brother maths every evening."], "cont": ["Bu akşam kardeşime matematik ⟦öğretiyorum⟧.", "I am teaching my brother maths this evening."], "past": ["Dün akşam kardeşime matematik ⟦öğrettim⟧.", "I taught my brother maths yesterday evening."], "fut": ["Yarın akşam kardeşime matematik ⟦öğreteceğim⟧.", "I will teach my brother maths tomorrow evening."]}, {"aor": ["Her yaz babam bana yüzmeyi ⟦öğretir⟧.", "My father teaches me to swim every summer."], "cont": ["Bu yaz babam bana yüzmeyi ⟦öğretiyor⟧.", "My father is teaching me to swim this summer."], "past": ["Geçen yaz babam bana yüzmeyi ⟦öğretti⟧.", "My father taught me to swim last summer."], "fut": ["Gelecek yaz babam bana yüzmeyi ⟦öğretecek⟧.", "My father will teach me to swim next summer."]}],
+    "anlamak": [{"aor": ["Her şeyi ⟦anlarsın⟧.", "You understand everything."], "cont": ["Her şeyi ⟦anlıyorsun⟧.", "You understand everything."], "past": ["Her şeyi ⟦anladın⟧.", "You understood everything."], "fut": ["Her şeyi ⟦anlayacaksın⟧.", "You will understand everything."]}, {"aor": ["Bu dersi ⟦anlarız⟧.", "We understand this lesson."], "cont": ["Bu dersi ⟦anlıyoruz⟧.", "We understand this lesson."], "past": ["Bu dersi ⟦anladık⟧.", "We understood this lesson."], "fut": ["Bu dersi ⟦anlayacağız⟧.", "We will understand this lesson."]}],
+    "sevmek": [{"aor": ["Kızım kedileri ⟦sever⟧.", "My daughter loves cats."], "cont": ["Kızım kedileri ⟦seviyor⟧.", "My daughter loves cats."], "past": ["Kızım kedileri ⟦sevdi⟧.", "My daughter loved cats."], "fut": ["Kızım kedileri ⟦sevecek⟧.", "My daughter will love cats."]}, {"aor": ["Kahveyi ⟦severim⟧.", "I like coffee."], "cont": ["Kahveyi ⟦seviyorum⟧.", "I like coffee."], "past": ["Kahveyi ⟦sevdim⟧.", "I liked coffee."], "fut": ["Kahveyi ⟦seveceğim⟧.", "I will like coffee."]}],
+    "beğenmek": [{"aor": ["Bu elbiseyi ⟦beğenirim⟧.", "I like this dress."], "cont": ["Bu elbiseyi ⟦beğeniyorum⟧.", "I like this dress."], "past": ["Bu elbiseyi ⟦beğendim⟧.", "I liked this dress."], "fut": ["Bu elbiseyi ⟦beğeneceğim⟧.", "I will like this dress."]}, {"aor": ["Misafirler yemeği ⟦beğenirler⟧.", "The guests like the food."], "cont": ["Misafirler yemeği ⟦beğeniyorlar⟧.", "The guests like the food."], "past": ["Misafirler yemeği ⟦beğendiler⟧.", "The guests liked the food."], "fut": ["Misafirler yemeği ⟦beğenecekler⟧.", "The guests will like the food."]}],
+    "beklemek": [{"aor": ["Her akşam annem bizi ⟦bekler⟧.", "My mother waits for us every evening."], "cont": ["Bu akşam annem bizi ⟦bekliyor⟧.", "My mother is waiting for us this evening."], "past": ["Dün akşam annem bizi ⟦bekledi⟧.", "My mother waited for us yesterday evening."], "fut": ["Yarın akşam annem bizi ⟦bekleyecek⟧.", "My mother will wait for us tomorrow evening."]}, {"aor": ["Her sabah okulun önünde ⟦bekleriz⟧.", "We wait in front of the school every morning."], "cont": ["Bu sabah okulun önünde ⟦bekliyoruz⟧.", "We are waiting in front of the school this morning."], "past": ["Dün sabah okulun önünde ⟦bekledik⟧.", "We waited in front of the school yesterday morning."], "fut": ["Yarın sabah okulun önünde ⟦bekleyeceğiz⟧.", "We will wait in front of the school tomorrow morning."]}],
+    "bulmak": [{"aor": ["Kolayca yeni arkadaşlar ⟦bulursun⟧.", "You find new friends easily."], "cont": ["Kolayca yeni arkadaşlar ⟦buluyorsun⟧.", "You are finding new friends easily."], "past": ["Kolayca yeni arkadaşlar ⟦buldun⟧.", "You found new friends easily."], "fut": ["Kolayca yeni arkadaşlar ⟦bulacaksın⟧.", "You will find new friends easily."]}, {"aor": ["Her yaz ucuz bir otel ⟦buluruz⟧.", "We find a cheap hotel every summer."], "cont": ["Bu yaz ucuz bir otel ⟦buluyoruz⟧.", "We are finding a cheap hotel this summer."], "past": ["Geçen yaz ucuz bir otel ⟦bulduk⟧.", "We found a cheap hotel last summer."], "fut": ["Gelecek yaz ucuz bir otel ⟦bulacağız⟧.", "We will find a cheap hotel next summer."]}],
+    "aramak": [{"aor": ["Polis hırsızı ⟦arar⟧.", "The policeman looks for the thief."], "cont": ["Polis hırsızı ⟦arıyor⟧.", "The policeman is looking for the thief."], "past": ["Polis hırsızı ⟦aradı⟧.", "The policeman looked for the thief."], "fut": ["Polis hırsızı ⟦arayacak⟧.", "The policeman will look for the thief."]}, {"aor": ["Her sabah anahtarlarımı ⟦ararım⟧.", "I look for my keys every morning."], "cont": ["Bu sabah anahtarlarımı ⟦arıyorum⟧.", "I am looking for my keys this morning."], "past": ["Dün sabah anahtarlarımı ⟦aradım⟧.", "I looked for my keys yesterday morning."], "fut": ["Yarın sabah anahtarlarımı ⟦arayacağım⟧.", "I will look for my keys tomorrow morning."]}],
+    "sormak": [{"aor": ["Her gün öğretmene bir soru ⟦sorarım⟧.", "I ask the teacher a question every day."], "cont": ["Bugün öğretmene bir soru ⟦soruyorum⟧.", "I am asking the teacher a question today."], "past": ["Dün öğretmene bir soru ⟦sordum⟧.", "I asked the teacher a question yesterday."], "fut": ["Yarın öğretmene bir soru ⟦soracağım⟧.", "I will ask the teacher a question tomorrow."]}, {"aor": ["Turist yolu ⟦sorar⟧.", "The tourist asks the way."], "cont": ["Turist yolu ⟦soruyor⟧.", "The tourist is asking the way."], "past": ["Turist yolu ⟦sordu⟧.", "The tourist asked the way."], "fut": ["Turist yolu ⟦soracak⟧.", "The tourist will ask the way."]}],
+    "açmak": [{"aor": ["Her akşam babam kapıyı ⟦açar⟧.", "My father opens the door every evening."], "cont": ["Bu akşam babam kapıyı ⟦açıyor⟧.", "My father is opening the door this evening."], "past": ["Dün akşam babam kapıyı ⟦açtı⟧.", "My father opened the door yesterday evening."], "fut": ["Yarın akşam babam kapıyı ⟦açacak⟧.", "My father will open the door tomorrow evening."]}, {"aor": ["Her sabah bilgisayarı ⟦açarım⟧.", "I turn on the computer every morning."], "cont": ["Bu sabah bilgisayarı ⟦açıyorum⟧.", "I am turning on the computer this morning."], "past": ["Dün sabah bilgisayarı ⟦açtım⟧.", "I turned on the computer yesterday morning."], "fut": ["Yarın sabah bilgisayarı ⟦açacağım⟧.", "I will turn on the computer tomorrow morning."]}],
+    "kapatmak": [{"aor": ["Her akşam annem televizyonu ⟦kapatır⟧.", "My mother turns off the TV every evening."], "cont": ["Bu akşam annem televizyonu ⟦kapatıyor⟧.", "My mother is turning off the TV this evening."], "past": ["Dün akşam annem televizyonu ⟦kapattı⟧.", "My mother turned off the TV yesterday evening."], "fut": ["Yarın akşam annem televizyonu ⟦kapatacak⟧.", "My mother will turn off the TV tomorrow evening."]}, {"aor": ["Telefonumu ⟦kapatırım⟧.", "I turn off my phone."], "cont": ["Telefonumu ⟦kapatıyorum⟧.", "I am turning off my phone."], "past": ["Telefonumu ⟦kapattım⟧.", "I turned off my phone."], "fut": ["Telefonumu ⟦kapatacağım⟧.", "I will turn off my phone."]}],
+    "başlamak": [{"aor": ["İşe saat sekizde ⟦başlarım⟧.", "I start work at eight."], "cont": ["İşe saat sekizde ⟦başlıyorum⟧.", "I am starting work at eight."], "past": ["İşe saat sekizde ⟦başladım⟧.", "I started work at eight."], "fut": ["İşe saat sekizde ⟦başlayacağım⟧.", "I will start work at eight."]}, {"aor": ["Film saat yedide ⟦başlar⟧.", "The film starts at seven."], "cont": ["Film saat yedide ⟦başlıyor⟧.", "The film is starting at seven."], "past": ["Film saat yedide ⟦başladı⟧.", "The film started at seven."], "fut": ["Film saat yedide ⟦başlayacak⟧.", "The film will start at seven."]}],
+    "bitirmek": [{"aor": ["Her akşam öğrenci ödevini ⟦bitirir⟧.", "The student finishes his homework every evening."], "cont": ["Bu akşam öğrenci ödevini ⟦bitiriyor⟧.", "The student is finishing his homework this evening."], "past": ["Dün akşam öğrenci ödevini ⟦bitirdi⟧.", "The student finished his homework yesterday evening."], "fut": ["Yarın akşam öğrenci ödevini ⟦bitirecek⟧.", "The student will finish his homework tomorrow evening."]}, {"aor": ["Her hafta kitabı ⟦bitiririz⟧.", "We finish the book every week."], "cont": ["Bu hafta kitabı ⟦bitiriyoruz⟧.", "We are finishing the book this week."], "past": ["Geçen hafta kitabı ⟦bitirdik⟧.", "We finished the book last week."], "fut": ["Gelecek hafta kitabı ⟦bitireceğiz⟧.", "We will finish the book next week."]}],
+    "oturmak": [{"aor": ["Pencerenin yanında ⟦otururum⟧.", "I sit by the window."], "cont": ["Pencerenin yanında ⟦oturuyorum⟧.", "I am sitting by the window."], "past": ["Pencerenin yanında ⟦oturdum⟧.", "I sat by the window."], "fut": ["Pencerenin yanında ⟦oturacağım⟧.", "I will sit by the window."]}, {"aor": ["Her akşam dedem bahçede ⟦oturur⟧.", "My grandfather sits in the garden every evening."], "cont": ["Bu akşam dedem bahçede ⟦oturuyor⟧.", "My grandfather is sitting in the garden this evening."], "past": ["Dün akşam dedem bahçede ⟦oturdu⟧.", "My grandfather sat in the garden yesterday evening."], "fut": ["Yarın akşam dedem bahçede ⟦oturacak⟧.", "My grandfather will sit in the garden tomorrow evening."]}],
+    "kalkmak": [{"aor": ["Her sabah babam erken ⟦kalkar⟧.", "My father gets up early every morning."], "cont": ["Bu sabah babam erken ⟦kalkıyor⟧.", "My father is getting up early this morning."], "past": ["Dün sabah babam erken ⟦kalktı⟧.", "My father got up early yesterday morning."], "fut": ["Yarın sabah babam erken ⟦kalkacak⟧.", "My father will get up early tomorrow morning."]}, {"aor": ["Hafta sonları çocuklar geç ⟦kalkarlar⟧.", "The children get up late at weekends."], "cont": ["Bu hafta sonu çocuklar geç ⟦kalkıyorlar⟧.", "The children are getting up late this weekend."], "past": ["Geçen hafta sonu çocuklar geç ⟦kalktılar⟧.", "The children got up late last weekend."], "fut": ["Gelecek hafta sonu çocuklar geç ⟦kalkacaklar⟧.", "The children will get up late next weekend."]}],
+    "yatmak": [{"aor": ["Çocuklar erken ⟦yatarlar⟧.", "The children go to bed early."], "cont": ["Çocuklar erken ⟦yatıyorlar⟧.", "The children are going to bed early."], "past": ["Çocuklar erken ⟦yattılar⟧.", "The children went to bed early."], "fut": ["Çocuklar erken ⟦yatacaklar⟧.", "The children will go to bed early."]}, {"aor": ["Hafta sonları geç ⟦yatarım⟧.", "I go to bed late at weekends."], "cont": ["Bu hafta sonu geç ⟦yatıyorum⟧.", "I am going to bed late this weekend."], "past": ["Geçen hafta sonu geç ⟦yattım⟧.", "I went to bed late last weekend."], "fut": ["Gelecek hafta sonu geç ⟦yatacağım⟧.", "I will go to bed late next weekend."]}],
+    "uyumak": [{"aor": ["Sekiz saat ⟦uyurum⟧.", "I sleep eight hours."], "cont": ["Sekiz saat ⟦uyuyorum⟧.", "I am sleeping eight hours."], "past": ["Sekiz saat ⟦uyudum⟧.", "I slept eight hours."], "fut": ["Sekiz saat ⟦uyuyacağım⟧.", "I will sleep eight hours."]}, {"aor": ["Her gün kedi koltukta ⟦uyur⟧.", "The cat sleeps on the sofa every day."], "cont": ["Bugün kedi koltukta ⟦uyuyor⟧.", "The cat is sleeping on the sofa today."], "past": ["Dün kedi koltukta ⟦uyudu⟧.", "The cat slept on the sofa yesterday."], "fut": ["Yarın kedi koltukta ⟦uyuyacak⟧.", "The cat will sleep on the sofa tomorrow."]}],
+    "uyanmak": [{"aor": ["Bebek gece ⟦uyanır⟧.", "The baby wakes up at night."], "cont": ["Bebek gece ⟦uyanıyor⟧.", "The baby is waking up at night."], "past": ["Bebek gece ⟦uyandı⟧.", "The baby woke up at night."], "fut": ["Bebek gece ⟦uyanacak⟧.", "The baby will wake up at night."]}, {"aor": ["Hafta sonları geç ⟦uyanırız⟧.", "We wake up late at weekends."], "cont": ["Bu hafta sonu geç ⟦uyanıyoruz⟧.", "We are waking up late this weekend."], "past": ["Geçen hafta sonu geç ⟦uyandık⟧.", "We woke up late last weekend."], "fut": ["Gelecek hafta sonu geç ⟦uyanacağız⟧.", "We will wake up late next weekend."]}],
+    "koşmak": [{"aor": ["Her gün köpek bahçede ⟦koşar⟧.", "The dog runs in the garden every day."], "cont": ["Bugün köpek bahçede ⟦koşuyor⟧.", "The dog is running in the garden today."], "past": ["Dün köpek bahçede ⟦koştu⟧.", "The dog ran in the garden yesterday."], "fut": ["Yarın köpek bahçede ⟦koşacak⟧.", "The dog will run in the garden tomorrow."]}, {"aor": ["Her sabah çocuklar okula ⟦koşarlar⟧.", "The children run to school every morning."], "cont": ["Bu sabah çocuklar okula ⟦koşuyorlar⟧.", "The children are running to school this morning."], "past": ["Dün sabah çocuklar okula ⟦koştular⟧.", "The children ran to school yesterday morning."], "fut": ["Yarın sabah çocuklar okula ⟦koşacaklar⟧.", "The children will run to school tomorrow morning."]}],
+    "yürümek": [{"aor": ["Her akşam sahilde ⟦yürürüz⟧.", "We walk on the beach every evening."], "cont": ["Bu akşam sahilde ⟦yürüyoruz⟧.", "We are walking on the beach this evening."], "past": ["Dün akşam sahilde ⟦yürüdük⟧.", "We walked on the beach yesterday evening."], "fut": ["Yarın akşam sahilde ⟦yürüyeceğiz⟧.", "We will walk on the beach tomorrow evening."]}, {"aor": ["Büyükannem yavaş ⟦yürür⟧.", "My grandmother walks slowly."], "cont": ["Büyükannem yavaş ⟦yürüyor⟧.", "My grandmother is walking slowly."], "past": ["Büyükannem yavaş ⟦yürüdü⟧.", "My grandmother walked slowly."], "fut": ["Büyükannem yavaş ⟦yürüyecek⟧.", "My grandmother will walk slowly."]}],
+    "binmek": [{"aor": ["Her sabah metroya ⟦binerim⟧.", "I take the metro every morning."], "cont": ["Bu sabah metroya ⟦biniyorum⟧.", "I am taking the metro this morning."], "past": ["Dün sabah metroya ⟦bindim⟧.", "I took the metro yesterday morning."], "fut": ["Yarın sabah metroya ⟦bineceğim⟧.", "I will take the metro tomorrow morning."]}, {"aor": ["Her yaz çocuklar bisiklete ⟦binerler⟧.", "The children ride bikes every summer."], "cont": ["Bu yaz çocuklar bisiklete ⟦biniyorlar⟧.", "The children are riding bikes this summer."], "past": ["Geçen yaz çocuklar bisiklete ⟦bindiler⟧.", "The children rode bikes last summer."], "fut": ["Gelecek yaz çocuklar bisiklete ⟦binecekler⟧.", "The children will ride bikes next summer."]}],
+    "inmek": [{"aor": ["Her gün otobüsten okulun önünde ⟦inerim⟧.", "I get off the bus in front of the school every day."], "cont": ["Bugün otobüsten okulun önünde ⟦iniyorum⟧.", "I am getting off the bus in front of the school today."], "past": ["Dün otobüsten okulun önünde ⟦indim⟧.", "I got off the bus in front of the school yesterday."], "fut": ["Yarın otobüsten okulun önünde ⟦ineceğim⟧.", "I will get off the bus in front of the school tomorrow."]}, {"aor": ["Yolcular trenden ⟦inerler⟧.", "The passengers get off the train."], "cont": ["Yolcular trenden ⟦iniyorlar⟧.", "The passengers are getting off the train."], "past": ["Yolcular trenden ⟦indiler⟧.", "The passengers got off the train."], "fut": ["Yolcular trenden ⟦inecekler⟧.", "The passengers will get off the train."]}],
+    "satmak": [{"aor": ["Babam arabasını ⟦satar⟧.", "My father sells his car."], "cont": ["Babam arabasını ⟦satıyor⟧.", "My father is selling his car."], "past": ["Babam arabasını ⟦sattı⟧.", "My father sold his car."], "fut": ["Babam arabasını ⟦satacak⟧.", "My father will sell his car."]}, {"aor": ["Her yaz çocuklar limonata ⟦satarlar⟧.", "The children sell lemonade every summer."], "cont": ["Bu yaz çocuklar limonata ⟦satıyorlar⟧.", "The children are selling lemonade this summer."], "past": ["Geçen yaz çocuklar limonata ⟦sattılar⟧.", "The children sold lemonade last summer."], "fut": ["Gelecek yaz çocuklar limonata ⟦satacaklar⟧.", "The children will sell lemonade next summer."]}],
+    "ödemek": [{"aor": ["Babam hesabı ⟦öder⟧.", "My father pays the bill."], "cont": ["Babam hesabı ⟦ödüyor⟧.", "My father is paying the bill."], "past": ["Babam hesabı ⟦ödedi⟧.", "My father paid the bill."], "fut": ["Babam hesabı ⟦ödeyecek⟧.", "My father will pay the bill."]}, {"aor": ["Kirayı ⟦öderim⟧.", "I pay the rent."], "cont": ["Kirayı ⟦ödüyorum⟧.", "I am paying the rent."], "past": ["Kirayı ⟦ödedim⟧.", "I paid the rent."], "fut": ["Kirayı ⟦ödeyeceğim⟧.", "I will pay the rent."]}],
+    "kullanmak": [{"aor": ["Öğrenciler sözlük ⟦kullanırlar⟧.", "The students use a dictionary."], "cont": ["Öğrenciler sözlük ⟦kullanıyorlar⟧.", "The students are using a dictionary."], "past": ["Öğrenciler sözlük ⟦kullandılar⟧.", "The students used a dictionary."], "fut": ["Öğrenciler sözlük ⟦kullanacaklar⟧.", "The students will use a dictionary."]}, {"aor": ["Toplu taşıma ⟦kullanırız⟧.", "We use public transport."], "cont": ["Toplu taşıma ⟦kullanıyoruz⟧.", "We are using public transport."], "past": ["Toplu taşıma ⟦kullandık⟧.", "We used public transport."], "fut": ["Toplu taşıma ⟦kullanacağız⟧.", "We will use public transport."]}],
+    "düşünmek": [{"aor": ["Babam işini ⟦düşünür⟧.", "My father thinks about his work."], "cont": ["Babam işini ⟦düşünüyor⟧.", "My father is thinking about his work."], "past": ["Babam işini ⟦düşündü⟧.", "My father thought about his work."], "fut": ["Babam işini ⟦düşünecek⟧.", "My father will think about his work."]}, {"aor": ["Tatili ⟦düşünürüz⟧.", "We think about the holiday."], "cont": ["Tatili ⟦düşünüyoruz⟧.", "We are thinking about the holiday."], "past": ["Tatili ⟦düşündük⟧.", "We thought about the holiday."], "fut": ["Tatili ⟦düşüneceğiz⟧.", "We will think about the holiday."]}],
+    "hatırlamak": [{"aor": ["Onun adını ⟦hatırlarım⟧.", "I remember her name."], "cont": ["Onun adını ⟦hatırlıyorum⟧.", "I remember her name."], "past": ["Onun adını ⟦hatırladım⟧.", "I remembered her name."], "fut": ["Onun adını ⟦hatırlayacağım⟧.", "I will remember her name."]}, {"aor": ["Bu şarkıyı ⟦hatırlarsın⟧.", "You remember this song."], "cont": ["Bu şarkıyı ⟦hatırlıyorsun⟧.", "You remember this song."], "past": ["Bu şarkıyı ⟦hatırladın⟧.", "You remembered this song."], "fut": ["Bu şarkıyı ⟦hatırlayacaksın⟧.", "You will remember this song."]}],
+    "unutmak": [{"aor": ["Şemsiyemi ⟦unuturum⟧.", "I forget my umbrella."], "cont": ["Şemsiyemi ⟦unutuyorum⟧.", "I am forgetting my umbrella."], "past": ["Şemsiyemi ⟦unuttum⟧.", "I forgot my umbrella."], "fut": ["Şemsiyemi ⟦unutacağım⟧.", "I will forget my umbrella."]}, {"aor": ["Öğrenciler ödevlerini ⟦unuturlar⟧.", "The students forget their homework."], "cont": ["Öğrenciler ödevlerini ⟦unutuyorlar⟧.", "The students are forgetting their homework."], "past": ["Öğrenciler ödevlerini ⟦unuttular⟧.", "The students forgot their homework."], "fut": ["Öğrenciler ödevlerini ⟦unutacaklar⟧.", "The students will forget their homework."]}],
+    "gülmek": [{"aor": ["Bu şakaya ⟦güleriz⟧.", "We laugh at this joke."], "cont": ["Bu şakaya ⟦gülüyoruz⟧.", "We are laughing at this joke."], "past": ["Bu şakaya ⟦güldük⟧.", "We laughed at this joke."], "fut": ["Bu şakaya ⟦güleceğiz⟧.", "We will laugh at this joke."]}, {"aor": ["Bebek çok ⟦güler⟧.", "The baby laughs a lot."], "cont": ["Bebek çok ⟦gülüyor⟧.", "The baby is laughing a lot."], "past": ["Bebek çok ⟦güldü⟧.", "The baby laughed a lot."], "fut": ["Bebek çok ⟦gülecek⟧.", "The baby will laugh a lot."]}],
+    "ağlamak": [{"aor": ["Çocuklar bu filmde ⟦ağlarlar⟧.", "The children cry at this film."], "cont": ["Çocuklar bu filmde ⟦ağlıyorlar⟧.", "The children are crying at this film."], "past": ["Çocuklar bu filmde ⟦ağladılar⟧.", "The children cried at this film."], "fut": ["Çocuklar bu filmde ⟦ağlayacaklar⟧.", "The children will cry at this film."]}, {"aor": ["Sevinçten ⟦ağlarım⟧.", "I cry with joy."], "cont": ["Sevinçten ⟦ağlıyorum⟧.", "I am crying with joy."], "past": ["Sevinçten ⟦ağladım⟧.", "I cried with joy."], "fut": ["Sevinçten ⟦ağlayacağım⟧.", "I will cry with joy."]}],
+    "yüzmek": [{"aor": ["Her gün çocuklar havuzda ⟦yüzerler⟧.", "The children swim in the pool every day."], "cont": ["Bugün çocuklar havuzda ⟦yüzüyorlar⟧.", "The children are swimming in the pool today."], "past": ["Dün çocuklar havuzda ⟦yüzdüler⟧.", "The children swam in the pool yesterday."], "fut": ["Yarın çocuklar havuzda ⟦yüzecekler⟧.", "The children will swim in the pool tomorrow."]}, {"aor": ["Her yaz gölde ⟦yüzerim⟧.", "I swim in the lake every summer."], "cont": ["Bu yaz gölde ⟦yüzüyorum⟧.", "I am swimming in the lake this summer."], "past": ["Geçen yaz gölde ⟦yüzdüm⟧.", "I swam in the lake last summer."], "fut": ["Gelecek yaz gölde ⟦yüzeceğim⟧.", "I will swim in the lake next summer."]}],
+    "pişirmek": [{"aor": ["Her akşam makarna ⟦pişiririm⟧.", "I cook pasta every evening."], "cont": ["Bu akşam makarna ⟦pişiriyorum⟧.", "I am cooking pasta this evening."], "past": ["Dün akşam makarna ⟦pişirdim⟧.", "I cooked pasta yesterday evening."], "fut": ["Yarın akşam makarna ⟦pişireceğim⟧.", "I will cook pasta tomorrow evening."]}, {"aor": ["Hafta sonları babam balık ⟦pişirir⟧.", "My father cooks fish at weekends."], "cont": ["Bu hafta sonu babam balık ⟦pişiriyor⟧.", "My father is cooking fish this weekend."], "past": ["Geçen hafta sonu babam balık ⟦pişirdi⟧.", "My father cooked fish last weekend."], "fut": ["Gelecek hafta sonu babam balık ⟦pişirecek⟧.", "My father will cook fish next weekend."]}],
+    "yıkamak": [{"aor": ["Hafta sonları babam arabayı ⟦yıkar⟧.", "My father washes the car at weekends."], "cont": ["Bu hafta sonu babam arabayı ⟦yıkıyor⟧.", "My father is washing the car this weekend."], "past": ["Geçen hafta sonu babam arabayı ⟦yıkadı⟧.", "My father washed the car last weekend."], "fut": ["Gelecek hafta sonu babam arabayı ⟦yıkayacak⟧.", "My father will wash the car next weekend."]}, {"aor": ["Her akşam bulaşıkları ⟦yıkarım⟧.", "I wash the dishes every evening."], "cont": ["Bu akşam bulaşıkları ⟦yıkıyorum⟧.", "I am washing the dishes this evening."], "past": ["Dün akşam bulaşıkları ⟦yıkadım⟧.", "I washed the dishes yesterday evening."], "fut": ["Yarın akşam bulaşıkları ⟦yıkayacağım⟧.", "I will wash the dishes tomorrow evening."]}],
+    "temizlemek": [{"aor": ["Her gün annem mutfağı ⟦temizler⟧.", "My mother cleans the kitchen every day."], "cont": ["Bugün annem mutfağı ⟦temizliyor⟧.", "My mother is cleaning the kitchen today."], "past": ["Dün annem mutfağı ⟦temizledi⟧.", "My mother cleaned the kitchen yesterday."], "fut": ["Yarın annem mutfağı ⟦temizleyecek⟧.", "My mother will clean the kitchen tomorrow."]}, {"aor": ["Her hafta pencereleri ⟦temizlerim⟧.", "I clean the windows every week."], "cont": ["Bu hafta pencereleri ⟦temizliyorum⟧.", "I am cleaning the windows this week."], "past": ["Geçen hafta pencereleri ⟦temizledim⟧.", "I cleaned the windows last week."], "fut": ["Gelecek hafta pencereleri ⟦temizleyeceğim⟧.", "I will clean the windows next week."]}],
+    "giymek": [{"aor": ["Kızım mavi bir elbise ⟦giyer⟧.", "My daughter wears a blue dress."], "cont": ["Kızım mavi bir elbise ⟦giyiyor⟧.", "My daughter is wearing a blue dress."], "past": ["Kızım mavi bir elbise ⟦giydi⟧.", "My daughter wore a blue dress."], "fut": ["Kızım mavi bir elbise ⟦giyecek⟧.", "My daughter will wear a blue dress."]}, {"aor": ["Her yaz şort ⟦giyeriz⟧.", "We wear shorts every summer."], "cont": ["Bu yaz şort ⟦giyiyoruz⟧.", "We are wearing shorts this summer."], "past": ["Geçen yaz şort ⟦giydik⟧.", "We wore shorts last summer."], "fut": ["Gelecek yaz şort ⟦giyeceğiz⟧.", "We will wear shorts next summer."]}],
+    "getirmek": [{"aor": ["Her gün okula kitaplarımı ⟦getiririm⟧.", "I bring my books to school every day."], "cont": ["Bugün okula kitaplarımı ⟦getiriyorum⟧.", "I am bringing my books to school today."], "past": ["Dün okula kitaplarımı ⟦getirdim⟧.", "I brought my books to school yesterday."], "fut": ["Yarın okula kitaplarımı ⟦getireceğim⟧.", "I will bring my books to school tomorrow."]}, {"aor": ["Misafirler çiçek ⟦getirirler⟧.", "The guests bring flowers."], "cont": ["Misafirler çiçek ⟦getiriyorlar⟧.", "The guests are bringing flowers."], "past": ["Misafirler çiçek ⟦getirdiler⟧.", "The guests brought flowers."], "fut": ["Misafirler çiçek ⟦getirecekler⟧.", "The guests will bring flowers."]}],
+    "göndermek": [{"aor": ["Her hafta annem bana paket ⟦gönderir⟧.", "My mother sends me a parcel every week."], "cont": ["Bu hafta annem bana paket ⟦gönderiyor⟧.", "My mother is sending me a parcel this week."], "past": ["Geçen hafta annem bana paket ⟦gönderdi⟧.", "My mother sent me a parcel last week."], "fut": ["Gelecek hafta annem bana paket ⟦gönderecek⟧.", "My mother will send me a parcel next week."]}, {"aor": ["Her sabah patronuma e-posta ⟦gönderirim⟧.", "I send an email to my boss every morning."], "cont": ["Bu sabah patronuma e-posta ⟦gönderiyorum⟧.", "I am sending an email to my boss this morning."], "past": ["Dün sabah patronuma e-posta ⟦gönderdim⟧.", "I sent an email to my boss yesterday morning."], "fut": ["Yarın sabah patronuma e-posta ⟦göndereceğim⟧.", "I will send an email to my boss tomorrow morning."]}],
+    "kalmak": [{"aor": ["Hafta sonları kardeşim bizde ⟦kalır⟧.", "My brother stays with us at weekends."], "cont": ["Bu hafta sonu kardeşim bizde ⟦kalıyor⟧.", "My brother is staying with us this weekend."], "past": ["Geçen hafta sonu kardeşim bizde ⟦kaldı⟧.", "My brother stayed with us last weekend."], "fut": ["Gelecek hafta sonu kardeşim bizde ⟦kalacak⟧.", "My brother will stay with us next weekend."]}, {"aor": ["Her yaz turistler bu otelde ⟦kalırlar⟧.", "The tourists stay at this hotel every summer."], "cont": ["Bu yaz turistler bu otelde ⟦kalıyorlar⟧.", "The tourists are staying at this hotel this summer."], "past": ["Geçen yaz turistler bu otelde ⟦kaldılar⟧.", "The tourists stayed at this hotel last summer."], "fut": ["Gelecek yaz turistler bu otelde ⟦kalacaklar⟧.", "The tourists will stay at this hotel next summer."]}],
+    "dönmek": [{"aor": ["Her akşam babam işten geç ⟦döner⟧.", "My father comes back from work late every evening."], "cont": ["Bu akşam babam işten geç ⟦dönüyor⟧.", "My father is coming back from work late this evening."], "past": ["Dün akşam babam işten geç ⟦döndü⟧.", "My father came back from work late yesterday evening."], "fut": ["Yarın akşam babam işten geç ⟦dönecek⟧.", "My father will come back from work late tomorrow evening."]}, {"aor": ["Pazar günü tatilden ⟦döneriz⟧.", "We come back from holiday on Sunday."], "cont": ["Pazar günü tatilden ⟦dönüyoruz⟧.", "We are coming back from holiday on Sunday."], "past": ["Pazar günü tatilden ⟦döndük⟧.", "We came back from holiday on Sunday."], "fut": ["Pazar günü tatilden ⟦döneceğiz⟧.", "We will come back from holiday on Sunday."]}],
+    "girmek": [{"aor": ["Her hafta öğrenciler sınava ⟦girerler⟧.", "The students take an exam every week."], "cont": ["Bu hafta öğrenciler sınava ⟦giriyorlar⟧.", "The students are taking an exam this week."], "past": ["Geçen hafta öğrenciler sınava ⟦girdiler⟧.", "The students took an exam last week."], "fut": ["Gelecek hafta öğrenciler sınava ⟦girecekler⟧.", "The students will take an exam next week."]}, {"aor": ["Her akşam odaya sessizce ⟦girerim⟧.", "I go into the room quietly every evening."], "cont": ["Bu akşam odaya sessizce ⟦giriyorum⟧.", "I am going into the room quietly this evening."], "past": ["Dün akşam odaya sessizce ⟦girdim⟧.", "I went into the room quietly yesterday evening."], "fut": ["Yarın akşam odaya sessizce ⟦gireceğim⟧.", "I will go into the room quietly tomorrow evening."]}],
+    "çıkmak": [{"aor": ["Akşam yemeğinden sonra yürüyüşe ⟦çıkarız⟧.", "We go for a walk after dinner."], "cont": ["Akşam yemeğinden sonra yürüyüşe ⟦çıkıyoruz⟧.", "We are going for a walk after dinner."], "past": ["Akşam yemeğinden sonra yürüyüşe ⟦çıktık⟧.", "We went for a walk after dinner."], "fut": ["Akşam yemeğinden sonra yürüyüşe ⟦çıkacağız⟧.", "We will go for a walk after dinner."]}, {"aor": ["Her gün çocuklar bahçeye ⟦çıkarlar⟧.", "The children go out into the garden every day."], "cont": ["Bugün çocuklar bahçeye ⟦çıkıyorlar⟧.", "The children are going out into the garden today."], "past": ["Dün çocuklar bahçeye ⟦çıktılar⟧.", "The children went out into the garden yesterday."], "fut": ["Yarın çocuklar bahçeye ⟦çıkacaklar⟧.", "The children will go out into the garden tomorrow."]}],
+    "oynamak": [{"aor": ["Hafta sonları arkadaşlarımla satranç ⟦oynarım⟧.", "I play chess with my friends at weekends."], "cont": ["Bu hafta sonu arkadaşlarımla satranç ⟦oynuyorum⟧.", "I am playing chess with my friends this weekend."], "past": ["Geçen hafta sonu arkadaşlarımla satranç ⟦oynadım⟧.", "I played chess with my friends last weekend."], "fut": ["Gelecek hafta sonu arkadaşlarımla satranç ⟦oynayacağım⟧.", "I will play chess with my friends next weekend."]}, {"aor": ["Her gün kedi topla ⟦oynar⟧.", "The cat plays with the ball every day."], "cont": ["Bugün kedi topla ⟦oynuyor⟧.", "The cat is playing with the ball today."], "past": ["Dün kedi topla ⟦oynadı⟧.", "The cat played with the ball yesterday."], "fut": ["Yarın kedi topla ⟦oynayacak⟧.", "The cat will play with the ball tomorrow."]}],
+    "tanımak": [{"aor": ["Öğretmen bütün öğrencileri ⟦tanır⟧.", "The teacher knows all the students."], "cont": ["Öğretmen bütün öğrencileri ⟦tanıyor⟧.", "The teacher knows all the students."], "past": ["Öğretmen bütün öğrencileri ⟦tanıdı⟧.", "The teacher knew all the students."], "fut": ["Öğretmen bütün öğrencileri ⟦tanıyacak⟧.", "The teacher will know all the students."]}, {"aor": ["Komşularımızı ⟦tanırız⟧.", "We know our neighbours."], "cont": ["Komşularımızı ⟦tanıyoruz⟧.", "We know our neighbours."], "past": ["Komşularımızı ⟦tanıdık⟧.", "We knew our neighbours."], "fut": ["Komşularımızı ⟦tanıyacağız⟧.", "We will know our neighbours."]}],
+    "yaşamak": [{"aor": ["Berlin’de ⟦yaşarım⟧.", "I live in Berlin."], "cont": ["Berlin’de ⟦yaşıyorum⟧.", "I am living in Berlin."], "past": ["Berlin’de ⟦yaşadım⟧.", "I lived in Berlin."], "fut": ["Berlin’de ⟦yaşayacağım⟧.", "I will live in Berlin."]}, {"aor": ["Dedemler bir köyde ⟦yaşarlar⟧.", "My grandparents live in a village."], "cont": ["Dedemler bir köyde ⟦yaşıyorlar⟧.", "My grandparents are living in a village."], "past": ["Dedemler bir köyde ⟦yaşadılar⟧.", "My grandparents lived in a village."], "fut": ["Dedemler bir köyde ⟦yaşayacaklar⟧.", "My grandparents will live in a village."]}],
+    "durmak": [{"aor": ["Tren her istasyonda ⟦durur⟧.", "The train stops at every station."], "cont": ["Tren her istasyonda ⟦duruyor⟧.", "The train is stopping at every station."], "past": ["Tren her istasyonda ⟦durdu⟧.", "The train stopped at every station."], "fut": ["Tren her istasyonda ⟦duracak⟧.", "The train will stop at every station."]}, {"aor": ["Kırmızı ışıkta ⟦dururum⟧.", "I stop at the red light."], "cont": ["Kırmızı ışıkta ⟦duruyorum⟧.", "I am stopping at the red light."], "past": ["Kırmızı ışıkta ⟦durdum⟧.", "I stopped at the red light."], "fut": ["Kırmızı ışıkta ⟦duracağım⟧.", "I will stop at the red light."]}],
+    "taşımak": [{"aor": ["Kutuları ⟦taşırım⟧.", "I carry the boxes."], "cont": ["Kutuları ⟦taşıyorum⟧.", "I am carrying the boxes."], "past": ["Kutuları ⟦taşıdım⟧.", "I carried the boxes."], "fut": ["Kutuları ⟦taşıyacağım⟧.", "I will carry the boxes."]}, {"aor": ["Her gün işçiler tuğla ⟦taşırlar⟧.", "The workers carry bricks every day."], "cont": ["Bugün işçiler tuğla ⟦taşıyorlar⟧.", "The workers are carrying bricks today."], "past": ["Dün işçiler tuğla ⟦taşıdılar⟧.", "The workers carried bricks yesterday."], "fut": ["Yarın işçiler tuğla ⟦taşıyacaklar⟧.", "The workers will carry bricks tomorrow."]}],
+    "göstermek": [{"aor": ["Öğretmen bize resimleri ⟦gösterir⟧.", "The teacher shows us the pictures."], "cont": ["Öğretmen bize resimleri ⟦gösteriyor⟧.", "The teacher is showing us the pictures."], "past": ["Öğretmen bize resimleri ⟦gösterdi⟧.", "The teacher showed us the pictures."], "fut": ["Öğretmen bize resimleri ⟦gösterecek⟧.", "The teacher will show us the pictures."]}, {"aor": ["Arkadaşıma fotoğraflarımı ⟦gösteririm⟧.", "I show my friend my photos."], "cont": ["Arkadaşıma fotoğraflarımı ⟦gösteriyorum⟧.", "I am showing my friend my photos."], "past": ["Arkadaşıma fotoğraflarımı ⟦gösterdim⟧.", "I showed my friend my photos."], "fut": ["Arkadaşıma fotoğraflarımı ⟦göstereceğim⟧.", "I will show my friend my photos."]}],
+    "koymak": [{"aor": ["Annem sütü buzdolabına ⟦koyar⟧.", "My mother puts the milk in the fridge."], "cont": ["Annem sütü buzdolabına ⟦koyuyor⟧.", "My mother is putting the milk in the fridge."], "past": ["Annem sütü buzdolabına ⟦koydu⟧.", "My mother put the milk in the fridge."], "fut": ["Annem sütü buzdolabına ⟦koyacak⟧.", "My mother will put the milk in the fridge."]}, {"aor": ["Her akşam kitapları rafa ⟦koyarım⟧.", "I put the books on the shelf every evening."], "cont": ["Bu akşam kitapları rafa ⟦koyuyorum⟧.", "I am putting the books on the shelf this evening."], "past": ["Dün akşam kitapları rafa ⟦koydum⟧.", "I put the books on the shelf yesterday evening."], "fut": ["Yarın akşam kitapları rafa ⟦koyacağım⟧.", "I will put the books on the shelf tomorrow evening."]}],
+    "tutmak": [{"aor": ["Kapıyı ⟦tutarım⟧.", "I hold the door."], "cont": ["Kapıyı ⟦tutuyorum⟧.", "I am holding the door."], "past": ["Kapıyı ⟦tuttum⟧.", "I held the door."], "fut": ["Kapıyı ⟦tutacağım⟧.", "I will hold the door."]}, {"aor": ["Babam şemsiyeyi ⟦tutar⟧.", "My father holds the umbrella."], "cont": ["Babam şemsiyeyi ⟦tutuyor⟧.", "My father is holding the umbrella."], "past": ["Babam şemsiyeyi ⟦tuttu⟧.", "My father held the umbrella."], "fut": ["Babam şemsiyeyi ⟦tutacak⟧.", "My father will hold the umbrella."]}],
+    "duymak": [{"aor": ["Bu sesi ⟦duyarsın⟧.", "You hear this sound."], "cont": ["Bu sesi ⟦duyuyorsun⟧.", "You hear this sound."], "past": ["Bu sesi ⟦duydun⟧.", "You heard this sound."], "fut": ["Bu sesi ⟦duyacaksın⟧.", "You will hear this sound."]}, {"aor": ["Her akşam komşuların müziğini ⟦duyarız⟧.", "We hear the neighbours' music every evening."], "cont": ["Bu akşam komşuların müziğini ⟦duyuyoruz⟧.", "We hear the neighbours' music this evening."], "past": ["Dün akşam komşuların müziğini ⟦duyduk⟧.", "We heard the neighbours' music yesterday evening."], "fut": ["Yarın akşam komşuların müziğini ⟦duyacağız⟧.", "We will hear the neighbours' music tomorrow evening."]}],
+    "hissetmek": [{"aor": ["Her akşam çocuk kendini yorgun ⟦hisseder⟧.", "The child feels tired every evening."], "cont": ["Bu akşam çocuk kendini yorgun ⟦hissediyor⟧.", "The child feels tired this evening."], "past": ["Dün akşam çocuk kendini yorgun ⟦hissetti⟧.", "The child felt tired yesterday evening."], "fut": ["Yarın akşam çocuk kendini yorgun ⟦hissedecek⟧.", "The child will feel tired tomorrow evening."]}, {"aor": ["Kendimizi evimizde gibi ⟦hissederiz⟧.", "We feel at home."], "cont": ["Kendimizi evimizde gibi ⟦hissediyoruz⟧.", "We feel at home."], "past": ["Kendimizi evimizde gibi ⟦hissettik⟧.", "We felt at home."], "fut": ["Kendimizi evimizde gibi ⟦hissedeceğiz⟧.", "We will feel at home."]}]
+  },
+  nouns: {
+    "anne": [{"aor": ["Hafta sonları annem bana kek ⟦yapar⟧.", "My mother makes me a cake at weekends."], "cont": ["Bu hafta sonu annem bana kek ⟦yapıyor⟧.", "My mother is making me a cake this weekend."], "past": ["Geçen hafta sonu annem bana kek ⟦yaptı⟧.", "My mother made me a cake last weekend."], "fut": ["Gelecek hafta sonu annem bana kek ⟦yapacak⟧.", "My mother will make me a cake next weekend."]}, {"aor": ["Her yaz annem bahçede ⟦çalışır⟧.", "My mother works in the garden every summer."], "cont": ["Bu yaz annem bahçede ⟦çalışıyor⟧.", "My mother is working in the garden this summer."], "past": ["Geçen yaz annem bahçede ⟦çalıştı⟧.", "My mother worked in the garden last summer."], "fut": ["Gelecek yaz annem bahçede ⟦çalışacak⟧.", "My mother will work in the garden next summer."]}],
+    "baba": [{"aor": ["Her sabah babam beni okula ⟦götürür⟧.", "My father takes me to school every morning."], "cont": ["Bu sabah babam beni okula ⟦götürüyor⟧.", "My father is taking me to school this morning."], "past": ["Dün sabah babam beni okula ⟦götürdü⟧.", "My father took me to school yesterday morning."], "fut": ["Yarın sabah babam beni okula ⟦götürecek⟧.", "My father will take me to school tomorrow morning."]}, {"aor": ["Hafta sonları babam çok güzel yemek ⟦yapar⟧.", "My father cooks very well at weekends."], "cont": ["Bu hafta sonu babam çok güzel yemek ⟦yapıyor⟧.", "My father is cooking very well this weekend."], "past": ["Geçen hafta sonu babam çok güzel yemek ⟦yaptı⟧.", "My father cooked very well last weekend."], "fut": ["Gelecek hafta sonu babam çok güzel yemek ⟦yapacak⟧.", "My father will cook very well next weekend."]}],
+    "kardeş": [{"aor": ["Kardeşim üniversitede ⟦okur⟧.", "My brother studies at university."], "cont": ["Kardeşim üniversitede ⟦okuyor⟧.", "My brother is studying at university."], "past": ["Kardeşim üniversitede ⟦okudu⟧.", "My brother studied at university."], "fut": ["Kardeşim üniversitede ⟦okuyacak⟧.", "My brother will study at university."]}, {"aor": ["Hafta sonları kardeşimle sinemaya ⟦giderim⟧.", "I go to the cinema with my sister at weekends."], "cont": ["Bu hafta sonu kardeşimle sinemaya ⟦gidiyorum⟧.", "I am going to the cinema with my sister this weekend."], "past": ["Geçen hafta sonu kardeşimle sinemaya ⟦gittim⟧.", "I went to the cinema with my sister last weekend."], "fut": ["Gelecek hafta sonu kardeşimle sinemaya ⟦gideceğim⟧.", "I will go to the cinema with my sister next weekend."]}],
+    "abla": [{"aor": ["Her akşam ablam bana Türkçe ⟦öğretir⟧.", "My older sister teaches me Turkish every evening."], "cont": ["Bu akşam ablam bana Türkçe ⟦öğretiyor⟧.", "My older sister is teaching me Turkish this evening."], "past": ["Dün akşam ablam bana Türkçe ⟦öğretti⟧.", "My older sister taught me Turkish yesterday evening."], "fut": ["Yarın akşam ablam bana Türkçe ⟦öğretecek⟧.", "My older sister will teach me Turkish tomorrow evening."]}, {"aor": ["Ablam İzmir’de ⟦yaşar⟧.", "My older sister lives in Izmir."], "cont": ["Ablam İzmir’de ⟦yaşıyor⟧.", "My older sister is living in Izmir."], "past": ["Ablam İzmir’de ⟦yaşadı⟧.", "My older sister lived in Izmir."], "fut": ["Ablam İzmir’de ⟦yaşayacak⟧.", "My older sister will live in Izmir."]}],
+    "ağabey": [{"aor": ["Ağabeyim bir bankada ⟦çalışır⟧.", "My older brother works at a bank."], "cont": ["Ağabeyim bir bankada ⟦çalışıyor⟧.", "My older brother is working at a bank."], "past": ["Ağabeyim bir bankada ⟦çalıştı⟧.", "My older brother worked at a bank."], "fut": ["Ağabeyim bir bankada ⟦çalışacak⟧.", "My older brother will work at a bank."]}, {"aor": ["Ağabeyim bana yardım ⟦eder⟧.", "My older brother helps me."], "cont": ["Ağabeyim bana yardım ⟦ediyor⟧.", "My older brother is helping me."], "past": ["Ağabeyim bana yardım ⟦etti⟧.", "My older brother helped me."], "fut": ["Ağabeyim bana yardım ⟦edecek⟧.", "My older brother will help me."]}],
+    "çocuk": [{"aor": ["Her gün çocuklar okulda resim ⟦yaparlar⟧.", "The children paint pictures at school every day."], "cont": ["Bugün çocuklar okulda resim ⟦yapıyorlar⟧.", "The children are painting pictures at school today."], "past": ["Dün çocuklar okulda resim ⟦yaptılar⟧.", "The children painted pictures at school yesterday."], "fut": ["Yarın çocuklar okulda resim ⟦yapacaklar⟧.", "The children will paint pictures at school tomorrow."]}, {"aor": ["Her akşam çocuk annesini ⟦bekler⟧.", "The child waits for his mother every evening."], "cont": ["Bu akşam çocuk annesini ⟦bekliyor⟧.", "The child is waiting for his mother this evening."], "past": ["Dün akşam çocuk annesini ⟦bekledi⟧.", "The child waited for his mother yesterday evening."], "fut": ["Yarın akşam çocuk annesini ⟦bekleyecek⟧.", "The child will wait for his mother tomorrow evening."]}],
+    "arkadaş": [{"aor": ["Her gün arkadaşım bana mesaj ⟦gönderir⟧.", "My friend sends me a message every day."], "cont": ["Bugün arkadaşım bana mesaj ⟦gönderiyor⟧.", "My friend is sending me a message today."], "past": ["Dün arkadaşım bana mesaj ⟦gönderdi⟧.", "My friend sent me a message yesterday."], "fut": ["Yarın arkadaşım bana mesaj ⟦gönderecek⟧.", "My friend will send me a message tomorrow."]}, {"aor": ["Hafta sonları arkadaşlarımla futbol ⟦oynarım⟧.", "I play football with my friends at weekends."], "cont": ["Bu hafta sonu arkadaşlarımla futbol ⟦oynuyorum⟧.", "I am playing football with my friends this weekend."], "past": ["Geçen hafta sonu arkadaşlarımla futbol ⟦oynadım⟧.", "I played football with my friends last weekend."], "fut": ["Gelecek hafta sonu arkadaşlarımla futbol ⟦oynayacağım⟧.", "I will play football with my friends next weekend."]}],
+    "adam": [{"aor": ["Her sabah yaşlı adam bankta ⟦oturur⟧.", "The old man sits on the bench every morning."], "cont": ["Bu sabah yaşlı adam bankta ⟦oturuyor⟧.", "The old man is sitting on the bench this morning."], "past": ["Dün sabah yaşlı adam bankta ⟦oturdu⟧.", "The old man sat on the bench yesterday morning."], "fut": ["Yarın sabah yaşlı adam bankta ⟦oturacak⟧.", "The old man will sit on the bench tomorrow morning."]}, {"aor": ["Adam yolu ⟦sorar⟧.", "The man asks the way."], "cont": ["Adam yolu ⟦soruyor⟧.", "The man is asking the way."], "past": ["Adam yolu ⟦sordu⟧.", "The man asked the way."], "fut": ["Adam yolu ⟦soracak⟧.", "The man will ask the way."]}],
+    "kadın": [{"aor": ["Hafta sonları kadın pazarda sebze ⟦satar⟧.", "The woman sells vegetables at the market at weekends."], "cont": ["Bu hafta sonu kadın pazarda sebze ⟦satıyor⟧.", "The woman is selling vegetables at the market this weekend."], "past": ["Geçen hafta sonu kadın pazarda sebze ⟦sattı⟧.", "The woman sold vegetables at the market last weekend."], "fut": ["Gelecek hafta sonu kadın pazarda sebze ⟦satacak⟧.", "The woman will sell vegetables at the market next weekend."]}, {"aor": ["Her gün yaşlı kadın kedisine ⟦bakar⟧.", "The old woman looks after her cat every day."], "cont": ["Bugün yaşlı kadın kedisine ⟦bakıyor⟧.", "The old woman is looking after her cat today."], "past": ["Dün yaşlı kadın kedisine ⟦baktı⟧.", "The old woman looked after her cat yesterday."], "fut": ["Yarın yaşlı kadın kedisine ⟦bakacak⟧.", "The old woman will look after her cat tomorrow."]}],
+    "kız": [{"aor": ["Her akşam kızım piyano ⟦çalar⟧.", "My daughter plays the piano every evening."], "cont": ["Bu akşam kızım piyano ⟦çalıyor⟧.", "My daughter is playing the piano this evening."], "past": ["Dün akşam kızım piyano ⟦çaldı⟧.", "My daughter played the piano yesterday evening."], "fut": ["Yarın akşam kızım piyano ⟦çalacak⟧.", "My daughter will play the piano tomorrow evening."]}, {"aor": ["Her gün küçük kız bebeğiyle ⟦oynar⟧.", "The little girl plays with her doll every day."], "cont": ["Bugün küçük kız bebeğiyle ⟦oynuyor⟧.", "The little girl is playing with her doll today."], "past": ["Dün küçük kız bebeğiyle ⟦oynadı⟧.", "The little girl played with her doll yesterday."], "fut": ["Yarın küçük kız bebeğiyle ⟦oynayacak⟧.", "The little girl will play with her doll tomorrow."]}],
+    "oğul": [{"aor": ["Her akşam oğlum ödevini ⟦yapar⟧.", "My son does his homework every evening."], "cont": ["Bu akşam oğlum ödevini ⟦yapıyor⟧.", "My son is doing his homework this evening."], "past": ["Dün akşam oğlum ödevini ⟦yaptı⟧.", "My son did his homework yesterday evening."], "fut": ["Yarın akşam oğlum ödevini ⟦yapacak⟧.", "My son will do his homework tomorrow evening."]}, {"aor": ["Oğlum erken ⟦yatar⟧.", "My son goes to bed early."], "cont": ["Oğlum erken ⟦yatıyor⟧.", "My son is going to bed early."], "past": ["Oğlum erken ⟦yattı⟧.", "My son went to bed early."], "fut": ["Oğlum erken ⟦yatacak⟧.", "My son will go to bed early."]}],
+    "aile": [{"aor": ["Hafta sonları ailece kahvaltı ⟦yaparız⟧.", "We have breakfast as a family at weekends."], "cont": ["Bu hafta sonu ailece kahvaltı ⟦yapıyoruz⟧.", "We are having breakfast as a family this weekend."], "past": ["Geçen hafta sonu ailece kahvaltı ⟦yaptık⟧.", "We had breakfast as a family last weekend."], "fut": ["Gelecek hafta sonu ailece kahvaltı ⟦yapacağız⟧.", "We will have breakfast as a family next weekend."]}, {"aor": ["Her yaz ailem tatile ⟦gider⟧.", "My family goes on holiday every summer."], "cont": ["Bu yaz ailem tatile ⟦gidiyor⟧.", "My family is going on holiday this summer."], "past": ["Geçen yaz ailem tatile ⟦gitti⟧.", "My family went on holiday last summer."], "fut": ["Gelecek yaz ailem tatile ⟦gidecek⟧.", "My family will go on holiday next summer."]}],
+    "bebek": [{"aor": ["Bebek beşikte ⟦uyur⟧.", "The baby sleeps in the cradle."], "cont": ["Bebek beşikte ⟦uyuyor⟧.", "The baby is sleeping in the cradle."], "past": ["Bebek beşikte ⟦uyudu⟧.", "The baby slept in the cradle."], "fut": ["Bebek beşikte ⟦uyuyacak⟧.", "The baby will sleep in the cradle."]}, {"aor": ["Bebek annesine ⟦gülümser⟧.", "The baby smiles at his mother."], "cont": ["Bebek annesine ⟦gülümsüyor⟧.", "The baby is smiling at his mother."], "past": ["Bebek annesine ⟦gülümsedi⟧.", "The baby smiled at his mother."], "fut": ["Bebek annesine ⟦gülümseyecek⟧.", "The baby will smile at his mother."]}],
+    "insan": [{"aor": ["Her sabah insanlar durakta otobüsü ⟦beklerler⟧.", "People wait for the bus at the stop every morning."], "cont": ["Bu sabah insanlar durakta otobüsü ⟦bekliyorlar⟧.", "People are waiting for the bus at the stop this morning."], "past": ["Dün sabah insanlar durakta otobüsü ⟦beklediler⟧.", "People waited for the bus at the stop yesterday morning."], "fut": ["Yarın sabah insanlar durakta otobüsü ⟦bekleyecekler⟧.", "People will wait for the bus at the stop tomorrow morning."]}, {"aor": ["İnsanlar bu şehirde çok ⟦çalışırlar⟧.", "People work a lot in this city."], "cont": ["İnsanlar bu şehirde çok ⟦çalışıyorlar⟧.", "People are working a lot in this city."], "past": ["İnsanlar bu şehirde çok ⟦çalıştılar⟧.", "People worked a lot in this city."], "fut": ["İnsanlar bu şehirde çok ⟦çalışacaklar⟧.", "People will work a lot in this city."]}],
+    "ev": [{"aor": ["Yeni bir ev ⟦ararız⟧.", "We look for a new house."], "cont": ["Yeni bir ev ⟦arıyoruz⟧.", "We are looking for a new house."], "past": ["Yeni bir ev ⟦aradık⟧.", "We looked for a new house."], "fut": ["Yeni bir ev ⟦arayacağız⟧.", "We will look for a new house."]}, {"aor": ["Her akşam babam eve erken ⟦döner⟧.", "My father comes back home early every evening."], "cont": ["Bu akşam babam eve erken ⟦dönüyor⟧.", "My father is coming back home early this evening."], "past": ["Dün akşam babam eve erken ⟦döndü⟧.", "My father came back home early yesterday evening."], "fut": ["Yarın akşam babam eve erken ⟦dönecek⟧.", "My father will come back home early tomorrow evening."]}],
+    "oda": [{"aor": ["Her akşam odamda ⟦çalışırım⟧.", "I study in my room every evening."], "cont": ["Bu akşam odamda ⟦çalışıyorum⟧.", "I am studying in my room this evening."], "past": ["Dün akşam odamda ⟦çalıştım⟧.", "I studied in my room yesterday evening."], "fut": ["Yarın akşam odamda ⟦çalışacağım⟧.", "I will study in my room tomorrow evening."]}, {"aor": ["Her akşam kardeşim odasında müzik ⟦dinler⟧.", "My brother listens to music in his room every evening."], "cont": ["Bu akşam kardeşim odasında müzik ⟦dinliyor⟧.", "My brother is listening to music in his room this evening."], "past": ["Dün akşam kardeşim odasında müzik ⟦dinledi⟧.", "My brother listened to music in his room yesterday evening."], "fut": ["Yarın akşam kardeşim odasında müzik ⟦dinleyecek⟧.", "My brother will listen to music in his room tomorrow evening."]}],
+    "kapı": [{"aor": ["Her sabah postacı kapıyı ⟦çalar⟧.", "The postman knocks on the door every morning."], "cont": ["Bu sabah postacı kapıyı ⟦çalıyor⟧.", "The postman is knocking on the door this morning."], "past": ["Dün sabah postacı kapıyı ⟦çaldı⟧.", "The postman knocked on the door yesterday morning."], "fut": ["Yarın sabah postacı kapıyı ⟦çalacak⟧.", "The postman will knock on the door tomorrow morning."]}, {"aor": ["Her akşam kapıyı ⟦kilitlerim⟧.", "I lock the door every evening."], "cont": ["Bu akşam kapıyı ⟦kilitliyorum⟧.", "I am locking the door this evening."], "past": ["Dün akşam kapıyı ⟦kilitledim⟧.", "I locked the door yesterday evening."], "fut": ["Yarın akşam kapıyı ⟦kilitleyeceğim⟧.", "I will lock the door tomorrow evening."]}],
+    "pencere": [{"aor": ["Her gün kedi pencereden dışarı ⟦bakar⟧.", "The cat looks out of the window every day."], "cont": ["Bugün kedi pencereden dışarı ⟦bakıyor⟧.", "The cat is looking out of the window today."], "past": ["Dün kedi pencereden dışarı ⟦baktı⟧.", "The cat looked out of the window yesterday."], "fut": ["Yarın kedi pencereden dışarı ⟦bakacak⟧.", "The cat will look out of the window tomorrow."]}, {"aor": ["Her hafta pencereyi ⟦temizlerim⟧.", "I clean the window every week."], "cont": ["Bu hafta pencereyi ⟦temizliyorum⟧.", "I am cleaning the window this week."], "past": ["Geçen hafta pencereyi ⟦temizledim⟧.", "I cleaned the window last week."], "fut": ["Gelecek hafta pencereyi ⟦temizleyeceğim⟧.", "I will clean the window next week."]}],
+    "masa": [{"aor": ["Her sabah masada kahvaltı ⟦yaparız⟧.", "We have breakfast at the table every morning."], "cont": ["Bu sabah masada kahvaltı ⟦yapıyoruz⟧.", "We are having breakfast at the table this morning."], "past": ["Dün sabah masada kahvaltı ⟦yaptık⟧.", "We had breakfast at the table yesterday morning."], "fut": ["Yarın sabah masada kahvaltı ⟦yapacağız⟧.", "We will have breakfast at the table tomorrow morning."]}, {"aor": ["Her akşam annem masaya tabakları ⟦koyar⟧.", "My mother puts the plates on the table every evening."], "cont": ["Bu akşam annem masaya tabakları ⟦koyuyor⟧.", "My mother is putting the plates on the table this evening."], "past": ["Dün akşam annem masaya tabakları ⟦koydu⟧.", "My mother put the plates on the table yesterday evening."], "fut": ["Yarın akşam annem masaya tabakları ⟦koyacak⟧.", "My mother will put the plates on the table tomorrow evening."]}],
+    "sandalye": [{"aor": ["Sandalyeyi pencerenin yanına ⟦koyarım⟧.", "I put the chair next to the window."], "cont": ["Sandalyeyi pencerenin yanına ⟦koyuyorum⟧.", "I am putting the chair next to the window."], "past": ["Sandalyeyi pencerenin yanına ⟦koydum⟧.", "I put the chair next to the window."], "fut": ["Sandalyeyi pencerenin yanına ⟦koyacağım⟧.", "I will put the chair next to the window."]}, {"aor": ["Misafirler sandalyelere ⟦otururlar⟧.", "The guests sit on the chairs."], "cont": ["Misafirler sandalyelere ⟦oturuyorlar⟧.", "The guests are sitting on the chairs."], "past": ["Misafirler sandalyelere ⟦oturdular⟧.", "The guests sat on the chairs."], "fut": ["Misafirler sandalyelere ⟦oturacaklar⟧.", "The guests will sit on the chairs."]}],
+    "yatak": [{"aor": ["Her sabah yatağımı ⟦yaparım⟧.", "I make my bed every morning."], "cont": ["Bu sabah yatağımı ⟦yapıyorum⟧.", "I am making my bed this morning."], "past": ["Dün sabah yatağımı ⟦yaptım⟧.", "I made my bed yesterday morning."], "fut": ["Yarın sabah yatağımı ⟦yapacağım⟧.", "I will make my bed tomorrow morning."]}, {"aor": ["Her gün kedi yatağın üstünde ⟦uyur⟧.", "The cat sleeps on the bed every day."], "cont": ["Bugün kedi yatağın üstünde ⟦uyuyor⟧.", "The cat is sleeping on the bed today."], "past": ["Dün kedi yatağın üstünde ⟦uyudu⟧.", "The cat slept on the bed yesterday."], "fut": ["Yarın kedi yatağın üstünde ⟦uyuyacak⟧.", "The cat will sleep on the bed tomorrow."]}],
+    "mutfak": [{"aor": ["Her sabah mutfakta kahvaltı ⟦yaparız⟧.", "We have breakfast in the kitchen every morning."], "cont": ["Bu sabah mutfakta kahvaltı ⟦yapıyoruz⟧.", "We are having breakfast in the kitchen this morning."], "past": ["Dün sabah mutfakta kahvaltı ⟦yaptık⟧.", "We had breakfast in the kitchen yesterday morning."], "fut": ["Yarın sabah mutfakta kahvaltı ⟦yapacağız⟧.", "We will have breakfast in the kitchen tomorrow morning."]}, {"aor": ["Her akşam mutfağı ⟦temizlerim⟧.", "I clean the kitchen every evening."], "cont": ["Bu akşam mutfağı ⟦temizliyorum⟧.", "I am cleaning the kitchen this evening."], "past": ["Dün akşam mutfağı ⟦temizledim⟧.", "I cleaned the kitchen yesterday evening."], "fut": ["Yarın akşam mutfağı ⟦temizleyeceğim⟧.", "I will clean the kitchen tomorrow evening."]}],
+    "banyo": [{"aor": ["Her sabah banyoda duş ⟦alırım⟧.", "I have a shower in the bathroom every morning."], "cont": ["Bu sabah banyoda duş ⟦alıyorum⟧.", "I am having a shower in the bathroom this morning."], "past": ["Dün sabah banyoda duş ⟦aldım⟧.", "I had a shower in the bathroom yesterday morning."], "fut": ["Yarın sabah banyoda duş ⟦alacağım⟧.", "I will have a shower in the bathroom tomorrow morning."]}, {"aor": ["Hafta sonları babam banyoyu ⟦temizler⟧.", "My father cleans the bathroom at weekends."], "cont": ["Bu hafta sonu babam banyoyu ⟦temizliyor⟧.", "My father is cleaning the bathroom this weekend."], "past": ["Geçen hafta sonu babam banyoyu ⟦temizledi⟧.", "My father cleaned the bathroom last weekend."], "fut": ["Gelecek hafta sonu babam banyoyu ⟦temizleyecek⟧.", "My father will clean the bathroom next weekend."]}],
+    "anahtar": [{"aor": ["Anahtarı kapının yanına ⟦koyarım⟧.", "I put the key next to the door."], "cont": ["Anahtarı kapının yanına ⟦koyuyorum⟧.", "I am putting the key next to the door."], "past": ["Anahtarı kapının yanına ⟦koydum⟧.", "I put the key next to the door."], "fut": ["Anahtarı kapının yanına ⟦koyacağım⟧.", "I will put the key next to the door."]}, {"aor": ["Annem anahtarı ⟦bulur⟧.", "My mother finds the key."], "cont": ["Annem anahtarı ⟦buluyor⟧.", "My mother is finding the key."], "past": ["Annem anahtarı ⟦buldu⟧.", "My mother found the key."], "fut": ["Annem anahtarı ⟦bulacak⟧.", "My mother will find the key."]}],
+    "duvar": [{"aor": ["Duvarı maviye ⟦boyarız⟧.", "We paint the wall blue."], "cont": ["Duvarı maviye ⟦boyuyoruz⟧.", "We are painting the wall blue."], "past": ["Duvarı maviye ⟦boyadık⟧.", "We painted the wall blue."], "fut": ["Duvarı maviye ⟦boyayacağız⟧.", "We will paint the wall blue."]}, {"aor": ["Çocuk duvara resim ⟦çizer⟧.", "The child draws on the wall."], "cont": ["Çocuk duvara resim ⟦çiziyor⟧.", "The child is drawing on the wall."], "past": ["Çocuk duvara resim ⟦çizdi⟧.", "The child drew on the wall."], "fut": ["Çocuk duvara resim ⟦çizecek⟧.", "The child will draw on the wall."]}],
+    "ekmek": [{"aor": ["Her sabah fırıncı ekmek ⟦yapar⟧.", "The baker makes bread every morning."], "cont": ["Bu sabah fırıncı ekmek ⟦yapıyor⟧.", "The baker is making bread this morning."], "past": ["Dün sabah fırıncı ekmek ⟦yaptı⟧.", "The baker made bread yesterday morning."], "fut": ["Yarın sabah fırıncı ekmek ⟦yapacak⟧.", "The baker will make bread tomorrow morning."]}, {"aor": ["Kahvaltıda ekmek ⟦yeriz⟧.", "We eat bread at breakfast."], "cont": ["Kahvaltıda ekmek ⟦yiyoruz⟧.", "We are eating bread at breakfast."], "past": ["Kahvaltıda ekmek ⟦yedik⟧.", "We ate bread at breakfast."], "fut": ["Kahvaltıda ekmek ⟦yiyeceğiz⟧.", "We will eat bread at breakfast."]}],
+    "su": [{"aor": ["Her yaz çocuklar çok su ⟦içerler⟧.", "The children drink a lot of water every summer."], "cont": ["Bu yaz çocuklar çok su ⟦içiyorlar⟧.", "The children are drinking a lot of water this summer."], "past": ["Geçen yaz çocuklar çok su ⟦içtiler⟧.", "The children drank a lot of water last summer."], "fut": ["Gelecek yaz çocuklar çok su ⟦içecekler⟧.", "The children will drink a lot of water next summer."]}, {"aor": ["Her sabah annem çiçeklere su ⟦verir⟧.", "My mother waters the flowers every morning."], "cont": ["Bu sabah annem çiçeklere su ⟦veriyor⟧.", "My mother is watering the flowers this morning."], "past": ["Dün sabah annem çiçeklere su ⟦verdi⟧.", "My mother watered the flowers yesterday morning."], "fut": ["Yarın sabah annem çiçeklere su ⟦verecek⟧.", "My mother will water the flowers tomorrow morning."]}],
+    "çay": [{"aor": ["Annem misafirlere çay ⟦yapar⟧.", "My mother makes tea for the guests."], "cont": ["Annem misafirlere çay ⟦yapıyor⟧.", "My mother is making tea for the guests."], "past": ["Annem misafirlere çay ⟦yaptı⟧.", "My mother made tea for the guests."], "fut": ["Annem misafirlere çay ⟦yapacak⟧.", "My mother will make tea for the guests."]}, {"aor": ["Çaya iki şeker ⟦koyarım⟧.", "I put two sugars in my tea."], "cont": ["Çaya iki şeker ⟦koyuyorum⟧.", "I am putting two sugars in my tea."], "past": ["Çaya iki şeker ⟦koydum⟧.", "I put two sugars in my tea."], "fut": ["Çaya iki şeker ⟦koyacağım⟧.", "I will put two sugars in my tea."]}],
+    "kahve": [{"aor": ["Hafta sonları kafede kahve ⟦içeriz⟧.", "We drink coffee at a café at weekends."], "cont": ["Bu hafta sonu kafede kahve ⟦içiyoruz⟧.", "We are drinking coffee at a café this weekend."], "past": ["Geçen hafta sonu kafede kahve ⟦içtik⟧.", "We drank coffee at a café last weekend."], "fut": ["Gelecek hafta sonu kafede kahve ⟦içeceğiz⟧.", "We will drink coffee at a café next weekend."]}, {"aor": ["Arkadaşıma kahve ⟦ısmarlarım⟧.", "I buy my friend a coffee."], "cont": ["Arkadaşıma kahve ⟦ısmarlıyorum⟧.", "I am buying my friend a coffee."], "past": ["Arkadaşıma kahve ⟦ısmarladım⟧.", "I bought my friend a coffee."], "fut": ["Arkadaşıma kahve ⟦ısmarlayacağım⟧.", "I will buy my friend a coffee."]}],
+    "süt": [{"aor": ["Her gün marketten süt ⟦alırım⟧.", "I buy milk at the supermarket every day."], "cont": ["Bugün marketten süt ⟦alıyorum⟧.", "I am buying milk at the supermarket today."], "past": ["Dün marketten süt ⟦aldım⟧.", "I bought milk at the supermarket yesterday."], "fut": ["Yarın marketten süt ⟦alacağım⟧.", "I will buy milk at the supermarket tomorrow."]}, {"aor": ["Her sabah kedi süt ⟦içer⟧.", "The cat drinks milk every morning."], "cont": ["Bu sabah kedi süt ⟦içiyor⟧.", "The cat is drinking milk this morning."], "past": ["Dün sabah kedi süt ⟦içti⟧.", "The cat drank milk yesterday morning."], "fut": ["Yarın sabah kedi süt ⟦içecek⟧.", "The cat will drink milk tomorrow morning."]}],
+    "peynir": [{"aor": ["Hafta sonları kahvaltıda peynir ve zeytin ⟦yeriz⟧.", "We eat cheese and olives at breakfast at weekends."], "cont": ["Bu hafta sonu kahvaltıda peynir ve zeytin ⟦yiyoruz⟧.", "We are eating cheese and olives at breakfast this weekend."], "past": ["Geçen hafta sonu kahvaltıda peynir ve zeytin ⟦yedik⟧.", "We ate cheese and olives at breakfast last weekend."], "fut": ["Gelecek hafta sonu kahvaltıda peynir ve zeytin ⟦yiyeceğiz⟧.", "We will eat cheese and olives at breakfast next weekend."]}, {"aor": ["Her hafta annem pazardan peynir ⟦alır⟧.", "My mother buys cheese at the market every week."], "cont": ["Bu hafta annem pazardan peynir ⟦alıyor⟧.", "My mother is buying cheese at the market this week."], "past": ["Geçen hafta annem pazardan peynir ⟦aldı⟧.", "My mother bought cheese at the market last week."], "fut": ["Gelecek hafta annem pazardan peynir ⟦alacak⟧.", "My mother will buy cheese at the market next week."]}],
+    "yumurta": [{"aor": ["Her sabah kahvaltıda iki yumurta ⟦yerim⟧.", "I eat two eggs for breakfast every morning."], "cont": ["Bu sabah kahvaltıda iki yumurta ⟦yiyorum⟧.", "I am eating two eggs for breakfast this morning."], "past": ["Dün sabah kahvaltıda iki yumurta ⟦yedim⟧.", "I ate two eggs for breakfast yesterday morning."], "fut": ["Yarın sabah kahvaltıda iki yumurta ⟦yiyeceğim⟧.", "I will eat two eggs for breakfast tomorrow morning."]}, {"aor": ["Her gün tavuk yumurta ⟦yumurtlar⟧.", "The hen lays an egg every day."], "cont": ["Bugün tavuk yumurta ⟦yumurtluyor⟧.", "The hen is laying an egg today."], "past": ["Dün tavuk yumurta ⟦yumurtladı⟧.", "The hen laid an egg yesterday."], "fut": ["Yarın tavuk yumurta ⟦yumurtlayacak⟧.", "The hen will lay an egg tomorrow."]}],
+    "et": [{"aor": ["Her yaz mangalda et ⟦pişiririz⟧.", "We cook meat on the barbecue every summer."], "cont": ["Bu yaz mangalda et ⟦pişiriyoruz⟧.", "We are cooking meat on the barbecue this summer."], "past": ["Geçen yaz mangalda et ⟦pişirdik⟧.", "We cooked meat on the barbecue last summer."], "fut": ["Gelecek yaz mangalda et ⟦pişireceğiz⟧.", "We will cook meat on the barbecue next summer."]}, {"aor": ["Her sabah kasap eti ⟦keser⟧.", "The butcher cuts the meat every morning."], "cont": ["Bu sabah kasap eti ⟦kesiyor⟧.", "The butcher is cutting the meat this morning."], "past": ["Dün sabah kasap eti ⟦kesti⟧.", "The butcher cut the meat yesterday morning."], "fut": ["Yarın sabah kasap eti ⟦kesecek⟧.", "The butcher will cut the meat tomorrow morning."]}],
+    "tavuk": [{"aor": ["Hafta sonları annem fırında tavuk ⟦pişirir⟧.", "My mother cooks chicken in the oven at weekends."], "cont": ["Bu hafta sonu annem fırında tavuk ⟦pişiriyor⟧.", "My mother is cooking chicken in the oven this weekend."], "past": ["Geçen hafta sonu annem fırında tavuk ⟦pişirdi⟧.", "My mother cooked chicken in the oven last weekend."], "fut": ["Gelecek hafta sonu annem fırında tavuk ⟦pişirecek⟧.", "My mother will cook chicken in the oven next weekend."]}, {"aor": ["Marketten tavuk ⟦alırım⟧.", "I buy chicken at the supermarket."], "cont": ["Marketten tavuk ⟦alıyorum⟧.", "I am buying chicken at the supermarket."], "past": ["Marketten tavuk ⟦aldım⟧.", "I bought chicken at the supermarket."], "fut": ["Marketten tavuk ⟦alacağım⟧.", "I will buy chicken at the supermarket."]}],
+    "balık": [{"aor": ["Her yaz denizin yanında balık ⟦yeriz⟧.", "We eat fish by the sea every summer."], "cont": ["Bu yaz denizin yanında balık ⟦yiyoruz⟧.", "We are eating fish by the sea this summer."], "past": ["Geçen yaz denizin yanında balık ⟦yedik⟧.", "We ate fish by the sea last summer."], "fut": ["Gelecek yaz denizin yanında balık ⟦yiyeceğiz⟧.", "We will eat fish by the sea next summer."]}, {"aor": ["Kedi balığı ⟦sever⟧.", "The cat loves fish."], "cont": ["Kedi balığı ⟦seviyor⟧.", "The cat loves fish."], "past": ["Kedi balığı ⟦sevdi⟧.", "The cat loved fish."], "fut": ["Kedi balığı ⟦sevecek⟧.", "The cat will love fish."]}],
+    "elma": [{"aor": ["Her yaz çocuklar ağaçtan elma ⟦toplarlar⟧.", "The children pick apples from the tree every summer."], "cont": ["Bu yaz çocuklar ağaçtan elma ⟦topluyorlar⟧.", "The children are picking apples from the tree this summer."], "past": ["Geçen yaz çocuklar ağaçtan elma ⟦topladılar⟧.", "The children picked apples from the tree last summer."], "fut": ["Gelecek yaz çocuklar ağaçtan elma ⟦toplayacaklar⟧.", "The children will pick apples from the tree next summer."]}, {"aor": ["Her hafta bir kilo elma ⟦alırım⟧.", "I buy a kilo of apples every week."], "cont": ["Bu hafta bir kilo elma ⟦alıyorum⟧.", "I am buying a kilo of apples this week."], "past": ["Geçen hafta bir kilo elma ⟦aldım⟧.", "I bought a kilo of apples last week."], "fut": ["Gelecek hafta bir kilo elma ⟦alacağım⟧.", "I will buy a kilo of apples next week."]}],
+    "şeker": [{"aor": ["Kardeşim çok şeker ⟦yer⟧.", "My brother eats a lot of sweets."], "cont": ["Kardeşim çok şeker ⟦yiyor⟧.", "My brother is eating a lot of sweets."], "past": ["Kardeşim çok şeker ⟦yedi⟧.", "My brother ate a lot of sweets."], "fut": ["Kardeşim çok şeker ⟦yiyecek⟧.", "My brother will eat a lot of sweets."]}, {"aor": ["Kahveye şeker ⟦koyarım⟧.", "I put sugar in my coffee."], "cont": ["Kahveye şeker ⟦koyuyorum⟧.", "I am putting sugar in my coffee."], "past": ["Kahveye şeker ⟦koydum⟧.", "I put sugar in my coffee."], "fut": ["Kahveye şeker ⟦koyacağım⟧.", "I will put sugar in my coffee."]}],
+    "tuz": [{"aor": ["Salataya biraz tuz ⟦koyarım⟧.", "I put a little salt on the salad."], "cont": ["Salataya biraz tuz ⟦koyuyorum⟧.", "I am putting a little salt on the salad."], "past": ["Salataya biraz tuz ⟦koydum⟧.", "I put a little salt on the salad."], "fut": ["Salataya biraz tuz ⟦koyacağım⟧.", "I will put a little salt on the salad."]}, {"aor": ["Garson tuzu ⟦getirir⟧.", "The waiter brings the salt."], "cont": ["Garson tuzu ⟦getiriyor⟧.", "The waiter is bringing the salt."], "past": ["Garson tuzu ⟦getirdi⟧.", "The waiter brought the salt."], "fut": ["Garson tuzu ⟦getirecek⟧.", "The waiter will bring the salt."]}],
+    "yemek": [{"aor": ["Annem çok güzel yemek ⟦yapar⟧.", "My mother cooks very well."], "cont": ["Annem çok güzel yemek ⟦yapıyor⟧.", "My mother is cooking very well."], "past": ["Annem çok güzel yemek ⟦yaptı⟧.", "My mother cooked very well."], "fut": ["Annem çok güzel yemek ⟦yapacak⟧.", "My mother will cook very well."]}, {"aor": ["Akşam yemeğini saat yedide ⟦yeriz⟧.", "We have dinner at seven."], "cont": ["Akşam yemeğini saat yedide ⟦yiyoruz⟧.", "We are having dinner at seven."], "past": ["Akşam yemeğini saat yedide ⟦yedik⟧.", "We had dinner at seven."], "fut": ["Akşam yemeğini saat yedide ⟦yiyeceğiz⟧.", "We will have dinner at seven."]}],
+    "kahvaltı": [{"aor": ["Her sabah kahvaltıda çay ⟦içerim⟧.", "I drink tea at breakfast every morning."], "cont": ["Bu sabah kahvaltıda çay ⟦içiyorum⟧.", "I am drinking tea at breakfast this morning."], "past": ["Dün sabah kahvaltıda çay ⟦içtim⟧.", "I drank tea at breakfast yesterday morning."], "fut": ["Yarın sabah kahvaltıda çay ⟦içeceğim⟧.", "I will drink tea at breakfast tomorrow morning."]}, {"aor": ["Hafta sonları annem kahvaltı ⟦hazırlar⟧.", "My mother makes breakfast at weekends."], "cont": ["Bu hafta sonu annem kahvaltı ⟦hazırlıyor⟧.", "My mother is making breakfast this weekend."], "past": ["Geçen hafta sonu annem kahvaltı ⟦hazırladı⟧.", "My mother made breakfast last weekend."], "fut": ["Gelecek hafta sonu annem kahvaltı ⟦hazırlayacak⟧.", "My mother will make breakfast next weekend."]}],
+    "meyve": [{"aor": ["Her gün çocuklar okulda meyve ⟦yerler⟧.", "The children eat fruit at school every day."], "cont": ["Bugün çocuklar okulda meyve ⟦yiyorlar⟧.", "The children are eating fruit at school today."], "past": ["Dün çocuklar okulda meyve ⟦yediler⟧.", "The children ate fruit at school yesterday."], "fut": ["Yarın çocuklar okulda meyve ⟦yiyecekler⟧.", "The children will eat fruit at school tomorrow."]}, {"aor": ["Manav taze meyve ⟦satar⟧.", "The greengrocer sells fresh fruit."], "cont": ["Manav taze meyve ⟦satıyor⟧.", "The greengrocer is selling fresh fruit."], "past": ["Manav taze meyve ⟦sattı⟧.", "The greengrocer sold fresh fruit."], "fut": ["Manav taze meyve ⟦satacak⟧.", "The greengrocer will sell fresh fruit."]}],
+    "sebze": [{"aor": ["Her yaz bahçede sebze ⟦yetiştiririm⟧.", "I grow vegetables in the garden every summer."], "cont": ["Bu yaz bahçede sebze ⟦yetiştiriyorum⟧.", "I am growing vegetables in the garden this summer."], "past": ["Geçen yaz bahçede sebze ⟦yetiştirdim⟧.", "I grew vegetables in the garden last summer."], "fut": ["Gelecek yaz bahçede sebze ⟦yetiştireceğim⟧.", "I will grow vegetables in the garden next summer."]}, {"aor": ["Hafta sonları pazardan sebze ⟦alırız⟧.", "We buy vegetables at the market at weekends."], "cont": ["Bu hafta sonu pazardan sebze ⟦alıyoruz⟧.", "We are buying vegetables at the market this weekend."], "past": ["Geçen hafta sonu pazardan sebze ⟦aldık⟧.", "We bought vegetables at the market last weekend."], "fut": ["Gelecek hafta sonu pazardan sebze ⟦alacağız⟧.", "We will buy vegetables at the market next weekend."]}],
+    "okul": [{"aor": ["Okul saat sekizde ⟦başlar⟧.", "School starts at eight."], "cont": ["Okul saat sekizde ⟦başlıyor⟧.", "School is starting at eight."], "past": ["Okul saat sekizde ⟦başladı⟧.", "School started at eight."], "fut": ["Okul saat sekizde ⟦başlayacak⟧.", "School will start at eight."]}, {"aor": ["Çocuklar okulda Türkçe ⟦öğrenirler⟧.", "The children learn Turkish at school."], "cont": ["Çocuklar okulda Türkçe ⟦öğreniyorlar⟧.", "The children are learning Turkish at school."], "past": ["Çocuklar okulda Türkçe ⟦öğrendiler⟧.", "The children learned Turkish at school."], "fut": ["Çocuklar okulda Türkçe ⟦öğrenecekler⟧.", "The children will learn Turkish at school."]}],
+    "şehir": [{"aor": ["Her yaz turistler şehri ⟦gezerler⟧.", "The tourists tour the city every summer."], "cont": ["Bu yaz turistler şehri ⟦geziyorlar⟧.", "The tourists are touring the city this summer."], "past": ["Geçen yaz turistler şehri ⟦gezdiler⟧.", "The tourists toured the city last summer."], "fut": ["Gelecek yaz turistler şehri ⟦gezecekler⟧.", "The tourists will tour the city next summer."]}, {"aor": ["Bu şehri çok ⟦severim⟧.", "I love this city very much."], "cont": ["Bu şehri çok ⟦seviyorum⟧.", "I love this city very much."], "past": ["Bu şehri çok ⟦sevdim⟧.", "I loved this city very much."], "fut": ["Bu şehri çok ⟦seveceğim⟧.", "I will love this city very much."]}],
+    "köy": [{"aor": ["Her yaz köyde ⟦kalırız⟧.", "We stay in the village every summer."], "cont": ["Bu yaz köyde ⟦kalıyoruz⟧.", "We are staying in the village this summer."], "past": ["Geçen yaz köyde ⟦kaldık⟧.", "We stayed in the village last summer."], "fut": ["Gelecek yaz köyde ⟦kalacağız⟧.", "We will stay in the village next summer."]}, {"aor": ["Hafta sonları dedem köyden ⟦gelir⟧.", "My grandfather comes from the village at weekends."], "cont": ["Bu hafta sonu dedem köyden ⟦geliyor⟧.", "My grandfather is coming from the village this weekend."], "past": ["Geçen hafta sonu dedem köyden ⟦geldi⟧.", "My grandfather came from the village last weekend."], "fut": ["Gelecek hafta sonu dedem köyden ⟦gelecek⟧.", "My grandfather will come from the village next weekend."]}],
+    "sokak": [{"aor": ["Bu sokakta ⟦otururum⟧.", "I live on this street."], "cont": ["Bu sokakta ⟦oturuyorum⟧.", "I am living on this street."], "past": ["Bu sokakta ⟦oturdum⟧.", "I lived on this street."], "fut": ["Bu sokakta ⟦oturacağım⟧.", "I will live on this street."]}, {"aor": ["Her gün köpek sokakta ⟦koşar⟧.", "The dog runs in the street every day."], "cont": ["Bugün köpek sokakta ⟦koşuyor⟧.", "The dog is running in the street today."], "past": ["Dün köpek sokakta ⟦koştu⟧.", "The dog ran in the street yesterday."], "fut": ["Yarın köpek sokakta ⟦koşacak⟧.", "The dog will run in the street tomorrow."]}],
+    "hastane": [{"aor": ["Hastanede dedemi ziyaret ⟦ederim⟧.", "I visit my grandfather in hospital."], "cont": ["Hastanede dedemi ziyaret ⟦ediyorum⟧.", "I am visiting my grandfather in hospital."], "past": ["Hastanede dedemi ziyaret ⟦ettim⟧.", "I visited my grandfather in hospital."], "fut": ["Hastanede dedemi ziyaret ⟦edeceğim⟧.", "I will visit my grandfather in hospital."]}, {"aor": ["Ambulans hastaneye ⟦gider⟧.", "The ambulance goes to the hospital."], "cont": ["Ambulans hastaneye ⟦gidiyor⟧.", "The ambulance is going to the hospital."], "past": ["Ambulans hastaneye ⟦gitti⟧.", "The ambulance went to the hospital."], "fut": ["Ambulans hastaneye ⟦gidecek⟧.", "The ambulance will go to the hospital."]}],
+    "otel": [{"aor": ["Her sabah turistler otelde kahvaltı ⟦yaparlar⟧.", "The tourists have breakfast at the hotel every morning."], "cont": ["Bu sabah turistler otelde kahvaltı ⟦yapıyorlar⟧.", "The tourists are having breakfast at the hotel this morning."], "past": ["Dün sabah turistler otelde kahvaltı ⟦yaptılar⟧.", "The tourists had breakfast at the hotel yesterday morning."], "fut": ["Yarın sabah turistler otelde kahvaltı ⟦yapacaklar⟧.", "The tourists will have breakfast at the hotel tomorrow morning."]}, {"aor": ["İnternetten bir otel ⟦bulurum⟧.", "I find a hotel online."], "cont": ["İnternetten bir otel ⟦buluyorum⟧.", "I am finding a hotel online."], "past": ["İnternetten bir otel ⟦buldum⟧.", "I found a hotel online."], "fut": ["İnternetten bir otel ⟦bulacağım⟧.", "I will find a hotel online."]}],
+    "restoran": [{"aor": ["Babam restoranda hesabı ⟦öder⟧.", "My father pays the bill at the restaurant."], "cont": ["Babam restoranda hesabı ⟦ödüyor⟧.", "My father is paying the bill at the restaurant."], "past": ["Babam restoranda hesabı ⟦ödedi⟧.", "My father paid the bill at the restaurant."], "fut": ["Babam restoranda hesabı ⟦ödeyecek⟧.", "My father will pay the bill at the restaurant."]}, {"aor": ["Aşçı bu restoranda ⟦çalışır⟧.", "The cook works in this restaurant."], "cont": ["Aşçı bu restoranda ⟦çalışıyor⟧.", "The cook is working in this restaurant."], "past": ["Aşçı bu restoranda ⟦çalıştı⟧.", "The cook worked in this restaurant."], "fut": ["Aşçı bu restoranda ⟦çalışacak⟧.", "The cook will work in this restaurant."]}],
+    "banka": [{"aor": ["Her hafta bankaya ⟦giderim⟧.", "I go to the bank every week."], "cont": ["Bu hafta bankaya ⟦gidiyorum⟧.", "I am going to the bank this week."], "past": ["Geçen hafta bankaya ⟦gittim⟧.", "I went to the bank last week."], "fut": ["Gelecek hafta bankaya ⟦gideceğim⟧.", "I will go to the bank next week."]}, {"aor": ["Annem bankada ⟦çalışır⟧.", "My mother works at the bank."], "cont": ["Annem bankada ⟦çalışıyor⟧.", "My mother is working at the bank."], "past": ["Annem bankada ⟦çalıştı⟧.", "My mother worked at the bank."], "fut": ["Annem bankada ⟦çalışacak⟧.", "My mother will work at the bank."]}],
+    "park": [{"aor": ["Her gün çocuklar parkta ⟦oynarlar⟧.", "The children play in the park every day."], "cont": ["Bugün çocuklar parkta ⟦oynuyorlar⟧.", "The children are playing in the park today."], "past": ["Dün çocuklar parkta ⟦oynadılar⟧.", "The children played in the park yesterday."], "fut": ["Yarın çocuklar parkta ⟦oynayacaklar⟧.", "The children will play in the park tomorrow."]}, {"aor": ["Hafta sonları parkta kitap ⟦okurum⟧.", "I read in the park at weekends."], "cont": ["Bu hafta sonu parkta kitap ⟦okuyorum⟧.", "I am reading in the park this weekend."], "past": ["Geçen hafta sonu parkta kitap ⟦okudum⟧.", "I read in the park last weekend."], "fut": ["Gelecek hafta sonu parkta kitap ⟦okuyacağım⟧.", "I will read in the park next weekend."]}],
+    "deniz": [{"aor": ["Her akşam deniz kenarında ⟦yürürüm⟧.", "I walk by the sea every evening."], "cont": ["Bu akşam deniz kenarında ⟦yürüyorum⟧.", "I am walking by the sea this evening."], "past": ["Dün akşam deniz kenarında ⟦yürüdüm⟧.", "I walked by the sea yesterday evening."], "fut": ["Yarın akşam deniz kenarında ⟦yürüyeceğim⟧.", "I will walk by the sea tomorrow evening."]}, {"aor": ["Her akşam denize ⟦bakarız⟧.", "We look at the sea every evening."], "cont": ["Bu akşam denize ⟦bakıyoruz⟧.", "We are looking at the sea this evening."], "past": ["Dün akşam denize ⟦baktık⟧.", "We looked at the sea yesterday evening."], "fut": ["Yarın akşam denize ⟦bakacağız⟧.", "We will look at the sea tomorrow evening."]}],
+    "plaj": [{"aor": ["Her yaz çocuklar plajda kumdan kale ⟦yaparlar⟧.", "The children build sandcastles on the beach every summer."], "cont": ["Bu yaz çocuklar plajda kumdan kale ⟦yapıyorlar⟧.", "The children are building sandcastles on the beach this summer."], "past": ["Geçen yaz çocuklar plajda kumdan kale ⟦yaptılar⟧.", "The children built sandcastles on the beach last summer."], "fut": ["Gelecek yaz çocuklar plajda kumdan kale ⟦yapacaklar⟧.", "The children will build sandcastles on the beach next summer."]}, {"aor": ["Her yaz plajda kitap ⟦okurum⟧.", "I read on the beach every summer."], "cont": ["Bu yaz plajda kitap ⟦okuyorum⟧.", "I am reading on the beach this summer."], "past": ["Geçen yaz plajda kitap ⟦okudum⟧.", "I read on the beach last summer."], "fut": ["Gelecek yaz plajda kitap ⟦okuyacağım⟧.", "I will read on the beach next summer."]}],
+    "havalimanı": [{"aor": ["Babam beni havalimanından ⟦alır⟧.", "My father picks me up from the airport."], "cont": ["Babam beni havalimanından ⟦alıyor⟧.", "My father is picking me up from the airport."], "past": ["Babam beni havalimanından ⟦aldı⟧.", "My father picked me up from the airport."], "fut": ["Babam beni havalimanından ⟦alacak⟧.", "My father will pick me up from the airport."]}, {"aor": ["Havalimanında ⟦bekleriz⟧.", "We wait at the airport."], "cont": ["Havalimanında ⟦bekliyoruz⟧.", "We are waiting at the airport."], "past": ["Havalimanında ⟦bekledik⟧.", "We waited at the airport."], "fut": ["Havalimanında ⟦bekleyeceğiz⟧.", "We will wait at the airport."]}],
+    "istasyon": [{"aor": ["Tren istasyona saat beşte ⟦gelir⟧.", "The train arrives at the station at five."], "cont": ["Tren istasyona saat beşte ⟦geliyor⟧.", "The train is arriving at the station at five."], "past": ["Tren istasyona saat beşte ⟦geldi⟧.", "The train arrived at the station at five."], "fut": ["Tren istasyona saat beşte ⟦gelecek⟧.", "The train will arrive at the station at five."]}, {"aor": ["İstasyondan bilet ⟦alırım⟧.", "I buy a ticket at the station."], "cont": ["İstasyondan bilet ⟦alıyorum⟧.", "I am buying a ticket at the station."], "past": ["İstasyondan bilet ⟦aldım⟧.", "I bought a ticket at the station."], "fut": ["İstasyondan bilet ⟦alacağım⟧.", "I will buy a ticket at the station."]}],
+    "ofis": [{"aor": ["Her sabah babam ofise metroyla ⟦gider⟧.", "My father goes to the office by metro every morning."], "cont": ["Bu sabah babam ofise metroyla ⟦gidiyor⟧.", "My father is going to the office by metro this morning."], "past": ["Dün sabah babam ofise metroyla ⟦gitti⟧.", "My father went to the office by metro yesterday morning."], "fut": ["Yarın sabah babam ofise metroyla ⟦gidecek⟧.", "My father will go to the office by metro tomorrow morning."]}, {"aor": ["Her hafta ofiste toplantı ⟦yaparız⟧.", "We have a meeting at the office every week."], "cont": ["Bu hafta ofiste toplantı ⟦yapıyoruz⟧.", "We are having a meeting at the office this week."], "past": ["Geçen hafta ofiste toplantı ⟦yaptık⟧.", "We had a meeting at the office last week."], "fut": ["Gelecek hafta ofiste toplantı ⟦yapacağız⟧.", "We will have a meeting at the office next week."]}],
+    "ülke": [{"aor": ["Her yaz yeni ülkeler ⟦görürüm⟧.", "I see new countries every summer."], "cont": ["Bu yaz yeni ülkeler ⟦görüyorum⟧.", "I see new countries this summer."], "past": ["Geçen yaz yeni ülkeler ⟦gördüm⟧.", "I saw new countries last summer."], "fut": ["Gelecek yaz yeni ülkeler ⟦göreceğim⟧.", "I will see new countries next summer."]}, {"aor": ["Kardeşim başka bir ülkede ⟦yaşar⟧.", "My brother lives in another country."], "cont": ["Kardeşim başka bir ülkede ⟦yaşıyor⟧.", "My brother is living in another country."], "past": ["Kardeşim başka bir ülkede ⟦yaşadı⟧.", "My brother lived in another country."], "fut": ["Kardeşim başka bir ülkede ⟦yaşayacak⟧.", "My brother will live in another country."]}],
+    "dükkan": [{"aor": ["Babam bir dükkanda ⟦çalışır⟧.", "My father works in a shop."], "cont": ["Babam bir dükkanda ⟦çalışıyor⟧.", "My father is working in a shop."], "past": ["Babam bir dükkanda ⟦çalıştı⟧.", "My father worked in a shop."], "fut": ["Babam bir dükkanda ⟦çalışacak⟧.", "My father will work in a shop."]}, {"aor": ["Her sabah bu dükkandan ekmek ⟦alırım⟧.", "I buy bread from this shop every morning."], "cont": ["Bu sabah bu dükkandan ekmek ⟦alıyorum⟧.", "I am buying bread from this shop this morning."], "past": ["Dün sabah bu dükkandan ekmek ⟦aldım⟧.", "I bought bread from this shop yesterday morning."], "fut": ["Yarın sabah bu dükkandan ekmek ⟦alacağım⟧.", "I will buy bread from this shop tomorrow morning."]}],
+    "cami": [{"aor": ["Dedem cuma günü camiye ⟦gider⟧.", "My grandfather goes to the mosque on Friday."], "cont": ["Dedem cuma günü camiye ⟦gidiyor⟧.", "My grandfather is going to the mosque on Friday."], "past": ["Dedem cuma günü camiye ⟦gitti⟧.", "My grandfather went to the mosque on Friday."], "fut": ["Dedem cuma günü camiye ⟦gidecek⟧.", "My grandfather will go to the mosque on Friday."]}, {"aor": ["Her gün turistler camiyi ⟦gezerler⟧.", "The tourists visit the mosque every day."], "cont": ["Bugün turistler camiyi ⟦geziyorlar⟧.", "The tourists are visiting the mosque today."], "past": ["Dün turistler camiyi ⟦gezdiler⟧.", "The tourists visited the mosque yesterday."], "fut": ["Yarın turistler camiyi ⟦gezecekler⟧.", "The tourists will visit the mosque tomorrow."]}],
+    "müze": [{"aor": ["Her hafta öğrenciler müzeye ⟦giderler⟧.", "The students go to the museum every week."], "cont": ["Bu hafta öğrenciler müzeye ⟦gidiyorlar⟧.", "The students are going to the museum this week."], "past": ["Geçen hafta öğrenciler müzeye ⟦gittiler⟧.", "The students went to the museum last week."], "fut": ["Gelecek hafta öğrenciler müzeye ⟦gidecekler⟧.", "The students will go to the museum next week."]}, {"aor": ["Müzede eski resimleri ⟦görürüm⟧.", "I see old paintings in the museum."], "cont": ["Müzede eski resimleri ⟦görüyorum⟧.", "I see old paintings in the museum."], "past": ["Müzede eski resimleri ⟦gördüm⟧.", "I saw old paintings in the museum."], "fut": ["Müzede eski resimleri ⟦göreceğim⟧.", "I will see old paintings in the museum."]}],
+    "araba": [{"aor": ["Her gün annem arabayı ⟦sürer⟧.", "My mother drives the car every day."], "cont": ["Bugün annem arabayı ⟦sürüyor⟧.", "My mother is driving the car today."], "past": ["Dün annem arabayı ⟦sürdü⟧.", "My mother drove the car yesterday."], "fut": ["Yarın annem arabayı ⟦sürecek⟧.", "My mother will drive the car tomorrow."]}, {"aor": ["Her akşam arabayı evin önüne park ⟦ederim⟧.", "I park the car in front of the house every evening."], "cont": ["Bu akşam arabayı evin önüne park ⟦ediyorum⟧.", "I am parking the car in front of the house this evening."], "past": ["Dün akşam arabayı evin önüne park ⟦ettim⟧.", "I parked the car in front of the house yesterday evening."], "fut": ["Yarın akşam arabayı evin önüne park ⟦edeceğim⟧.", "I will park the car in front of the house tomorrow evening."]}],
+    "otobüs": [{"aor": ["Her sabah otobüsle işe ⟦giderim⟧.", "I go to work by bus every morning."], "cont": ["Bu sabah otobüsle işe ⟦gidiyorum⟧.", "I am going to work by bus this morning."], "past": ["Dün sabah otobüsle işe ⟦gittim⟧.", "I went to work by bus yesterday morning."], "fut": ["Yarın sabah otobüsle işe ⟦gideceğim⟧.", "I will go to work by bus tomorrow morning."]}, {"aor": ["Öğrenciler otobüsü ⟦kaçırırlar⟧.", "The students miss the bus."], "cont": ["Öğrenciler otobüsü ⟦kaçırıyorlar⟧.", "The students are missing the bus."], "past": ["Öğrenciler otobüsü ⟦kaçırdılar⟧.", "The students missed the bus."], "fut": ["Öğrenciler otobüsü ⟦kaçıracaklar⟧.", "The students will miss the bus."]}],
+    "tren": [{"aor": ["Trenle Ankara’ya ⟦gideriz⟧.", "We go to Ankara by train."], "cont": ["Trenle Ankara’ya ⟦gidiyoruz⟧.", "We are going to Ankara by train."], "past": ["Trenle Ankara’ya ⟦gittik⟧.", "We went to Ankara by train."], "fut": ["Trenle Ankara’ya ⟦gideceğiz⟧.", "We will go to Ankara by train."]}, {"aor": ["Trende kitap ⟦okurum⟧.", "I read on the train."], "cont": ["Trende kitap ⟦okuyorum⟧.", "I am reading on the train."], "past": ["Trende kitap ⟦okudum⟧.", "I read on the train."], "fut": ["Trende kitap ⟦okuyacağım⟧.", "I will read on the train."]}],
+    "uçak": [{"aor": ["Her yaz uçakla İstanbul’a ⟦giderim⟧.", "I fly to Istanbul every summer."], "cont": ["Bu yaz uçakla İstanbul’a ⟦gidiyorum⟧.", "I am flying to Istanbul this summer."], "past": ["Geçen yaz uçakla İstanbul’a ⟦gittim⟧.", "I flew to Istanbul last summer."], "fut": ["Gelecek yaz uçakla İstanbul’a ⟦gideceğim⟧.", "I will fly to Istanbul next summer."]}, {"aor": ["Uçak saat beşte ⟦kalkar⟧.", "The plane takes off at five."], "cont": ["Uçak saat beşte ⟦kalkıyor⟧.", "The plane is taking off at five."], "past": ["Uçak saat beşte ⟦kalktı⟧.", "The plane took off at five."], "fut": ["Uçak saat beşte ⟦kalkacak⟧.", "The plane will take off at five."]}],
+    "bisiklet": [{"aor": ["Hafta sonları çocuklar parkta bisiklete ⟦binerler⟧.", "The children ride bikes in the park at weekends."], "cont": ["Bu hafta sonu çocuklar parkta bisiklete ⟦biniyorlar⟧.", "The children are riding bikes in the park this weekend."], "past": ["Geçen hafta sonu çocuklar parkta bisiklete ⟦bindiler⟧.", "The children rode bikes in the park last weekend."], "fut": ["Gelecek hafta sonu çocuklar parkta bisiklete ⟦binecekler⟧.", "The children will ride bikes in the park next weekend."]}, {"aor": ["Yeni bir bisiklet ⟦alırım⟧.", "I buy a new bike."], "cont": ["Yeni bir bisiklet ⟦alıyorum⟧.", "I am buying a new bike."], "past": ["Yeni bir bisiklet ⟦aldım⟧.", "I bought a new bike."], "fut": ["Yeni bir bisiklet ⟦alacağım⟧.", "I will buy a new bike."]}],
+    "gemi": [{"aor": ["Her yaz gemiyle adaya ⟦gideriz⟧.", "We go to the island by ship every summer."], "cont": ["Bu yaz gemiyle adaya ⟦gidiyoruz⟧.", "We are going to the island by ship this summer."], "past": ["Geçen yaz gemiyle adaya ⟦gittik⟧.", "We went to the island by ship last summer."], "fut": ["Gelecek yaz gemiyle adaya ⟦gideceğiz⟧.", "We will go to the island by ship next summer."]}, {"aor": ["Her sabah gemi limana ⟦gelir⟧.", "The ship arrives at the harbour every morning."], "cont": ["Bu sabah gemi limana ⟦geliyor⟧.", "The ship is arriving at the harbour this morning."], "past": ["Dün sabah gemi limana ⟦geldi⟧.", "The ship arrived at the harbour yesterday morning."], "fut": ["Yarın sabah gemi limana ⟦gelecek⟧.", "The ship will arrive at the harbour tomorrow morning."]}],
+    "gün": [{"aor": ["Günde üç kez dişlerimi ⟦fırçalarım⟧.", "I brush my teeth three times a day."], "cont": ["Günde üç kez dişlerimi ⟦fırçalıyorum⟧.", "I am brushing my teeth three times a day."], "past": ["Günde üç kez dişlerimi ⟦fırçaladım⟧.", "I brushed my teeth three times a day."], "fut": ["Günde üç kez dişlerimi ⟦fırçalayacağım⟧.", "I will brush my teeth three times a day."]}, {"aor": ["Her yaz bütün günü sahilde ⟦geçiririz⟧.", "We spend the whole day on the beach every summer."], "cont": ["Bu yaz bütün günü sahilde ⟦geçiriyoruz⟧.", "We are spending the whole day on the beach this summer."], "past": ["Geçen yaz bütün günü sahilde ⟦geçirdik⟧.", "We spent the whole day on the beach last summer."], "fut": ["Gelecek yaz bütün günü sahilde ⟦geçireceğiz⟧.", "We will spend the whole day on the beach next summer."]}],
+    "gece": [{"aor": ["Gece geç ⟦yatarım⟧.", "I go to bed late at night."], "cont": ["Gece geç ⟦yatıyorum⟧.", "I am going to bed late at night."], "past": ["Gece geç ⟦yattım⟧.", "I went to bed late at night."], "fut": ["Gece geç ⟦yatacağım⟧.", "I will go to bed late at night."]}, {"aor": ["Baykuş gece ⟦uçar⟧.", "The owl flies at night."], "cont": ["Baykuş gece ⟦uçuyor⟧.", "The owl is flying at night."], "past": ["Baykuş gece ⟦uçtu⟧.", "The owl flew at night."], "fut": ["Baykuş gece ⟦uçacak⟧.", "The owl will fly at night."]}],
+    "sabah": [{"aor": ["Annem sabahları ⟦yürür⟧.", "My mother walks in the mornings."], "cont": ["Annem sabahları ⟦yürüyor⟧.", "My mother is walking in the mornings."], "past": ["Annem sabahları ⟦yürüdü⟧.", "My mother walked in the mornings."], "fut": ["Annem sabahları ⟦yürüyecek⟧.", "My mother will walk in the mornings."]}, {"aor": ["Sabah kahvemi balkonda ⟦içerim⟧.", "I drink my morning coffee on the balcony."], "cont": ["Sabah kahvemi balkonda ⟦içiyorum⟧.", "I am drinking my morning coffee on the balcony."], "past": ["Sabah kahvemi balkonda ⟦içtim⟧.", "I drank my morning coffee on the balcony."], "fut": ["Sabah kahvemi balkonda ⟦içeceğim⟧.", "I will drink my morning coffee on the balcony."]}],
+    "akşam": [{"aor": ["Akşam yürüyüşe ⟦çıkarız⟧.", "We go for a walk in the evening."], "cont": ["Akşam yürüyüşe ⟦çıkıyoruz⟧.", "We are going for a walk in the evening."], "past": ["Akşam yürüyüşe ⟦çıktık⟧.", "We went for a walk in the evening."], "fut": ["Akşam yürüyüşe ⟦çıkacağız⟧.", "We will go for a walk in the evening."]}, {"aor": ["Babam akşam eve ⟦döner⟧.", "My father comes home in the evening."], "cont": ["Babam akşam eve ⟦dönüyor⟧.", "My father is coming home in the evening."], "past": ["Babam akşam eve ⟦döndü⟧.", "My father came home in the evening."], "fut": ["Babam akşam eve ⟦dönecek⟧.", "My father will come home in the evening."]}],
+    "hafta": [{"aor": ["Haftada bir kez sinemaya ⟦gideriz⟧.", "We go to the cinema once a week."], "cont": ["Haftada bir kez sinemaya ⟦gidiyoruz⟧.", "We are going to the cinema once a week."], "past": ["Haftada bir kez sinemaya ⟦gittik⟧.", "We went to the cinema once a week."], "fut": ["Haftada bir kez sinemaya ⟦gideceğiz⟧.", "We will go to the cinema once a week."]}, {"aor": ["Hafta sonu ailemi ⟦ararım⟧.", "I call my family at the weekend."], "cont": ["Hafta sonu ailemi ⟦arıyorum⟧.", "I am calling my family at the weekend."], "past": ["Hafta sonu ailemi ⟦aradım⟧.", "I called my family at the weekend."], "fut": ["Hafta sonu ailemi ⟦arayacağım⟧.", "I will call my family at the weekend."]}],
+    "ay": [{"aor": ["Ay gökyüzünde ⟦parlar⟧.", "The moon shines in the sky."], "cont": ["Ay gökyüzünde ⟦parlıyor⟧.", "The moon is shining in the sky."], "past": ["Ay gökyüzünde ⟦parladı⟧.", "The moon shone in the sky."], "fut": ["Ay gökyüzünde ⟦parlayacak⟧.", "The moon will shine in the sky."]}, {"aor": ["Ayda bir kez saçımı ⟦kestiririm⟧.", "I have my hair cut once a month."], "cont": ["Ayda bir kez saçımı ⟦kestiriyorum⟧.", "I am having my hair cut once a month."], "past": ["Ayda bir kez saçımı ⟦kestirdim⟧.", "I had my hair cut once a month."], "fut": ["Ayda bir kez saçımı ⟦kestireceğim⟧.", "I will have my hair cut once a month."]}],
+    "yıl": [{"aor": ["Yılbaşını ailemizle ⟦kutlarız⟧.", "We celebrate New Year with our family."], "cont": ["Yılbaşını ailemizle ⟦kutluyoruz⟧.", "We are celebrating New Year with our family."], "past": ["Yılbaşını ailemizle ⟦kutladık⟧.", "We celebrated New Year with our family."], "fut": ["Yılbaşını ailemizle ⟦kutlayacağız⟧.", "We will celebrate New Year with our family."]}, {"aor": ["Yılda iki kez dişçiye ⟦giderim⟧.", "I go to the dentist twice a year."], "cont": ["Yılda iki kez dişçiye ⟦gidiyorum⟧.", "I am going to the dentist twice a year."], "past": ["Yılda iki kez dişçiye ⟦gittim⟧.", "I went to the dentist twice a year."], "fut": ["Yılda iki kez dişçiye ⟦gideceğim⟧.", "I will go to the dentist twice a year."]}],
+    "saat": [{"aor": ["Saate ⟦bakarım⟧.", "I look at the clock."], "cont": ["Saate ⟦bakıyorum⟧.", "I am looking at the clock."], "past": ["Saate ⟦baktım⟧.", "I looked at the clock."], "fut": ["Saate ⟦bakacağım⟧.", "I will look at the clock."]}, {"aor": ["Yeni bir saat ⟦alırım⟧.", "I buy a new watch."], "cont": ["Yeni bir saat ⟦alıyorum⟧.", "I am buying a new watch."], "past": ["Yeni bir saat ⟦aldım⟧.", "I bought a new watch."], "fut": ["Yeni bir saat ⟦alacağım⟧.", "I will buy a new watch."]}],
+    "zaman": [{"aor": ["Boş zamanımda müzik ⟦dinlerim⟧.", "I listen to music in my free time."], "cont": ["Boş zamanımda müzik ⟦dinliyorum⟧.", "I am listening to music in my free time."], "past": ["Boş zamanımda müzik ⟦dinledim⟧.", "I listened to music in my free time."], "fut": ["Boş zamanımda müzik ⟦dinleyeceğim⟧.", "I will listen to music in my free time."]}, {"aor": ["Hafta sonları birlikte zaman ⟦geçiririz⟧.", "We spend time together at weekends."], "cont": ["Bu hafta sonu birlikte zaman ⟦geçiriyoruz⟧.", "We are spending time together this weekend."], "past": ["Geçen hafta sonu birlikte zaman ⟦geçirdik⟧.", "We spent time together last weekend."], "fut": ["Gelecek hafta sonu birlikte zaman ⟦geçireceğiz⟧.", "We will spend time together next weekend."]}],
+    "kitap": [{"aor": ["Her hafta kütüphaneden kitap ödünç ⟦alırım⟧.", "I borrow books from the library every week."], "cont": ["Bu hafta kütüphaneden kitap ödünç ⟦alıyorum⟧.", "I am borrowing books from the library this week."], "past": ["Geçen hafta kütüphaneden kitap ödünç ⟦aldım⟧.", "I borrowed books from the library last week."], "fut": ["Gelecek hafta kütüphaneden kitap ödünç ⟦alacağım⟧.", "I will borrow books from the library next week."]}, {"aor": ["Öğretmen bize bir kitap ⟦verir⟧.", "The teacher gives us a book."], "cont": ["Öğretmen bize bir kitap ⟦veriyor⟧.", "The teacher is giving us a book."], "past": ["Öğretmen bize bir kitap ⟦verdi⟧.", "The teacher gave us a book."], "fut": ["Öğretmen bize bir kitap ⟦verecek⟧.", "The teacher will give us a book."]}],
+    "kalem": [{"aor": ["Kalemimi ⟦kaybederim⟧.", "I lose my pen."], "cont": ["Kalemimi ⟦kaybediyorum⟧.", "I am losing my pen."], "past": ["Kalemimi ⟦kaybettim⟧.", "I lost my pen."], "fut": ["Kalemimi ⟦kaybedeceğim⟧.", "I will lose my pen."]}, {"aor": ["Öğrenci kurşun kalemle ⟦yazar⟧.", "The student writes with a pencil."], "cont": ["Öğrenci kurşun kalemle ⟦yazıyor⟧.", "The student is writing with a pencil."], "past": ["Öğrenci kurşun kalemle ⟦yazdı⟧.", "The student wrote with a pencil."], "fut": ["Öğrenci kurşun kalemle ⟦yazacak⟧.", "The student will write with a pencil."]}],
+    "defter": [{"aor": ["Her gün yeni kelimeleri deftere ⟦yazarım⟧.", "I write the new words in the notebook every day."], "cont": ["Bugün yeni kelimeleri deftere ⟦yazıyorum⟧.", "I am writing the new words in the notebook today."], "past": ["Dün yeni kelimeleri deftere ⟦yazdım⟧.", "I wrote the new words in the notebook yesterday."], "fut": ["Yarın yeni kelimeleri deftere ⟦yazacağım⟧.", "I will write the new words in the notebook tomorrow."]}, {"aor": ["Defterimi evde ⟦unuturum⟧.", "I forget my notebook at home."], "cont": ["Defterimi evde ⟦unutuyorum⟧.", "I am forgetting my notebook at home."], "past": ["Defterimi evde ⟦unuttum⟧.", "I forgot my notebook at home."], "fut": ["Defterimi evde ⟦unutacağım⟧.", "I will forget my notebook at home."]}],
+    "telefon": [{"aor": ["Telefon sabah erken ⟦çalar⟧.", "The phone rings early in the morning."], "cont": ["Telefon sabah erken ⟦çalıyor⟧.", "The phone is ringing early in the morning."], "past": ["Telefon sabah erken ⟦çaldı⟧.", "The phone rang early in the morning."], "fut": ["Telefon sabah erken ⟦çalacak⟧.", "The phone will ring early in the morning."]}, {"aor": ["Her akşam telefonumu şarj ⟦ederim⟧.", "I charge my phone every evening."], "cont": ["Bu akşam telefonumu şarj ⟦ediyorum⟧.", "I am charging my phone this evening."], "past": ["Dün akşam telefonumu şarj ⟦ettim⟧.", "I charged my phone yesterday evening."], "fut": ["Yarın akşam telefonumu şarj ⟦edeceğim⟧.", "I will charge my phone tomorrow evening."]}],
+    "bilgisayar": [{"aor": ["Her akşam kardeşim bilgisayarda oyun ⟦oynar⟧.", "My brother plays games on the computer every evening."], "cont": ["Bu akşam kardeşim bilgisayarda oyun ⟦oynuyor⟧.", "My brother is playing games on the computer this evening."], "past": ["Dün akşam kardeşim bilgisayarda oyun ⟦oynadı⟧.", "My brother played games on the computer yesterday evening."], "fut": ["Yarın akşam kardeşim bilgisayarda oyun ⟦oynayacak⟧.", "My brother will play games on the computer tomorrow evening."]}, {"aor": ["Her akşam bilgisayarı ⟦kapatırım⟧.", "I turn off the computer every evening."], "cont": ["Bu akşam bilgisayarı ⟦kapatıyorum⟧.", "I am turning off the computer this evening."], "past": ["Dün akşam bilgisayarı ⟦kapattım⟧.", "I turned off the computer yesterday evening."], "fut": ["Yarın akşam bilgisayarı ⟦kapatacağım⟧.", "I will turn off the computer tomorrow evening."]}],
+    "para": [{"aor": ["Her hafta bankadan para ⟦çekerim⟧.", "I take money out of the bank every week."], "cont": ["Bu hafta bankadan para ⟦çekiyorum⟧.", "I am taking money out of the bank this week."], "past": ["Geçen hafta bankadan para ⟦çektim⟧.", "I took money out of the bank last week."], "fut": ["Gelecek hafta bankadan para ⟦çekeceğim⟧.", "I will take money out of the bank next week."]}, {"aor": ["Babam çok para ⟦kazanır⟧.", "My father earns a lot of money."], "cont": ["Babam çok para ⟦kazanıyor⟧.", "My father is earning a lot of money."], "past": ["Babam çok para ⟦kazandı⟧.", "My father earned a lot of money."], "fut": ["Babam çok para ⟦kazanacak⟧.", "My father will earn a lot of money."]}],
+    "çanta": [{"aor": ["Her sabah çantama kitaplarımı ⟦koyarım⟧.", "I put my books in my bag every morning."], "cont": ["Bu sabah çantama kitaplarımı ⟦koyuyorum⟧.", "I am putting my books in my bag this morning."], "past": ["Dün sabah çantama kitaplarımı ⟦koydum⟧.", "I put my books in my bag yesterday morning."], "fut": ["Yarın sabah çantama kitaplarımı ⟦koyacağım⟧.", "I will put my books in my bag tomorrow morning."]}, {"aor": ["Annem yeni bir çanta ⟦alır⟧.", "My mother buys a new bag."], "cont": ["Annem yeni bir çanta ⟦alıyor⟧.", "My mother is buying a new bag."], "past": ["Annem yeni bir çanta ⟦aldı⟧.", "My mother bought a new bag."], "fut": ["Annem yeni bir çanta ⟦alacak⟧.", "My mother will buy a new bag."]}],
+    "ayakkabı": [{"aor": ["Ayakkabılarımı kapının önünde ⟦çıkarırım⟧.", "I take off my shoes in front of the door."], "cont": ["Ayakkabılarımı kapının önünde ⟦çıkarıyorum⟧.", "I am taking off my shoes in front of the door."], "past": ["Ayakkabılarımı kapının önünde ⟦çıkardım⟧.", "I took off my shoes in front of the door."], "fut": ["Ayakkabılarımı kapının önünde ⟦çıkaracağım⟧.", "I will take off my shoes in front of the door."]}, {"aor": ["Her gün çocuklar spor ayakkabısı ⟦giyerler⟧.", "The children wear trainers every day."], "cont": ["Bugün çocuklar spor ayakkabısı ⟦giyiyorlar⟧.", "The children are wearing trainers today."], "past": ["Dün çocuklar spor ayakkabısı ⟦giydiler⟧.", "The children wore trainers yesterday."], "fut": ["Yarın çocuklar spor ayakkabısı ⟦giyecekler⟧.", "The children will wear trainers tomorrow."]}],
+    "elbise": [{"aor": ["Annem bana bir elbise ⟦diker⟧.", "My mother sews me a dress."], "cont": ["Annem bana bir elbise ⟦dikiyor⟧.", "My mother is sewing me a dress."], "past": ["Annem bana bir elbise ⟦dikti⟧.", "My mother sewed me a dress."], "fut": ["Annem bana bir elbise ⟦dikecek⟧.", "My mother will sew me a dress."]}, {"aor": ["Düğünde kırmızı bir elbise ⟦giyerim⟧.", "I wear a red dress at the wedding."], "cont": ["Düğünde kırmızı bir elbise ⟦giyiyorum⟧.", "I am wearing a red dress at the wedding."], "past": ["Düğünde kırmızı bir elbise ⟦giydim⟧.", "I wore a red dress at the wedding."], "fut": ["Düğünde kırmızı bir elbise ⟦giyeceğim⟧.", "I will wear a red dress at the wedding."]}],
+    "gömlek": [{"aor": ["Her sabah gömleğimi ⟦ütülerim⟧.", "I iron my shirt every morning."], "cont": ["Bu sabah gömleğimi ⟦ütülüyorum⟧.", "I am ironing my shirt this morning."], "past": ["Dün sabah gömleğimi ⟦ütüledim⟧.", "I ironed my shirt yesterday morning."], "fut": ["Yarın sabah gömleğimi ⟦ütüleyeceğim⟧.", "I will iron my shirt tomorrow morning."]}, {"aor": ["Babam yeni bir gömlek ⟦alır⟧.", "My father buys a new shirt."], "cont": ["Babam yeni bir gömlek ⟦alıyor⟧.", "My father is buying a new shirt."], "past": ["Babam yeni bir gömlek ⟦aldı⟧.", "My father bought a new shirt."], "fut": ["Babam yeni bir gömlek ⟦alacak⟧.", "My father will buy a new shirt."]}],
+    "şapka": [{"aor": ["Her yaz çocuklar güneşte şapka ⟦takarlar⟧.", "The children wear hats in the sun every summer."], "cont": ["Bu yaz çocuklar güneşte şapka ⟦takıyorlar⟧.", "The children are wearing hats in the sun this summer."], "past": ["Geçen yaz çocuklar güneşte şapka ⟦taktılar⟧.", "The children wore hats in the sun last summer."], "fut": ["Gelecek yaz çocuklar güneşte şapka ⟦takacaklar⟧.", "The children will wear hats in the sun next summer."]}, {"aor": ["Dedem şapkasını ⟦çıkarır⟧.", "My grandfather takes off his hat."], "cont": ["Dedem şapkasını ⟦çıkarıyor⟧.", "My grandfather is taking off his hat."], "past": ["Dedem şapkasını ⟦çıkardı⟧.", "My grandfather took off his hat."], "fut": ["Dedem şapkasını ⟦çıkaracak⟧.", "My grandfather will take off his hat."]}],
+    "baş": [{"aor": ["Başımı ⟦sallarım⟧.", "I nod my head."], "cont": ["Başımı ⟦sallıyorum⟧.", "I am nodding my head."], "past": ["Başımı ⟦salladım⟧.", "I nodded my head."], "fut": ["Başımı ⟦sallayacağım⟧.", "I will nod my head."]}, {"aor": ["Öğrenci başını kitaptan ⟦kaldırır⟧.", "The student looks up from the book."], "cont": ["Öğrenci başını kitaptan ⟦kaldırıyor⟧.", "The student is looking up from the book."], "past": ["Öğrenci başını kitaptan ⟦kaldırdı⟧.", "The student looked up from the book."], "fut": ["Öğrenci başını kitaptan ⟦kaldıracak⟧.", "The student will look up from the book."]}],
+    "göz": [{"aor": ["Her sabah bebek gözlerini ⟦açar⟧.", "The baby opens his eyes every morning."], "cont": ["Bu sabah bebek gözlerini ⟦açıyor⟧.", "The baby is opening his eyes this morning."], "past": ["Dün sabah bebek gözlerini ⟦açtı⟧.", "The baby opened his eyes yesterday morning."], "fut": ["Yarın sabah bebek gözlerini ⟦açacak⟧.", "The baby will open his eyes tomorrow morning."]}, {"aor": ["Doktor gözlerime ⟦bakar⟧.", "The doctor looks at my eyes."], "cont": ["Doktor gözlerime ⟦bakıyor⟧.", "The doctor is looking at my eyes."], "past": ["Doktor gözlerime ⟦baktı⟧.", "The doctor looked at my eyes."], "fut": ["Doktor gözlerime ⟦bakacak⟧.", "The doctor will look at my eyes."]}],
+    "el": [{"aor": ["Yemekten önce ellerimizi ⟦yıkarız⟧.", "We wash our hands before eating."], "cont": ["Yemekten önce ellerimizi ⟦yıkıyoruz⟧.", "We are washing our hands before eating."], "past": ["Yemekten önce ellerimizi ⟦yıkadık⟧.", "We washed our hands before eating."], "fut": ["Yemekten önce ellerimizi ⟦yıkayacağız⟧.", "We will wash our hands before eating."]}, {"aor": ["Çocuk annesinin elini ⟦tutar⟧.", "The child holds his mother's hand."], "cont": ["Çocuk annesinin elini ⟦tutuyor⟧.", "The child is holding his mother's hand."], "past": ["Çocuk annesinin elini ⟦tuttu⟧.", "The child held his mother's hand."], "fut": ["Çocuk annesinin elini ⟦tutacak⟧.", "The child will hold his mother's hand."]}],
+    "ayak": [{"aor": ["Her yaz ayaklarımı denize ⟦sokarım⟧.", "I put my feet in the sea every summer."], "cont": ["Bu yaz ayaklarımı denize ⟦sokuyorum⟧.", "I am putting my feet in the sea this summer."], "past": ["Geçen yaz ayaklarımı denize ⟦soktum⟧.", "I put my feet in the sea last summer."], "fut": ["Gelecek yaz ayaklarımı denize ⟦sokacağım⟧.", "I will put my feet in the sea next summer."]}, {"aor": ["Futbolcu topa sol ayağıyla ⟦vurur⟧.", "The footballer kicks the ball with his left foot."], "cont": ["Futbolcu topa sol ayağıyla ⟦vuruyor⟧.", "The footballer is kicking the ball with his left foot."], "past": ["Futbolcu topa sol ayağıyla ⟦vurdu⟧.", "The footballer kicked the ball with his left foot."], "fut": ["Futbolcu topa sol ayağıyla ⟦vuracak⟧.", "The footballer will kick the ball with his left foot."]}],
+    "ağız": [{"aor": ["Bebek ağzını ⟦açar⟧.", "The baby opens his mouth."], "cont": ["Bebek ağzını ⟦açıyor⟧.", "The baby is opening his mouth."], "past": ["Bebek ağzını ⟦açtı⟧.", "The baby opened his mouth."], "fut": ["Bebek ağzını ⟦açacak⟧.", "The baby will open his mouth."]}, {"aor": ["Çocuklar ağızları dolu ⟦konuşurlar⟧.", "The children talk with their mouths full."], "cont": ["Çocuklar ağızları dolu ⟦konuşuyorlar⟧.", "The children are talking with their mouths full."], "past": ["Çocuklar ağızları dolu ⟦konuştular⟧.", "The children talked with their mouths full."], "fut": ["Çocuklar ağızları dolu ⟦konuşacaklar⟧.", "The children will talk with their mouths full."]}],
+    "kulak": [{"aor": ["Kulaklarımı ⟦kapatırım⟧.", "I cover my ears."], "cont": ["Kulaklarımı ⟦kapatıyorum⟧.", "I am covering my ears."], "past": ["Kulaklarımı ⟦kapattım⟧.", "I covered my ears."], "fut": ["Kulaklarımı ⟦kapatacağım⟧.", "I will cover my ears."]}, {"aor": ["Doktor kulağıma ⟦bakar⟧.", "The doctor looks at my ear."], "cont": ["Doktor kulağıma ⟦bakıyor⟧.", "The doctor is looking at my ear."], "past": ["Doktor kulağıma ⟦baktı⟧.", "The doctor looked at my ear."], "fut": ["Doktor kulağıma ⟦bakacak⟧.", "The doctor will look at my ear."]}],
+    "burun": [{"aor": ["Annem bebeğin burnunu ⟦siler⟧.", "My mother wipes the baby's nose."], "cont": ["Annem bebeğin burnunu ⟦siliyor⟧.", "My mother is wiping the baby's nose."], "past": ["Annem bebeğin burnunu ⟦sildi⟧.", "My mother wiped the baby's nose."], "fut": ["Annem bebeğin burnunu ⟦silecek⟧.", "My mother will wipe the baby's nose."]}, {"aor": ["Köpek her şeyi burnuyla ⟦koklar⟧.", "The dog sniffs everything."], "cont": ["Köpek her şeyi burnuyla ⟦kokluyor⟧.", "The dog is sniffing everything."], "past": ["Köpek her şeyi burnuyla ⟦kokladı⟧.", "The dog sniffed everything."], "fut": ["Köpek her şeyi burnuyla ⟦koklayacak⟧.", "The dog will sniff everything."]}],
+    "saç": [{"aor": ["Kuaför saçımı ⟦keser⟧.", "The hairdresser cuts my hair."], "cont": ["Kuaför saçımı ⟦kesiyor⟧.", "The hairdresser is cutting my hair."], "past": ["Kuaför saçımı ⟦kesti⟧.", "The hairdresser cut my hair."], "fut": ["Kuaför saçımı ⟦kesecek⟧.", "The hairdresser will cut my hair."]}, {"aor": ["Her sabah saçımı ⟦tararım⟧.", "I comb my hair every morning."], "cont": ["Bu sabah saçımı ⟦tarıyorum⟧.", "I am combing my hair this morning."], "past": ["Dün sabah saçımı ⟦taradım⟧.", "I combed my hair yesterday morning."], "fut": ["Yarın sabah saçımı ⟦tarayacağım⟧.", "I will comb my hair tomorrow morning."]}],
+    "kalp": [{"aor": ["Doktor kalbimi ⟦dinler⟧.", "The doctor listens to my heart."], "cont": ["Doktor kalbimi ⟦dinliyor⟧.", "The doctor is listening to my heart."], "past": ["Doktor kalbimi ⟦dinledi⟧.", "The doctor listened to my heart."], "fut": ["Doktor kalbimi ⟦dinleyecek⟧.", "The doctor will listen to my heart."]}, {"aor": ["Seni bütün kalbimle ⟦severim⟧.", "I love you with all my heart."], "cont": ["Seni bütün kalbimle ⟦seviyorum⟧.", "I love you with all my heart."], "past": ["Seni bütün kalbimle ⟦sevdim⟧.", "I loved you with all my heart."], "fut": ["Seni bütün kalbimle ⟦seveceğim⟧.", "I will love you with all my heart."]}],
+    "yüz": [{"aor": ["Her sabah annem yüzüne krem ⟦sürer⟧.", "My mother puts cream on her face every morning."], "cont": ["Bu sabah annem yüzüne krem ⟦sürüyor⟧.", "My mother is putting cream on her face this morning."], "past": ["Dün sabah annem yüzüne krem ⟦sürdü⟧.", "My mother put cream on her face yesterday morning."], "fut": ["Yarın sabah annem yüzüne krem ⟦sürecek⟧.", "My mother will put cream on her face tomorrow morning."]}, {"aor": ["Onun yüzünü ⟦hatırlarım⟧.", "I remember his face."], "cont": ["Onun yüzünü ⟦hatırlıyorum⟧.", "I remember his face."], "past": ["Onun yüzünü ⟦hatırladım⟧.", "I remembered his face."], "fut": ["Onun yüzünü ⟦hatırlayacağım⟧.", "I will remember his face."]}],
+    "güneş": [{"aor": ["Güneş akşam saat sekizde ⟦batar⟧.", "The sun sets at eight in the evening."], "cont": ["Güneş akşam saat sekizde ⟦batıyor⟧.", "The sun is setting at eight in the evening."], "past": ["Güneş akşam saat sekizde ⟦battı⟧.", "The sun set at eight in the evening."], "fut": ["Güneş akşam saat sekizde ⟦batacak⟧.", "The sun will set at eight in the evening."]}, {"aor": ["Her yaz güneşte ⟦otururum⟧.", "I sit in the sun every summer."], "cont": ["Bu yaz güneşte ⟦oturuyorum⟧.", "I am sitting in the sun this summer."], "past": ["Geçen yaz güneşte ⟦oturdum⟧.", "I sat in the sun last summer."], "fut": ["Gelecek yaz güneşte ⟦oturacağım⟧.", "I will sit in the sun next summer."]}],
+    "yıldız": [{"aor": ["Her yaz geceleri yıldızları ⟦sayarız⟧.", "We count the stars at night every summer."], "cont": ["Bu yaz geceleri yıldızları ⟦sayıyoruz⟧.", "We are counting the stars at night this summer."], "past": ["Geçen yaz geceleri yıldızları ⟦saydık⟧.", "We counted the stars at night last summer."], "fut": ["Gelecek yaz geceleri yıldızları ⟦sayacağız⟧.", "We will count the stars at night next summer."]}, {"aor": ["Yıldız gökyüzünde ⟦parlar⟧.", "The star shines in the sky."], "cont": ["Yıldız gökyüzünde ⟦parlıyor⟧.", "The star is shining in the sky."], "past": ["Yıldız gökyüzünde ⟦parladı⟧.", "The star shone in the sky."], "fut": ["Yıldız gökyüzünde ⟦parlayacak⟧.", "The star will shine in the sky."]}],
+    "hava": [{"aor": ["Hava ilkbaharda ⟦ısınır⟧.", "The weather gets warm in spring."], "cont": ["Hava ilkbaharda ⟦ısınıyor⟧.", "The weather is getting warm in spring."], "past": ["Hava ilkbaharda ⟦ısındı⟧.", "The weather got warm in spring."], "fut": ["Hava ilkbaharda ⟦ısınacak⟧.", "The weather will get warm in spring."]}, {"aor": ["Hafta sonları parkta temiz hava ⟦alırız⟧.", "We get some fresh air in the park at weekends."], "cont": ["Bu hafta sonu parkta temiz hava ⟦alıyoruz⟧.", "We are getting some fresh air in the park this weekend."], "past": ["Geçen hafta sonu parkta temiz hava ⟦aldık⟧.", "We got some fresh air in the park last weekend."], "fut": ["Gelecek hafta sonu parkta temiz hava ⟦alacağız⟧.", "We will get some fresh air in the park next weekend."]}],
+    "yağmur": [{"aor": ["Yağmurda ⟦yürürüm⟧.", "I walk in the rain."], "cont": ["Yağmurda ⟦yürüyorum⟧.", "I am walking in the rain."], "past": ["Yağmurda ⟦yürüdüm⟧.", "I walked in the rain."], "fut": ["Yağmurda ⟦yürüyeceğim⟧.", "I will walk in the rain."]}, {"aor": ["Çocuklar yağmurda ⟦oynarlar⟧.", "The children play in the rain."], "cont": ["Çocuklar yağmurda ⟦oynuyorlar⟧.", "The children are playing in the rain."], "past": ["Çocuklar yağmurda ⟦oynadılar⟧.", "The children played in the rain."], "fut": ["Çocuklar yağmurda ⟦oynayacaklar⟧.", "The children will play in the rain."]}],
+    "kar": [{"aor": ["Kışın çocuklar kardan adam ⟦yaparlar⟧.", "The children build a snowman in winter."], "cont": ["Bu kış çocuklar kardan adam ⟦yapıyorlar⟧.", "The children are building a snowman this winter."], "past": ["Geçen kış çocuklar kardan adam ⟦yaptılar⟧.", "The children built a snowman last winter."], "fut": ["Gelecek kış çocuklar kardan adam ⟦yapacaklar⟧.", "The children will build a snowman next winter."]}, {"aor": ["Kışın karda kızakla ⟦kayarız⟧.", "We sledge in the snow in winter."], "cont": ["Bu kış karda kızakla ⟦kayıyoruz⟧.", "We are sledging in the snow this winter."], "past": ["Geçen kış karda kızakla ⟦kaydık⟧.", "We sledged in the snow last winter."], "fut": ["Gelecek kış karda kızakla ⟦kayacağız⟧.", "We will sledge in the snow next winter."]}],
+    "ağaç": [{"aor": ["Her yaz kuş ağaçta yuva ⟦yapar⟧.", "The bird builds a nest in the tree every summer."], "cont": ["Bu yaz kuş ağaçta yuva ⟦yapıyor⟧.", "The bird is building a nest in the tree this summer."], "past": ["Geçen yaz kuş ağaçta yuva ⟦yaptı⟧.", "The bird built a nest in the tree last summer."], "fut": ["Gelecek yaz kuş ağaçta yuva ⟦yapacak⟧.", "The bird will build a nest in the tree next summer."]}, {"aor": ["Her yaz çocuklar ağaca ⟦tırmanırlar⟧.", "The children climb the tree every summer."], "cont": ["Bu yaz çocuklar ağaca ⟦tırmanıyorlar⟧.", "The children are climbing the tree this summer."], "past": ["Geçen yaz çocuklar ağaca ⟦tırmandılar⟧.", "The children climbed the tree last summer."], "fut": ["Gelecek yaz çocuklar ağaca ⟦tırmanacaklar⟧.", "The children will climb the tree next summer."]}],
+    "çiçek": [{"aor": ["Hafta sonları anneme çiçek ⟦alırım⟧.", "I buy flowers for my mother at weekends."], "cont": ["Bu hafta sonu anneme çiçek ⟦alıyorum⟧.", "I am buying flowers for my mother this weekend."], "past": ["Geçen hafta sonu anneme çiçek ⟦aldım⟧.", "I bought flowers for my mother last weekend."], "fut": ["Gelecek hafta sonu anneme çiçek ⟦alacağım⟧.", "I will buy flowers for my mother next weekend."]}, {"aor": ["Her yaz arı çiçeklerden bal ⟦yapar⟧.", "The bee makes honey from the flowers every summer."], "cont": ["Bu yaz arı çiçeklerden bal ⟦yapıyor⟧.", "The bee is making honey from the flowers this summer."], "past": ["Geçen yaz arı çiçeklerden bal ⟦yaptı⟧.", "The bee made honey from the flowers last summer."], "fut": ["Gelecek yaz arı çiçeklerden bal ⟦yapacak⟧.", "The bee will make honey from the flowers next summer."]}],
+    "köpek": [{"aor": ["Köpek gece ⟦havlar⟧.", "The dog barks at night."], "cont": ["Köpek gece ⟦havlıyor⟧.", "The dog is barking at night."], "past": ["Köpek gece ⟦havladı⟧.", "The dog barked at night."], "fut": ["Köpek gece ⟦havlayacak⟧.", "The dog will bark at night."]}, {"aor": ["Her sabah kardeşim köpeğe mama ⟦verir⟧.", "My brother feeds the dog every morning."], "cont": ["Bu sabah kardeşim köpeğe mama ⟦veriyor⟧.", "My brother is feeding the dog this morning."], "past": ["Dün sabah kardeşim köpeğe mama ⟦verdi⟧.", "My brother fed the dog yesterday morning."], "fut": ["Yarın sabah kardeşim köpeğe mama ⟦verecek⟧.", "My brother will feed the dog tomorrow morning."]}],
+    "kedi": [{"aor": ["Kedi fareyi ⟦yakalar⟧.", "The cat catches the mouse."], "cont": ["Kedi fareyi ⟦yakalıyor⟧.", "The cat is catching the mouse."], "past": ["Kedi fareyi ⟦yakaladı⟧.", "The cat caught the mouse."], "fut": ["Kedi fareyi ⟦yakalayacak⟧.", "The cat will catch the mouse."]}, {"aor": ["Her akşam kediye mama ⟦veririm⟧.", "I feed the cat every evening."], "cont": ["Bu akşam kediye mama ⟦veriyorum⟧.", "I am feeding the cat this evening."], "past": ["Dün akşam kediye mama ⟦verdim⟧.", "I fed the cat yesterday evening."], "fut": ["Yarın akşam kediye mama ⟦vereceğim⟧.", "I will feed the cat tomorrow evening."]}],
+    "kuş": [{"aor": ["Kışın kuş güneye ⟦uçar⟧.", "The bird flies south in winter."], "cont": ["Bu kış kuş güneye ⟦uçuyor⟧.", "The bird is flying south this winter."], "past": ["Geçen kış kuş güneye ⟦uçtu⟧.", "The bird flew south last winter."], "fut": ["Gelecek kış kuş güneye ⟦uçacak⟧.", "The bird will fly south next winter."]}, {"aor": ["Hafta sonları kuşlara ekmek ⟦atarım⟧.", "I throw bread to the birds at weekends."], "cont": ["Bu hafta sonu kuşlara ekmek ⟦atıyorum⟧.", "I am throwing bread to the birds this weekend."], "past": ["Geçen hafta sonu kuşlara ekmek ⟦attım⟧.", "I threw bread to the birds last weekend."], "fut": ["Gelecek hafta sonu kuşlara ekmek ⟦atacağım⟧.", "I will throw bread to the birds next weekend."]}],
+    "at": [{"aor": ["Her yaz dedem ata ⟦biner⟧.", "My grandfather rides a horse every summer."], "cont": ["Bu yaz dedem ata ⟦biniyor⟧.", "My grandfather is riding a horse this summer."], "past": ["Geçen yaz dedem ata ⟦bindi⟧.", "My grandfather rode a horse last summer."], "fut": ["Gelecek yaz dedem ata ⟦binecek⟧.", "My grandfather will ride a horse next summer."]}, {"aor": ["Her gün at ot ⟦yer⟧.", "The horse eats grass every day."], "cont": ["Bugün at ot ⟦yiyor⟧.", "The horse is eating grass today."], "past": ["Dün at ot ⟦yedi⟧.", "The horse ate grass yesterday."], "fut": ["Yarın at ot ⟦yiyecek⟧.", "The horse will eat grass tomorrow."]}],
+    "iş": [{"aor": ["Babam işten saat altıda ⟦çıkar⟧.", "My father leaves work at six."], "cont": ["Babam işten saat altıda ⟦çıkıyor⟧.", "My father is leaving work at six."], "past": ["Babam işten saat altıda ⟦çıktı⟧.", "My father left work at six."], "fut": ["Babam işten saat altıda ⟦çıkacak⟧.", "My father will leave work at six."]}, {"aor": ["Yeni bir iş ⟦ararım⟧.", "I look for a new job."], "cont": ["Yeni bir iş ⟦arıyorum⟧.", "I am looking for a new job."], "past": ["Yeni bir iş ⟦aradım⟧.", "I looked for a new job."], "fut": ["Yeni bir iş ⟦arayacağım⟧.", "I will look for a new job."]}],
+    "öğretmen": [{"aor": ["Her gün öğrenciler öğretmene soru ⟦sorarlar⟧.", "The students ask the teacher questions every day."], "cont": ["Bugün öğrenciler öğretmene soru ⟦soruyorlar⟧.", "The students are asking the teacher questions today."], "past": ["Dün öğrenciler öğretmene soru ⟦sordular⟧.", "The students asked the teacher questions yesterday."], "fut": ["Yarın öğrenciler öğretmene soru ⟦soracaklar⟧.", "The students will ask the teacher questions tomorrow."]}, {"aor": ["Her akşam öğretmen ödevleri kontrol ⟦eder⟧.", "The teacher checks the homework every evening."], "cont": ["Bu akşam öğretmen ödevleri kontrol ⟦ediyor⟧.", "The teacher is checking the homework this evening."], "past": ["Dün akşam öğretmen ödevleri kontrol ⟦etti⟧.", "The teacher checked the homework yesterday evening."], "fut": ["Yarın akşam öğretmen ödevleri kontrol ⟦edecek⟧.", "The teacher will check the homework tomorrow evening."]}],
+    "öğrenci": [{"aor": ["Her akşam öğrenci sınava ⟦çalışır⟧.", "The student studies for the exam every evening."], "cont": ["Bu akşam öğrenci sınava ⟦çalışıyor⟧.", "The student is studying for the exam this evening."], "past": ["Dün akşam öğrenci sınava ⟦çalıştı⟧.", "The student studied for the exam yesterday evening."], "fut": ["Yarın akşam öğrenci sınava ⟦çalışacak⟧.", "The student will study for the exam tomorrow evening."]}, {"aor": ["Her hafta öğretmen öğrencilere ödev ⟦verir⟧.", "The teacher gives the students homework every week."], "cont": ["Bu hafta öğretmen öğrencilere ödev ⟦veriyor⟧.", "The teacher is giving the students homework this week."], "past": ["Geçen hafta öğretmen öğrencilere ödev ⟦verdi⟧.", "The teacher gave the students homework last week."], "fut": ["Gelecek hafta öğretmen öğrencilere ödev ⟦verecek⟧.", "The teacher will give the students homework next week."]}],
+    "doktor": [{"aor": ["Doktor hastayı muayene ⟦eder⟧.", "The doctor examines the patient."], "cont": ["Doktor hastayı muayene ⟦ediyor⟧.", "The doctor is examining the patient."], "past": ["Doktor hastayı muayene ⟦etti⟧.", "The doctor examined the patient."], "fut": ["Doktor hastayı muayene ⟦edecek⟧.", "The doctor will examine the patient."]}, {"aor": ["Kardeşim doktor ⟦olur⟧.", "My brother becomes a doctor."], "cont": ["Kardeşim doktor ⟦oluyor⟧.", "My brother is becoming a doctor."], "past": ["Kardeşim doktor ⟦oldu⟧.", "My brother became a doctor."], "fut": ["Kardeşim doktor ⟦olacak⟧.", "My brother will become a doctor."]}],
+    "isim": [{"aor": ["Öğretmen öğrencilerin isimlerini ⟦öğrenir⟧.", "The teacher learns the students' names."], "cont": ["Öğretmen öğrencilerin isimlerini ⟦öğreniyor⟧.", "The teacher is learning the students' names."], "past": ["Öğretmen öğrencilerin isimlerini ⟦öğrendi⟧.", "The teacher learned the students' names."], "fut": ["Öğretmen öğrencilerin isimlerini ⟦öğrenecek⟧.", "The teacher will learn the students' names."]}, {"aor": ["İnsanların isimlerini ⟦unuturum⟧.", "I forget people's names."], "cont": ["İnsanların isimlerini ⟦unutuyorum⟧.", "I am forgetting people's names."], "past": ["İnsanların isimlerini ⟦unuttum⟧.", "I forgot people's names."], "fut": ["İnsanların isimlerini ⟦unutacağım⟧.", "I will forget people's names."]}],
+    "dil": [{"aor": ["Kardeşim üç dil ⟦konuşur⟧.", "My brother speaks three languages."], "cont": ["Kardeşim üç dil ⟦konuşuyor⟧.", "My brother is speaking three languages."], "past": ["Kardeşim üç dil ⟦konuştu⟧.", "My brother spoke three languages."], "fut": ["Kardeşim üç dil ⟦konuşacak⟧.", "My brother will speak three languages."]}, {"aor": ["Okulda iki dil ⟦öğreniriz⟧.", "We learn two languages at school."], "cont": ["Okulda iki dil ⟦öğreniyoruz⟧.", "We are learning two languages at school."], "past": ["Okulda iki dil ⟦öğrendik⟧.", "We learned two languages at school."], "fut": ["Okulda iki dil ⟦öğreneceğiz⟧.", "We will learn two languages at school."]}],
+    "soru": [{"aor": ["Öğretmen zor bir soru ⟦sorar⟧.", "The teacher asks a difficult question."], "cont": ["Öğretmen zor bir soru ⟦soruyor⟧.", "The teacher is asking a difficult question."], "past": ["Öğretmen zor bir soru ⟦sordu⟧.", "The teacher asked a difficult question."], "fut": ["Öğretmen zor bir soru ⟦soracak⟧.", "The teacher will ask a difficult question."]}, {"aor": ["Soruları dikkatlice ⟦okurum⟧.", "I read the questions carefully."], "cont": ["Soruları dikkatlice ⟦okuyorum⟧.", "I am reading the questions carefully."], "past": ["Soruları dikkatlice ⟦okudum⟧.", "I read the questions carefully."], "fut": ["Soruları dikkatlice ⟦okuyacağım⟧.", "I will read the questions carefully."]}],
+    "cevap": [{"aor": ["Cevabı deftere ⟦yazarım⟧.", "I write the answer in the notebook."], "cont": ["Cevabı deftere ⟦yazıyorum⟧.", "I am writing the answer in the notebook."], "past": ["Cevabı deftere ⟦yazdım⟧.", "I wrote the answer in the notebook."], "fut": ["Cevabı deftere ⟦yazacağım⟧.", "I will write the answer in the notebook."]}, {"aor": ["Öğretmen cevabı ⟦bekler⟧.", "The teacher waits for the answer."], "cont": ["Öğretmen cevabı ⟦bekliyor⟧.", "The teacher is waiting for the answer."], "past": ["Öğretmen cevabı ⟦bekledi⟧.", "The teacher waited for the answer."], "fut": ["Öğretmen cevabı ⟦bekleyecek⟧.", "The teacher will wait for the answer."]}],
+    "renk": [{"aor": ["En çok mavi rengi ⟦severim⟧.", "I like the colour blue most."], "cont": ["En çok mavi rengi ⟦seviyorum⟧.", "I like the colour blue most."], "past": ["En çok mavi rengi ⟦sevdim⟧.", "I liked the colour blue most."], "fut": ["En çok mavi rengi ⟦seveceğim⟧.", "I will like the colour blue most."]}, {"aor": ["Çocuklar resmi farklı renklerle ⟦boyarlar⟧.", "The children colour the picture with different colours."], "cont": ["Çocuklar resmi farklı renklerle ⟦boyuyorlar⟧.", "The children are colouring the picture with different colours."], "past": ["Çocuklar resmi farklı renklerle ⟦boyadılar⟧.", "The children coloured the picture with different colours."], "fut": ["Çocuklar resmi farklı renklerle ⟦boyayacaklar⟧.", "The children will colour the picture with different colours."]}],
+    "müzik": [{"aor": ["Kardeşim gitarla müzik ⟦yapar⟧.", "My brother makes music on the guitar."], "cont": ["Kardeşim gitarla müzik ⟦yapıyor⟧.", "My brother is making music on the guitar."], "past": ["Kardeşim gitarla müzik ⟦yaptı⟧.", "My brother made music on the guitar."], "fut": ["Kardeşim gitarla müzik ⟦yapacak⟧.", "My brother will make music on the guitar."]}, {"aor": ["İnsanlar müzikle dans ⟦ederler⟧.", "People dance to the music."], "cont": ["İnsanlar müzikle dans ⟦ediyorlar⟧.", "People are dancing to the music."], "past": ["İnsanlar müzikle dans ⟦ettiler⟧.", "People danced to the music."], "fut": ["İnsanlar müzikle dans ⟦edecekler⟧.", "People will dance to the music."]}],
+    "film": [{"aor": ["Yönetmen yeni bir film ⟦çeker⟧.", "The director makes a new film."], "cont": ["Yönetmen yeni bir film ⟦çekiyor⟧.", "The director is making a new film."], "past": ["Yönetmen yeni bir film ⟦çekti⟧.", "The director made a new film."], "fut": ["Yönetmen yeni bir film ⟦çekecek⟧.", "The director will make a new film."]}, {"aor": ["Sinemada korku filmi ⟦izlerim⟧.", "I watch a horror film at the cinema."], "cont": ["Sinemada korku filmi ⟦izliyorum⟧.", "I am watching a horror film at the cinema."], "past": ["Sinemada korku filmi ⟦izledim⟧.", "I watched a horror film at the cinema."], "fut": ["Sinemada korku filmi ⟦izleyeceğim⟧.", "I will watch a horror film at the cinema."]}],
+    "oyun": [{"aor": ["Akşamları kart oyunu ⟦oynarız⟧.", "We play card games in the evenings."], "cont": ["Akşamları kart oyunu ⟦oynuyoruz⟧.", "We are playing card games in the evenings."], "past": ["Akşamları kart oyunu ⟦oynadık⟧.", "We played card games in the evenings."], "fut": ["Akşamları kart oyunu ⟦oynayacağız⟧.", "We will play card games in the evenings."]}, {"aor": ["Kardeşim yeni bir oyun ⟦öğrenir⟧.", "My brother learns a new game."], "cont": ["Kardeşim yeni bir oyun ⟦öğreniyor⟧.", "My brother is learning a new game."], "past": ["Kardeşim yeni bir oyun ⟦öğrendi⟧.", "My brother learned a new game."], "fut": ["Kardeşim yeni bir oyun ⟦öğrenecek⟧.", "My brother will learn a new game."]}],
+    "hediye": [{"aor": ["Babam doğum günümde bana hediye ⟦verir⟧.", "My father gives me a present on my birthday."], "cont": ["Babam doğum günümde bana hediye ⟦veriyor⟧.", "My father is giving me a present on my birthday."], "past": ["Babam doğum günümde bana hediye ⟦verdi⟧.", "My father gave me a present on my birthday."], "fut": ["Babam doğum günümde bana hediye ⟦verecek⟧.", "My father will give me a present on my birthday."]}, {"aor": ["Hediyeyi kağıda ⟦sararım⟧.", "I wrap the present in paper."], "cont": ["Hediyeyi kağıda ⟦sarıyorum⟧.", "I am wrapping the present in paper."], "past": ["Hediyeyi kağıda ⟦sardım⟧.", "I wrapped the present in paper."], "fut": ["Hediyeyi kağıda ⟦saracağım⟧.", "I will wrap the present in paper."]}],
+    "fiyat": [{"aor": ["Fiyatları ⟦karşılaştırırım⟧.", "I compare the prices."], "cont": ["Fiyatları ⟦karşılaştırıyorum⟧.", "I am comparing the prices."], "past": ["Fiyatları ⟦karşılaştırdım⟧.", "I compared the prices."], "fut": ["Fiyatları ⟦karşılaştıracağım⟧.", "I will compare the prices."]}, {"aor": ["Satıcı fiyatı ⟦düşürür⟧.", "The seller lowers the price."], "cont": ["Satıcı fiyatı ⟦düşürüyor⟧.", "The seller is lowering the price."], "past": ["Satıcı fiyatı ⟦düşürdü⟧.", "The seller lowered the price."], "fut": ["Satıcı fiyatı ⟦düşürecek⟧.", "The seller will lower the price."]}],
+    "bilet": [{"aor": ["Kondüktör biletleri kontrol ⟦eder⟧.", "The conductor checks the tickets."], "cont": ["Kondüktör biletleri kontrol ⟦ediyor⟧.", "The conductor is checking the tickets."], "past": ["Kondüktör biletleri kontrol ⟦etti⟧.", "The conductor checked the tickets."], "fut": ["Kondüktör biletleri kontrol ⟦edecek⟧.", "The conductor will check the tickets."]}, {"aor": ["İnternetten uçak bileti ⟦alırız⟧.", "We buy plane tickets online."], "cont": ["İnternetten uçak bileti ⟦alıyoruz⟧.", "We are buying plane tickets online."], "past": ["İnternetten uçak bileti ⟦aldık⟧.", "We bought plane tickets online."], "fut": ["İnternetten uçak bileti ⟦alacağız⟧.", "We will buy plane tickets online."]}],
+    "harita": [{"aor": ["Turist haritada müzeyi ⟦arar⟧.", "The tourist looks for the museum on the map."], "cont": ["Turist haritada müzeyi ⟦arıyor⟧.", "The tourist is looking for the museum on the map."], "past": ["Turist haritada müzeyi ⟦aradı⟧.", "The tourist looked for the museum on the map."], "fut": ["Turist haritada müzeyi ⟦arayacak⟧.", "The tourist will look for the museum on the map."]}, {"aor": ["Telefonumda haritayı ⟦açarım⟧.", "I open the map on my phone."], "cont": ["Telefonumda haritayı ⟦açıyorum⟧.", "I am opening the map on my phone."], "past": ["Telefonumda haritayı ⟦açtım⟧.", "I opened the map on my phone."], "fut": ["Telefonumda haritayı ⟦açacağım⟧.", "I will open the map on my phone."]}]
+  }
+};
+
 /* ══════════════════════════════════════════
    CUSTOM WORDS  (added in /admin)
    Cached in localStorage so the app starts instantly and works offline;
@@ -2553,6 +2800,74 @@ try { customWordsJson = localStorage.getItem(CUSTOM_KEY); } catch(e) {}
       (decks[name] || []).forEach(function(item) { item.custom = true; lists[name].push(item); });
     });
   } catch(e) {}
+})();
+
+/* ══════════════════════════════════════════
+   MY TURKISH LIST
+   Each profile curates its own Turkish verb and noun lists: words can be
+   removed (and brought back) and new ones added, e.g. from class. Stored
+   here (TR_LIST_KEY) and on the server per profile (/lists), applied
+   before anything else so quizzes, progress and conjugation only use the
+   words in the list. Removed words keep their points.
+══════════════════════════════════════════ */
+var TR_LIST_KEY = 'ua_tr_list_v1';
+var TR_LIST_DECKS = { tr_verbs: TR_VERBS, tr_nouns: TR_NOUNS };
+function trEmptyLists() { return { tr_verbs: { hidden: [], added: [] }, tr_nouns: { hidden: [], added: [] } }; }
+function trNormLists(src) {
+  var out = trEmptyLists();
+  Object.keys(out).forEach(function(d) {
+    var l = src && src[d];
+    if (!l) return;
+    out[d].hidden = (l.hidden || []).filter(function(k) { return typeof k === 'string'; });
+    out[d].added = (l.added || []).filter(function(w) { return w && w.tr && w.eng; }).map(function(w) {
+      var o = { tr: String(w.tr), eng: String(w.eng) };
+      if (w.ex) o.ex = String(w.ex);
+      if (w.exEng) o.exEng = String(w.exEng);
+      return o;
+    });
+  });
+  return out;
+}
+var trMyList = trEmptyLists();
+var trListDirty = false;   /* changed here, not yet saved on the server */
+try {
+  var savedList = JSON.parse(localStorage.getItem(TR_LIST_KEY) || 'null');
+  if (savedList) { trMyList = trNormLists(savedList.lists); trListDirty = !!savedList.dirty; }
+} catch(e) {}
+function trLower(s) { return String(s).trim().toLocaleLowerCase('tr-TR'); }
+function trFindWord(list, word) {
+  var w = trLower(word);
+  for (var i = 0; i < list.length; i++) if (trLower(list[i].tr) === w) return i;
+  return -1;
+}
+/* a verb we can conjugate: ends in -mak / -mek (also "yardım etmek") */
+function trIsVerbInf(s) { return /[a-zçğıöşü]m[ae]k$/.test(trLower(s)); }
+function trConjEntryFor(verb) {
+  return { inf: verb.tr, eng: verb.eng, gen: true };
+}
+(function applyTrList() {
+  Object.keys(TR_LIST_DECKS).forEach(function(deck) {
+    var list = TR_LIST_DECKS[deck], my = trMyList[deck];
+    my.added.forEach(function(w) {
+      if (trFindWord(list, w.tr) !== -1) return;
+      var item = { tr: w.tr, eng: w.eng, mine: true };
+      if (w.ex) { item.ex = w.ex; item.exEng = w.exEng || ''; }
+      list.push(item);
+    });
+    var hidden = {};
+    my.hidden.forEach(function(k) { hidden[k] = true; });
+    list.forEach(function(item) { if (hidden[item.tr]) item.hidden = true; });
+  });
+  /* Conjugation follows the verb list: every verb in it can be conjugated
+     (forms are generated), and removing a verb removes it here too. */
+  var conjBy = {};
+  TR_CONJ.forEach(function(c) { conjBy[c.inf] = c; });
+  TR_VERBS.forEach(function(v) {
+    if (!trIsVerbInf(v.tr)) return;
+    var c = conjBy[v.tr];
+    if (!c) { c = trConjEntryFor(v); TR_CONJ.push(c); conjBy[v.tr] = c; }
+    c.hidden = !!v.hidden;
+  });
 })();
 
 var MAX_PTS    = 10;
@@ -3136,10 +3451,12 @@ function updateConjTile(i) {
 /* ══════════════════════════════════════════
    TURKISH QUIZZES
    tverbs / tnouns: Turkish word → pick the English (4 options).
-   tconj: pronoun + verb → pick the present simple (geniş zaman) form
-   out of two. The wrong option is either another person (okurum /
-   okuruz) or the same person with the wrong aorist vowel (gelirim /
-   gelerim) — the classic -ar/-ır mistake.
+   tconj: pronoun + verb + tense → pick the right form out of two (or
+   type it). Tenses are chosen with the chips (şimdiki / geçmiş / gelecek
+   / geniş). The wrong option is another person (okuyorum / okuyoruz),
+   the same person in another chosen tense, or the typical mistake for
+   that tense (gelerim, başlayor, gitdim, gelecekim).
+   Only words in "my list" are asked (see MY TURKISH LIST).
 ══════════════════════════════════════════ */
 var TR_WORD_MODES = {
   tverbs: { list: function() { return TR_VERBS; }, pts: function() { return trVerbPts; }, tile: 'tvtile-', grid: 'grid-tverbs' },
@@ -3164,28 +3481,115 @@ function trAoristFromBase(base) {
   return [base + v4 + 'm', base + 's' + v4 + 'n', base, base + v4 + 'z', base + 's' + v4 + 'n' + v4 + 'z', base + 'l' + v2 + 'r'];
 }
 function trForms(item) { return item.pres ? String(item.pres).trim().split(/\s+/) : []; }
-/* Same verb with the other aorist vowel (gelir → geler, yapar → yapır).
-   Only for consonant stems, where the vowel is the thing to learn. */
-function trVowelTrap(item) {
-  var forms = trForms(item);
-  var stem = String(item.inf).replace(/m[ae]k$/, '');
-  var o = forms[2];
-  if (!o || o.length !== stem.length + 2 || o.charAt(o.length - 1) !== 'r') return null;
-  var soft = o.slice(0, -2), v = o.charAt(o.length - 2), lv = trLastVowel(soft);
-  var alt = 'ae'.indexOf(v) !== -1 ? trH4(lv) : trH2(lv);
-  if (alt === v) return null;
-  return trAoristFromBase(soft + alt + 'r');
+/* ── Turkish verb forms ──────────────────────────────────────
+   Four tenses for any -mak/-mek verb, all six persons (ben … onlar):
+   aor geniş (gelirim), cont şimdiki (geliyorum), past geçmiş (geldim),
+   fut gelecek (geleceğim). The geniş forms of the built-in verbs come
+   from their reviewed `pres` list; everything else is generated here.
+   Multi-word verbs (yardım etmek) conjugate the last word. */
+var TR_IR_AORIST = { al: 1, bil: 1, bul: 1, dur: 1, gel: 1, gör: 1, kal: 1, ol: 1, öl: 1, san: 1, ver: 1, var: 1, vur: 1 };
+/* t → d before a vowel: gitmek, tatmak and the etmek compounds (hissetmek, kaybetmek …) */
+var TR_ET_VERBS = { et: 1, hisset: 1, kaybet: 1, affet: 1, seyret: 1, reddet: 1, terket: 1, hallet: 1, şükret: 1,
+                    zannet: 1, kastet: 1, emret: 1, sabret: 1, hapset: 1, keşfet: 1, nefret: 1 };
+var TR_VOICELESS = 'çfhkpsşt';
+var TR_TENSE_KEYS = ['cont', 'past', 'fut', 'aor'];
+function trSyl(s) { var n = 0; for (var i = 0; i < s.length; i++) if (TR_VOWELS.indexOf(s[i]) !== -1) n++; return n; }
+function trSplitInf(inf) {
+  var w = trLower(inf), at = w.lastIndexOf(' ');
+  return { pre: at === -1 ? '' : w.slice(0, at + 1), stem: w.slice(at + 1).replace(/m[ae]k$/, '') };
 }
+function trSoftStem(st) {
+  if (st === 'git') return 'gid';
+  if (st === 'tat') return 'tad';
+  if (TR_ET_VERBS[st]) return st.slice(0, -1) + 'd';
+  return st;
+}
+function trIsVowel(c) { return TR_VOWELS.indexOf(c) !== -1; }
+function trAoristBase(st) {
+  if (trIsVowel(st.charAt(st.length - 1))) return st + 'r';
+  if (TR_ET_VERBS[st]) return trSoftStem(st) + 'er';
+  if (trSyl(st) === 1 && !TR_IR_AORIST[st]) return trSoftStem(st) + trH2(trLastVowel(st)) + 'r';
+  return trSoftStem(st) + trH4(trLastVowel(st)) + 'r';
+}
+function trContBase(st, wrongVowel) {
+  if (st === 'ye') return wrongVowel ? null : 'yiyor';
+  if (st === 'de') return wrongVowel ? null : 'diyor';
+  var last = st.charAt(st.length - 1);
+  if (last === 'a' || last === 'e') {
+    var s2 = st.slice(0, -1);
+    return wrongVowel ? st + 'yor' : s2 + trH4(trLastVowel(s2)) + 'yor';   /* trap: başlayor */
+  }
+  if (trIsVowel(last)) return wrongVowel ? null : st + 'yor';
+  var v = trH4(trLastVowel(st));
+  if (wrongVowel) v = { i: 'ı', 'ı': 'i', u: 'ü', 'ü': 'u' }[v];             /* trap: gelıyor */
+  return trSoftStem(st) + v + 'yor';
+}
+function trPersonsCont(b) { return [b + 'um', b + 'sun', b, b + 'uz', b + 'sunuz', b + 'lar']; }
+function trPersonsPast(st, d) {
+  var v = trH4(trLastVowel(st)), b = st + d + v;
+  return [b + 'm', b + 'n', b, b + 'k', b + 'n' + v + 'z', b + 'l' + trH2(v) + 'r'];
+}
+function trPersonsFut(st, a, kOnly) {
+  var base = st === 'ye' ? 'yiy' : st === 'de' ? 'diy' : trIsVowel(st.charAt(st.length - 1)) ? st + 'y' : trSoftStem(st);
+  var c = a === 'a' ? 'cak' : 'cek', g = kOnly ? c : (a === 'a' ? 'cağ' : 'ceğ'), v = trH4(a), b = base + a;
+  return [b + g + v + 'm', b + c + 's' + v + 'n', b + c, b + g + v + 'z', b + c + 's' + v + 'n' + v + 'z', b + c + 'l' + a + 'r'];
+}
+/* all six forms of `inf` in `tense`, or null when it isn't a -mak/-mek verb */
+function trVerbForms(inf, tense) {
+  if (!trIsVerbInf(inf)) return null;
+  var sp = trSplitInf(inf), st = sp.stem, forms;
+  if (!st) return null;
+  if (tense === 'aor') forms = trAoristFromBase(trAoristBase(st));
+  else if (tense === 'cont') forms = trPersonsCont(trContBase(st));
+  else if (tense === 'past') forms = trPersonsPast(st, TR_VOICELESS.indexOf(st.charAt(st.length - 1)) !== -1 ? 't' : 'd');
+  else if (tense === 'fut') forms = trPersonsFut(st, trH2(trLastVowel(st)));
+  else return null;
+  return forms.map(function(f) { return sp.pre + f; });
+}
+/* The typical wrong form for this tense and person, or null:
+   geniş: the other aorist vowel (gelerim) · şimdiki: wrong -iyor vowel /
+   kept a/e (başlayor) · geçmiş: d ↔ t (gitdim) · gelecek: k for ğ (gelecekim)
+   or the wrong a/e (gelacak). */
+function trTypicalMistake(inf, tense, p) {
+  if (!trIsVerbInf(inf)) return null;
+  var sp = trSplitInf(inf), st = sp.stem, f = null;
+  if (tense === 'aor') {
+    var b = trAoristBase(st);
+    if (trIsVowel(st.charAt(st.length - 1))) return null;
+    var soft = b.slice(0, -2), v = b.charAt(b.length - 2), lv = trLastVowel(soft);
+    var alt = 'ae'.indexOf(v) !== -1 ? trH4(lv) : trH2(lv);
+    if (alt === v) return null;
+    f = trAoristFromBase(soft + alt + 'r')[p];
+  } else if (tense === 'cont') {
+    var cb = trContBase(st, true);
+    f = cb ? trPersonsCont(cb)[p] : null;
+  } else if (tense === 'past') {
+    if (trIsVowel(st.charAt(st.length - 1))) return null;   /* the d/t choice only matters after a consonant */
+    var right = TR_VOICELESS.indexOf(st.charAt(st.length - 1)) !== -1 ? 't' : 'd';
+    f = trPersonsPast(st, right === 't' ? 'd' : 't')[p];
+  } else if (tense === 'fut') {
+    var a = trH2(trLastVowel(st));
+    f = (p === 0 || p === 3) ? trPersonsFut(st, a, true)[p] : trPersonsFut(st, a === 'a' ? 'e' : 'a')[p];
+  }
+  return f ? sp.pre + f : null;
+}
+
+/* forms of a conjugation item: reviewed `pres` for geniş when there is one */
+function trConjForms(item, tense) {
+  if (tense === 'aor' && trForms(item).length === 6) return trForms(item);
+  return trVerbForms(item.inf, tense);
+}
+function trConjOk(item) { return !!trVerbForms(item.inf, 'cont') || trForms(item).length === 6; }
 
 function trPts(mode) { return mode === 'tconj' ? trConjPts : TR_WORD_MODES[mode].pts(); }
 function trList(mode) { return mode === 'tconj' ? TR_CONJ : TR_WORD_MODES[mode].list(); }
 function trPickNext(mode) {
   var st = trState[mode], pts = trPts(mode), list = trList(mode);
-  st.queue = st.queue.filter(function(i) { return pts[i] < MAX_PTS; });
+  st.queue = st.queue.filter(function(i) { return pts[i] < MAX_PTS && !list[i].hidden; });
   if (st.queue.length === 0) {
     var pool = [];
     for (var i = 0; i < list.length; i++) {
-      if (pts[i] < MAX_PTS && (mode !== 'tconj' || trForms(list[i]).length === 6)) pool.push(i);
+      if (pts[i] < MAX_PTS && !list[i].hidden && (mode !== 'tconj' || trConjAsked(list[i]))) pool.push(i);
     }
     st.queue = shuffle(pool);
   }
@@ -3215,8 +3619,11 @@ function renderTrWordQuestion(mode) {
   trSetPtsUI(mode, pts[st.current]);
   clearFeedback(mode);
 
+  /* wrong options: other words in my list, topped up from the rest */
   var seen = {}; seen[item.eng] = true;
-  var others = shuffle(list.map(function(_, i) { return i; })).filter(function(i) {
+  var order = shuffle(list.map(function(_, i) { return i; }));
+  order = order.filter(function(i) { return !list[i].hidden; }).concat(order.filter(function(i) { return list[i].hidden; }));
+  var others = order.filter(function(i) {
     if (i === st.current || seen[list[i].eng]) return false;
     seen[list[i].eng] = true;
     return true;
@@ -3264,17 +3671,46 @@ function handleTrWordAnswer(mode, chosen) {
 }
 
 /* ── Conjugation ── */
+var TR_CONJ_TENSES = {
+  cont: { tr: 'şimdiki zaman', en: 'present continuous', chip: 'Şimdiki', hint: '-iyor · I am doing', cls: 'present' },
+  past: { tr: 'geçmiş zaman',  en: 'past',               chip: 'Geçmiş',  hint: '-di · I did',         cls: 'past' },
+  fut:  { tr: 'gelecek zaman', en: 'future',             chip: 'Gelecek', hint: '-ecek · I will do',   cls: 'future' },
+  aor:  { tr: 'geniş zaman',   en: 'present simple',     chip: 'Geniş',   hint: '-ir / -ar · I do',    cls: 'aorist' }
+};
+var TR_CONJ_TENSE_KEY = 'ua_tr_conj_tenses_v1';
+var trConjTenses = ['cont'];   /* default: şimdiki zaman */
+try {
+  var savedTrTenses = JSON.parse(localStorage.getItem(TR_CONJ_TENSE_KEY) || 'null');
+  if (savedTrTenses && savedTrTenses.length) {
+    savedTrTenses = TR_TENSE_KEYS.filter(function(t) { return savedTrTenses.indexOf(t) !== -1; });
+    if (savedTrTenses.length) trConjTenses = savedTrTenses;
+  }
+} catch(e) {}
+/* can be asked in at least one chosen tense */
+function trConjAsked(item) {
+  return trConjTenses.some(function(t) { return !!trConjForms(item, t); });
+}
 function buildTrConjQuestion(item) {
-  var forms = trForms(item);
+  var tenses = trConjTenses.filter(function(t) { return !!trConjForms(item, t); });
+  var tense = tenses[Math.floor(Math.random() * tenses.length)];
+  var forms = trConjForms(item, tense);
   var p = Math.floor(Math.random() * 6);
-  var correct = forms[p], wrong = null;
-  var trap = trVowelTrap(item);
-  if (trap && Math.random() < 0.35) wrong = trap[p];
+  var correct = forms[p], wrong = null, r = Math.random();
+  var others = tenses.filter(function(t) { return t !== tense; });
+  if (others.length && r < 0.25) {
+    wrong = trConjForms(item, others[Math.floor(Math.random() * others.length)])[p];
+  } else if (r < 0.6) {
+    wrong = trTypicalMistake(item.inf, tense, p);
+  }
   if (!wrong || wrong === correct) {
     var c = TR_CONFUSE[p].map(function(i) { return forms[i]; }).filter(function(f) { return f !== correct; });
     wrong = c[Math.floor(Math.random() * c.length)];
   }
-  return { p: p, correct: correct, options: shuffle([correct, wrong]) };
+  return { p: p, tense: tense, forms: forms, correct: correct, options: shuffle([correct, wrong]) };
+}
+function trTenseBadge(tense) {
+  var t = TR_CONJ_TENSES[tense];
+  return '<div class="conj-tense ' + t.cls + '" lang="tr">' + t.tr + ' <span class="cue" lang="en">· ' + t.en + '</span></div>';
 }
 function renderTrConjQuestion() {
   var st = trState.tconj;
@@ -3287,9 +3723,9 @@ function renderTrConjQuestion() {
   st.q = buildTrConjQuestion(item);
   var pr = TR_PRONOUNS[st.q.p];
   document.getElementById('tconj-prompt').innerHTML =
-    '<div class="conj-tense aorist" lang="tr">geniş zaman <span class="cue" lang="en">· present simple</span></div>' +
+    trTenseBadge(st.q.tense) +
     '<div class="conj-sentence">' + pr.tr + '<span class="blank">&nbsp;</span></div>' +
-    '<div class="conj-verb">' + item.inf + '<span>' + item.eng + ' · ' + pr.en + '</span></div>';
+    '<div class="conj-verb">' + trEsc(item.inf) + '<span>' + trEsc(item.eng) + ' · ' + pr.en + '</span></div>';
   trSetPtsUI('tconj', trConjPts[st.current]);
   clearFeedback('tconj');
   var grid = document.getElementById('tconj-options');
@@ -3307,6 +3743,65 @@ function renderTrConjQuestion() {
     grid.appendChild(btn);
   });
   conjInputAfterRender('tconj');
+}
+function trConjTable(q) {
+  var forms = q.forms || trConjForms(TR_CONJ[trState.tconj.current], q.tense || 'aor') || [];
+  return TR_PRONOUNS.map(function(p, i) { return p.tr + ' ' + (forms[i] || ''); }).join(' · ');
+}
+/* tense chips (Conjugate tab + its "done" screen) */
+function setupTrConjTenses() {
+  var html = '<span class="tense-label">Tenses</span> ' + TR_TENSE_KEYS.map(function(t) {
+    var d = TR_CONJ_TENSES[t];
+    return '<button type="button" class="tense-chip t-' + t + '" data-t="' + t + '" lang="tr" title="' + d.en + ' (' + d.hint + ')">' + d.chip + '</button>';
+  }).join('');
+  var wrap = document.getElementById('tconj-quiz-wrap'), done = document.getElementById('tconj-done');
+  [wrap, done].forEach(function(host, n) {
+    if (!host) return;
+    var row = document.createElement('div');
+    row.className = 'tense-pick tr-tenses';
+    row.innerHTML = html;
+    if (n === 0) {
+      var sw = host.querySelector('.input-switch');
+      host.insertBefore(row, sw ? sw.nextSibling : host.firstChild);
+    } else {
+      row.style.margin = '0 0 6px';
+      host.insertBefore(row, host.querySelector('.reset-btn'));
+    }
+    row.addEventListener('click', function(e) {
+      var b = e.target.closest('.tense-chip');
+      if (b) toggleTrConjTense(b.getAttribute('data-t'));
+    });
+  });
+  syncTrConjTenseChips();
+}
+function toggleTrConjTense(t) {
+  var on = trConjTenses.indexOf(t) !== -1;
+  if (on && trConjTenses.length === 1) return;              /* keep at least one */
+  trConjTenses = TR_TENSE_KEYS.filter(function(k) { return k === t ? !on : trConjTenses.indexOf(k) !== -1; });
+  try { localStorage.setItem(TR_CONJ_TENSE_KEY, JSON.stringify(trConjTenses)); } catch(err) {}
+  syncTrConjTenseChips();
+  trState.tconj.queue = [];
+  trRestartQuiz('tconj');
+  renderTrGrid('tconj');
+}
+function syncTrConjTenseChips() {
+  document.querySelectorAll('.tr-tenses .tense-chip').forEach(function(b) {
+    var on = trConjTenses.indexOf(b.getAttribute('data-t')) !== -1;
+    b.classList.toggle('active', on);
+    b.disabled = on && trConjTenses.length === 1;
+  });
+}
+/* show the quiz again (after the "done" screen or a list change) */
+function trRestartQuiz(mode) {
+  var done = document.getElementById(mode + '-done');
+  if (done && done.style.display === 'flex') {
+    done.style.display = 'none';
+    document.getElementById(mode + '-quiz-wrap').style.display = 'block';
+  }
+  var st = trState[mode];
+  if (!st.answered && st.current !== null && trList(mode)[st.current] && !trList(mode)[st.current].hidden &&
+      (mode !== 'tconj' || (st.q && trConjTenses.indexOf(st.q.tense) !== -1))) return;   /* keep the open question */
+  nextQ(mode);
 }
 function handleTrConjAnswer(chosen) {
   var st = trState.tconj;
@@ -3330,9 +3825,7 @@ function handleTrConjAnswer(chosen) {
       res.justLearned ? item.inf + ' fully learned!' : sentence + ' · ' + res.now + ' / ' + MAX_PTS + ' pts');
     trRevealExample('tconj');
   } else {
-    var f = trForms(item);
-    showFeedback('tconj', false, res.now < res.prev ? '-1 pt' : 'Miss!',
-      'Correct: ' + sentence + '\n' + TR_PRONOUNS.map(function(p, i) { return p.tr + ' ' + f[i]; }).join(' · '));
+    showFeedback('tconj', false, res.now < res.prev ? '-1 pt' : 'Miss!', 'Correct: ' + sentence + '\n' + trConjTable(q));
     trShowExample('tconj', item);
   }
   trSetPtsUI('tconj', res.now);
@@ -3359,15 +3852,14 @@ function trDontKnow(mode) {
   trShowIdk(mode, false);
   var sub;
   if (mode === 'tconj') {
-    var item = TR_CONJ[st.current], q = st.q, f = trForms(item);
+    var q = st.q;
     document.querySelectorAll('#tconj-options .opt-btn').forEach(function(b) {
       b.classList.add('locked');
       if (b.getAttribute('data-form') === q.correct) b.classList.add('correct');
     });
     var blank = document.querySelector('#tconj-prompt .blank');
     if (blank) blank.textContent = q.correct;
-    sub = TR_PRONOUNS[q.p].tr + ' ' + q.correct + '\n' +
-          TR_PRONOUNS.map(function(p, i) { return p.tr + ' ' + f[i]; }).join(' · ');
+    sub = TR_PRONOUNS[q.p].tr + ' ' + q.correct + '\n' + trConjTable(q);
   } else {
     var it = trList(mode)[st.current];
     document.querySelectorAll('#' + mode + '-options .opt-btn').forEach(function(b) {
@@ -3392,13 +3884,17 @@ function trDontKnow(mode) {
 }
 
 /* ── Example sentence ────────────────────────────────────────
-   Every Turkish verb and noun has an example in four tenses (ext).
+   Every Turkish verb and noun has three examples in four tenses (ext, and
+   two more in TR_MORE_EX); "Another example" goes through them and each
+   new question starts on a random one.
    • Before answering, "Example" shows it WITHOUT the translation (in
      Conjugate the answer itself is blanked out if the sentence contains it).
    • After a wrong answer or "I don't know" it opens with the translation.
    • Tabs switch the tense; the last choice is remembered.
-   Verbs and Conjugate use the verb's example, nouns their own. Words added
-   in /admin only have one sentence (ex / exEng), shown without tabs. */
+   • In Conjugate the box opens on the tense being asked.
+   Verbs and Conjugate use the verb's examples, nouns their own. Words added
+   in /admin or to my list only have one sentence (ex / exEng), shown
+   without tabs. */
 var TR_EX_TENSES = [
   { k: 'aor',  tr: 'Geniş',   en: 'present simple' },
   { k: 'cont', tr: 'Şimdiki', en: 'present cont.' },
@@ -3408,7 +3904,8 @@ var TR_EX_TENSES = [
 var TR_EX_TENSE_KEY = 'ua_tr_example_tense';
 var trExTense = 'aor';
 try { var savedTense = localStorage.getItem(TR_EX_TENSE_KEY); if (savedTense) trExTense = savedTense; } catch(e) {}
-var trExView = { tverbs: null, tnouns: null, tconj: null };   /* { item, reveal } while the box is open */
+var trExView = { tverbs: null, tnouns: null, tconj: null };   /* { item, reveal, v, tense } while the box is open */
+var trExPick = { tverbs: {}, tnouns: {}, tconj: {} };           /* item key → example shown last (per question) */
 
 function trExampleFor(mode, item) {
   if (mode === 'tconj') {
@@ -3416,6 +3913,14 @@ function trExampleFor(mode, item) {
     return item.ex ? item : null;
   }
   return (item.ext || item.ex) ? item : null;
+}
+/* all examples of a word: [{ ext }] with tenses, or [{ plain: [tr, en] }] */
+function trExamplesFor(mode, item) {
+  var ex = trExampleFor(mode, item);
+  if (!ex) return [];
+  if (!ex.ext) return [{ plain: [ex.ex, ex.exEng] }];
+  var more = (TR_MORE_EX[mode === 'tnouns' ? 'nouns' : 'verbs'] || {})[ex.tr] || [];
+  return [{ ext: ex.ext }].concat(more.map(function(e) { return { ext: e }; }));
 }
 function trEsc(t) { return String(t).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 /* highlight the word in the sentence: the exact form, else its stem */
@@ -3455,24 +3960,39 @@ function trRenderExample(mode) {
   var view = trExView[mode];
   if (!box) return;
   if (!view) { box.className = 'example-box'; box.innerHTML = ''; trSyncExButton(mode); return; }
-  var ex = trExampleFor(mode, view.item);
-  if (!ex) { trExView[mode] = null; trRenderExample(mode); return; }
-  var pair = ex.ext ? (ex.ext[trExTense] || ex.ext.aor) : [ex.ex, ex.exEng];
+  var all = trExamplesFor(mode, view.item);
+  if (!all.length) { trExView[mode] = null; trRenderExample(mode); return; }
+  var cur = all[view.v % all.length];
+  var tense = view.tense || trExTense;
+  var pair = cur.ext ? (cur.ext[tense] || cur.ext.aor) : cur.plain;
   var mask = (!view.reveal && mode === 'tconj' && trState.tconj.q) ? trState.tconj.q.correct : null;
-  var html = '<div class="ex-label">Example</div>';
-  if (ex.ext) {
+  var html = '<div class="ex-label">Example' + (all.length > 1 ? ' <span class="ex-count">' + (view.v % all.length + 1) + ' / ' + all.length + '</span>' : '') + '</div>';
+  if (cur.ext) {
     html += '<div class="ex-tabs" role="tablist">' + TR_EX_TENSES.map(function(t) {
-      return '<button type="button" class="ex-tab' + (t.k === trExTense ? ' active' : '') + '" data-tense="' + t.k + '" lang="tr">' +
+      return '<button type="button" class="ex-tab' + (t.k === tense ? ' active' : '') + '" data-tense="' + t.k + '" lang="tr">' +
              t.tr + '<small lang="en">' + t.en + '</small></button>';
     }).join('') + '</div>';
   }
   html += '<div class="ex-tr">' + trSentenceHtml(mode, String(pair[0]), view.item, mask) + '</div>';
   if (view.reveal && pair[1]) html += '<div class="ex-en" lang="en"></div>';
   else if (pair[1]) html += '<div class="ex-en pending" lang="en">translation shows after you answer</div>';
+  if (all.length > 1) html += '<button type="button" class="ex-more">&#8635; Another example</button>';
   box.innerHTML = html;
   if (view.reveal && pair[1]) box.querySelector('.ex-en').textContent = pair[1];
   box.className = 'example-box show';
   trSyncExButton(mode);
+}
+/* open the box for `item`: a different example than last time, and in
+   Conjugate on the tense that is being asked */
+function trOpenExample(mode, item, reveal) {
+  var key = item.tr || item.inf, n = trExamplesFor(mode, item).length || 1;
+  var last = trExPick[mode][key];
+  var v = Math.floor(Math.random() * n);
+  if (n > 1 && v === last) v = (v + 1) % n;
+  trExPick[mode][key] = v;
+  var q = mode === 'tconj' ? trState.tconj.q : null;
+  trExView[mode] = { item: item, reveal: reveal, v: v, tense: q ? q.tense : null };
+  trRenderExample(mode);
 }
 function trSyncExButton(mode) {
   var b = document.getElementById(mode + '-exbtn');
@@ -3487,13 +4007,12 @@ function trToggleExample(mode) {
   var st = trState[mode];
   if (!st || st.current === null) return;
   if (trExView[mode]) { trExView[mode] = null; trRenderExample(mode); return; }
-  trExView[mode] = { item: trList(mode)[st.current], reveal: st.answered };
-  trRenderExample(mode);
+  trOpenExample(mode, trList(mode)[st.current], st.answered);
 }
 /* after a wrong answer / "I don't know": open with translation */
 function trShowExample(mode, item) {
-  trExView[mode] = { item: item, reveal: true };
-  trRenderExample(mode);
+  if (trExView[mode] && trExView[mode].item === item) { trExView[mode].reveal = true; trRenderExample(mode); return; }
+  trOpenExample(mode, item, true);
 }
 /* after a correct answer: if it's open, reveal the translation */
 function trRevealExample(mode) {
@@ -3507,72 +4026,293 @@ function trHideExample(mode) {
   var box = document.getElementById(mode + '-example');
   if (!box) return;
   box.addEventListener('click', function(e) {
+    var view = trExView[mode];
+    if (!view) return;
+    if (e.target.closest('.ex-more')) {
+      view.v++;
+      trExPick[mode][view.item.tr || view.item.inf] = view.v % (trExamplesFor(mode, view.item).length || 1);
+      trRenderExample(mode);
+      return;
+    }
     var t = e.target.closest('.ex-tab');
     if (!t) return;
     trExTense = t.getAttribute('data-tense');
+    view.tense = null;
     try { localStorage.setItem(TR_EX_TENSE_KEY, trExTense); } catch(err) {}
     trRenderExample(mode);
   });
 });
 
-/* ── Progress grids ── */
+/* ── Progress: Verbs | Nouns | Conjugation ───────────────────
+   One section at a time (the sub-tabs), so nouns aren't buried under
+   the verbs. Verbs and Nouns can be edited: "Edit list" turns a tap into
+   remove / bring back, and "Add word" adds a word from class. */
 var TR_TILE_PREFIX = { tverbs: 'tvtile-', tnouns: 'tntile-', tconj: 'tctile-' };
+var TR_MODE_DECK = { tverbs: 'tr_verbs', tnouns: 'tr_nouns' };
+var TR_PROG_SEC_KEY = 'ua_tr_prog_section';
+var trProgSection = 'tverbs';
+try { var savedSec = localStorage.getItem(TR_PROG_SEC_KEY); if (TR_TILE_PREFIX[savedSec]) trProgSection = savedSec; } catch(e) {}
+var trEditing = { tverbs: false, tnouns: false };
+var trAdding = { tverbs: false, tnouns: false };
+
 function renderTrGrid(mode) {
   var grid = document.getElementById('grid-' + mode);
   if (!grid) return;
   grid.innerHTML = '';
-  var list = trList(mode), pts = trPts(mode);
+  var list = trList(mode), pts = trPts(mode), editing = !!trEditing[mode];
+  grid.classList.toggle('editing', editing);
+  var tense = trConjTenses[0];
   list.forEach(function(item, i) {
+    if (item.deleted || (item.hidden && !editing)) return;
     var learned = pts[i] >= MAX_PTS;
     var tile = document.createElement('div');
-    tile.className = 'tile' + (learned ? ' learned' : '');
+    tile.className = 'tile' + (learned ? ' learned' : '') + (item.hidden ? ' removed' : '') + (item.mine ? ' mine' : '');
     tile.id = TR_TILE_PREFIX[mode] + i;
     var main = mode === 'tconj' ? item.inf : item.tr;
-    var sub = mode === 'tconj' ? trForms(item)[0] + ' …' : String(item.eng);
+    var forms = mode === 'tconj' ? trConjForms(item, tense) : null;
+    var sub = mode === 'tconj' ? (forms ? forms[0] + ' …' : '') : String(item.eng);
     tile.innerHTML =
-      '<div class="tile-main" style="font-size:0.95rem">' + main + '</div>' +
-      '<div class="tile-sub">' + sub.substring(0, 24) + (sub.length > 24 ? '...' : '') + '</div>' +
+      '<div class="tile-main" style="font-size:0.95rem"></div>' +
+      '<div class="tile-sub"></div>' +
       '<div class="tile-bar"><div class="tile-fill" style="width:' + (pts[i] / MAX_PTS * 100) + '%"></div></div>' +
-      '<div class="tile-pts">' + (learned ? 'done' : pts[i] + ' pts') + '</div>';
+      '<div class="tile-pts">' + (item.hidden ? 'removed' : learned ? 'done' : pts[i] + ' pts') + '</div>' +
+      (editing ? '<span class="tile-x" aria-hidden="true">' + (item.hidden ? '&#8634;' : '&times;') + '</span>' : '');
+    tile.querySelector('.tile-main').textContent = main;
+    tile.querySelector('.tile-sub').textContent = sub.substring(0, 24) + (sub.length > 24 ? '...' : '');
+    if (item.mine) tile.title = 'Added by you';
     grid.appendChild(tile);
   });
+  if (TR_MODE_DECK[mode]) renderTrTools(mode);
 }
 function updateTrTile(mode, i) {
   var tile = document.getElementById(TR_TILE_PREFIX[mode] + i);
   if (!tile) return;
-  var pts = trPts(mode);
+  var pts = trPts(mode), item = trList(mode)[i];
   var was = tile.classList.contains('learned'), now = pts[i] >= MAX_PTS;
-  tile.className = 'tile' + (now ? ' learned' : '');
+  tile.classList.toggle('learned', now);
   tile.querySelector('.tile-fill').style.width = (pts[i] / MAX_PTS * 100) + '%';
-  tile.querySelector('.tile-pts').textContent = now ? 'done' : pts[i] + ' pts';
+  tile.querySelector('.tile-pts').textContent = item && item.hidden ? 'removed' : now ? 'done' : pts[i] + ' pts';
   if (!was && now) { tile.classList.add('just-learned'); setTimeout(function() { tile.classList.remove('just-learned'); }, 500); }
 }
 function resetTrMode(mode) {
-  var zeros = trList(mode).map(function() { return 0; });
-  if (mode === 'tverbs') trVerbPts = zeros; else if (mode === 'tnouns') trNounPts = zeros; else trConjPts = zeros;
+  var list = trList(mode), pts = trPts(mode);
+  list.forEach(function(item, i) { if (!item.hidden) pts[i] = 0; });
   trState[mode].queue = [];
   document.getElementById(mode + '-quiz-wrap').style.display = 'block';
   document.getElementById(mode + '-done').style.display = 'none';
   renderTrGrid(mode);
   nextQ(mode);
 }
-function trLearned(mode) { return trPts(mode).filter(function(p) { return p >= MAX_PTS; }).length; }
+function trVisibleIdx(mode) {
+  var out = [];
+  trList(mode).forEach(function(item, i) { if (!item.hidden && (mode !== 'tconj' || trConjOk(item))) out.push(i); });
+  return out;
+}
+function trLearned(mode) {
+  var pts = trPts(mode);
+  return trVisibleIdx(mode).filter(function(i) { return pts[i] >= MAX_PTS; }).length;
+}
+function trTotal(mode) { return trVisibleIdx(mode).length; }
 /* Overall bar for the Turkish tabs; returns false on other tabs. */
 function trOverall(setOverall) {
-  if (activeTab === 'tverbs') setOverall('TURKISH VERBS LEARNED', trLearned('tverbs'), TR_VERBS.length);
-  else if (activeTab === 'tnouns') setOverall('TURKISH NOUNS LEARNED', trLearned('tnouns'), TR_NOUNS.length);
-  else if (activeTab === 'tconj') setOverall('TURKISH VERBS CONJUGATED', trLearned('tconj'), TR_CONJ.length);
+  if (activeTab === 'tverbs') setOverall('TURKISH VERBS LEARNED', trLearned('tverbs'), trTotal('tverbs'));
+  else if (activeTab === 'tnouns') setOverall('TURKISH NOUNS LEARNED', trLearned('tnouns'), trTotal('tnouns'));
+  else if (activeTab === 'tconj') setOverall('TURKISH VERBS CONJUGATED', trLearned('tconj'), trTotal('tconj'));
   else if (activeTab === 'tprogress') setOverall('TURKISH LEARNED', trLearned('tverbs') + trLearned('tnouns') + trLearned('tconj'),
-                                                 TR_VERBS.length + TR_NOUNS.length + TR_CONJ.length);
+                                                 trTotal('tverbs') + trTotal('tnouns') + trTotal('tconj'));
   else return false;
   return true;
 }
 function updateTrProgressCounts() {
   ['tverbs', 'tnouns', 'tconj'].forEach(function(m) {
     document.getElementById('prog-' + m + '-count').textContent = trLearned(m);
-    document.getElementById('prog-' + m + '-total').textContent = trList(m).length;
+    document.getElementById('prog-' + m + '-total').textContent = trTotal(m);
+  });
+  ['tverbs', 'tnouns'].forEach(function(m) {
+    var el = document.getElementById(m + '-done-text');
+    if (!el) return;
+    var empty = trTotal(m) === 0;
+    document.getElementById(m + '-done-title').textContent = empty ? 'Your list is empty' : (m === 'tverbs' ? 'Verbs mastered!' : 'Nouns mastered!');
+    el.innerHTML = empty ? 'Add words in <b>Progress</b> &rarr; ' + (m === 'tverbs' ? 'Verbs' : 'Nouns') + ' &rarr; Add word.'
+                         : 'All the ' + (m === 'tverbs' ? 'verbs' : 'nouns') + ' in your list learned.<br>Tebrikler!';
   });
 }
+
+/* sub-tabs */
+function showTrProgSection(sec) {
+  trProgSection = sec;
+  try { localStorage.setItem(TR_PROG_SEC_KEY, sec); } catch(e) {}
+  document.querySelectorAll('#panel-tprogress .tp-tab').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-sec') === sec);
+  });
+  document.querySelectorAll('#panel-tprogress .tp-sec').forEach(function(el) {
+    el.style.display = el.id === 'tp-sec-' + sec ? 'block' : 'none';
+  });
+}
+
+/* toolbar above the Verbs / Nouns grid */
+function renderTrTools(mode) {
+  var box = document.getElementById('tools-' + mode);
+  if (!box) return;
+  var list = trList(mode);
+  var removed = list.filter(function(it) { return it.hidden && !it.deleted; }).length;
+  var mine = list.filter(function(it) { return it.mine && !it.hidden; }).length;
+  var word = mode === 'tverbs' ? 'verb' : 'noun';
+  var html;
+  if (trEditing[mode]) {
+    html = '<p class="prog-hint">Tap a word to <b>remove</b> it from your list &middot; tap again to bring it back.<br>' +
+           'Removed words keep their points.</p>' +
+           '<div class="list-btns">' +
+           '<button type="button" class="list-btn" data-act="hide-all">Remove all</button>' +
+           '<button type="button" class="list-btn" data-act="hide-learned">Remove learned</button>' +
+           '<button type="button" class="list-btn" data-act="show-all">Bring all back</button>' +
+           '<button type="button" class="list-btn primary" data-act="done">Done</button></div>';
+  } else {
+    html = '<p class="prog-hint">Tap a tile to mark it learned &middot; tap again to undo</p>' +
+           '<div class="list-btns">' +
+           '<button type="button" class="list-btn primary" data-act="add">+ Add ' + word + '</button>' +
+           '<button type="button" class="list-btn" data-act="edit">&#9998; Edit list</button></div>' +
+           '<p class="list-note">' + trTotal(mode) + ' in your list' +
+           (mine ? ' &middot; ' + mine + ' added by you' : '') +
+           (removed ? ' &middot; ' + removed + ' removed' : '') + '</p>';
+  }
+  if (trAdding[mode] && !trEditing[mode]) {
+    html += '<form class="add-word" data-mode="' + mode + '" autocomplete="off">' +
+      '<div class="add-row"><input name="tr" lang="tr" required maxlength="80" placeholder="Turkish, e.g. ' + (mode === 'tverbs' ? 'taşınmak' : 'kira') + '">' +
+      '<input name="eng" lang="en" required maxlength="80" placeholder="English, e.g. ' + (mode === 'tverbs' ? 'to move house' : 'rent') + '"></div>' +
+      '<input name="ex" lang="tr" maxlength="200" placeholder="Example sentence (optional)">' +
+      '<input name="exEng" lang="en" maxlength="200" placeholder="Its translation (optional)">' +
+      '<div class="list-btns"><button type="submit" class="list-btn primary">Add</button>' +
+      '<button type="button" class="list-btn" data-act="cancel-add">Close</button></div>' +
+      '<p class="add-msg" aria-live="polite"></p>' +
+      (mode === 'tverbs' ? '<p class="list-note">Verbs end in -mak / -mek (also two words: yardım etmek). They show up in Conjugate too.</p>' : '') +
+      '</form>';
+  }
+  var keepMsg = box.querySelector('.add-msg');
+  var msg = keepMsg ? keepMsg.innerHTML : '';
+  var focusTr = trAdding[mode] && !box.querySelector('form.add-word');
+  box.innerHTML = html;
+  var newMsg = box.querySelector('.add-msg');
+  if (newMsg && msg) newMsg.innerHTML = msg;
+  if (focusTr) box.querySelector('input[name="tr"]').focus();
+}
+function trToolsClick(mode, act) {
+  var list = trList(mode);
+  if (act === 'add') { trAdding[mode] = true; renderTrTools(mode); return; }
+  if (act === 'cancel-add') { trAdding[mode] = false; renderTrTools(mode); return; }
+  if (act === 'edit') { trEditing[mode] = true; trAdding[mode] = false; renderTrGrid(mode); return; }
+  if (act === 'done') { trEditing[mode] = false; renderTrGrid(mode); return; }
+  var pts = trPts(mode);
+  if (act === 'hide-all' && !confirm('Remove every ' + (mode === 'tverbs' ? 'verb' : 'noun') + ' from your list?\n\nThen add the words from class with “Add”, or bring some back here.')) return;
+  list.forEach(function(item, i) {
+    if (item.deleted) return;
+    if (act === 'hide-all') item.hidden = true;
+    else if (act === 'show-all') item.hidden = false;
+    else if (act === 'hide-learned' && pts[i] >= MAX_PTS) item.hidden = true;
+  });
+  trListChanged(mode);
+}
+/* edit mode: tap = remove / bring back */
+function trEditTile(mode, tile) {
+  var m = /-(\d+)$/.exec(tile.id || '');
+  if (!m) return;
+  var item = trList(mode)[Number(m[1])];
+  if (!item) return;
+  item.hidden = !item.hidden;
+  trListChanged(mode);
+}
+function trAddWord(mode, form) {
+  var list = trList(mode), deck = TR_MODE_DECK[mode];
+  var f = function(n) { return String(form.elements[n].value || '').replace(/\s+/g, ' ').trim(); };
+  var tr = f('tr'), eng = f('eng'), ex = f('ex'), exEng = f('exEng');
+  /* the form is redrawn after a change, so always look it up again */
+  var say = function(t, ok) {
+    var live = document.querySelector('#tools-' + mode + ' form.add-word');
+    var msg = live && live.querySelector('.add-msg');
+    if (!msg) return;
+    msg.className = 'add-msg ' + (ok ? 'ok' : 'err');
+    msg.textContent = t;
+    if (ok) { live.reset(); live.elements.tr.focus(); }
+  };
+  if (!tr || !eng) { say('Fill in the Turkish word and its English meaning.'); return; }
+  if (/[<>]/.test(tr + eng + ex + exEng)) { say('Please leave out < and >.'); return; }
+  tr = tr.toLocaleLowerCase('tr-TR');
+  if (mode === 'tverbs' && !trIsVerbInf(tr)) { say('A verb ends in -mak or -mek (e.g. taşınmak).'); return; }
+  var at = trFindWord(list, tr);
+  if (at !== -1) {
+    var it = list[at];
+    if (it.hidden) {
+      it.hidden = false; it.deleted = false;
+      trListChanged(mode);
+      say('“' + it.tr + '” was already there — it’s back in your list.', true);
+    } else {
+      say('“' + it.tr + '” is already in your list (' + it.eng + ').');
+    }
+    return;
+  }
+  var item = { tr: tr, eng: eng, mine: true };
+  if (ex) { item.ex = ex; item.exEng = exEng; }
+  list.push(item);
+  trPts(mode).push(0);
+  var saved = { tr: tr, eng: eng };
+  if (ex) { saved.ex = ex; if (exEng) saved.exEng = exEng; }
+  trMyList[deck].added.push(saved);
+  if (mode === 'tverbs') {
+    var ci = -1;
+    TR_CONJ.forEach(function(c, i) { if (c.inf === tr) ci = i; });
+    if (ci === -1) { TR_CONJ.push(trConjEntryFor(item)); trConjPts.push(0); }
+    else TR_CONJ[ci].hidden = false;
+  }
+  recomputeSyncKeys();
+  trListChanged(mode);
+  saveProgress();
+  say('Added “' + tr + '”.' + (mode === 'tverbs' ? ' Its conjugation is ready too.' : ''), true);
+}
+/* after any change to my list: save, sync, redraw, restart quizzes */
+function trListChanged(mode) {
+  var deck = TR_MODE_DECK[mode], list = trList(mode);
+  trMyList[deck].hidden = list.filter(function(it) { return it.hidden; }).map(function(it) { return it.tr; });
+  trMyList[deck].added = trMyList[deck].added.filter(function(w) { return trFindWord(list, w.tr) !== -1; });
+  if (mode === 'tverbs') {
+    var byInf = {};
+    TR_VERBS.forEach(function(v) { byInf[v.tr] = v; });
+    TR_CONJ.forEach(function(c) { if (byInf[c.inf]) c.hidden = !!byInf[c.inf].hidden; });
+  }
+  saveTrList(true);
+  renderTrGrid(mode);
+  if (mode === 'tverbs') renderTrGrid('tconj');
+  [mode].concat(mode === 'tverbs' ? ['tconj'] : []).forEach(function(m) {
+    trState[m].queue = [];
+    trRestartQuiz(m);
+  });
+  updateOverall();
+}
+function saveTrList(dirty) {
+  if (dirty) trListDirty = true;
+  try { localStorage.setItem(TR_LIST_KEY, JSON.stringify({ lists: trMyList, dirty: trListDirty })); } catch(e) {}
+  if (dirty) scheduleListSync();
+}
+
+(function setupTrProgress() {
+  var panel = document.getElementById('panel-tprogress');
+  if (!panel) return;
+  panel.addEventListener('click', function(e) {
+    var tab = e.target.closest('.tp-tab');
+    if (tab) { showTrProgSection(tab.getAttribute('data-sec')); return; }
+    var btn = e.target.closest('.list-btn[data-act]');
+    if (btn) {
+      var sec = btn.closest('.tp-sec');
+      trToolsClick(sec.id.replace('tp-sec-', ''), btn.getAttribute('data-act'));
+    }
+  });
+  panel.addEventListener('submit', function(e) {
+    var form = e.target.closest('form.add-word');
+    if (!form) return;
+    e.preventDefault();
+    trAddWord(form.getAttribute('data-mode'), form);
+  });
+  showTrProgSection(trProgSection);
+})();
 
 /* ══════════════════════════════════════════
    SENTENCES QUIZ
@@ -4397,14 +5137,18 @@ var SYNC_DECKS = [
   { deck: 'tr_nouns', field: 'tn', list: TR_NOUNS, key: function(i) { return i.tr; } },
   { deck: 'tr_conj',  field: 'tc', list: TR_CONJ,  key: function(i) { return i.inf; } }
 ];
-SYNC_DECKS.forEach(function(d) {
-  var seen = {};
-  d.keys = d.list.map(function(item) {
-    var base = String(d.key(item));
-    seen[base] = (seen[base] || 0) + 1;
-    return seen[base] > 1 ? base + '#' + seen[base] : base;
+/* item keys, recomputed when words are added to my Turkish list */
+function recomputeSyncKeys() {
+  SYNC_DECKS.forEach(function(d) {
+    var seen = {};
+    d.keys = d.list.map(function(item) {
+      var base = String(d.key(item));
+      seen[base] = (seen[base] || 0) + 1;
+      return seen[base] > 1 ? base + '#' + seen[base] : base;
+    });
   });
-});
+}
+recomputeSyncKeys();
 
 var syncProfile = null;
 try { syncProfile = localStorage.getItem(PROFILE_KEY); } catch(e) {}
@@ -4595,10 +5339,58 @@ function refreshCustomWords() {
   }).catch(function() { /* offline or no server: keep the cached words */ });
 }
 
+/* ── My Turkish list on the server (/api/profiles/<id>/lists) ──
+   Whole list per save; this device's unsaved edits win, otherwise the
+   server copy is taken (page reloads once when it differs). */
+var listSyncTimer = null, listSyncBusy = false;
+function listsApi(profile, method, body) {
+  return apiFetch(API_BASE + '/api/profiles/' + encodeURIComponent(profile) + '/lists', {
+    method: method,
+    headers: body ? { 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-store'
+  }).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function scheduleListSync() {
+  if (!syncProfile || syncReloading) return;
+  clearTimeout(listSyncTimer);
+  listSyncTimer = setTimeout(pushTrList, 800);
+}
+function pushTrList() {
+  if (!syncProfile || syncReloading || !trListDirty) return Promise.resolve(true);
+  if (listSyncBusy) { scheduleListSync(); return Promise.resolve(false); }
+  var profile = syncProfile, sent = JSON.stringify(trMyList);
+  listSyncBusy = true;
+  return listsApi(profile, 'PUT', trMyList).then(function() {
+    if (profile === syncProfile && JSON.stringify(trMyList) === sent) { trListDirty = false; saveTrList(false); }
+    return true;
+  }).catch(function() { setSyncStatus('offline'); return false; })
+    .then(function(ok) { listSyncBusy = false; if (trListDirty) scheduleListSync(); return ok; });
+}
+function pullTrList() {
+  if (!syncProfile) return Promise.resolve();
+  if (trListDirty) return pushTrList();
+  var profile = syncProfile;
+  return listsApi(profile, 'GET').then(function(res) {
+    if (profile !== syncProfile || trListDirty || syncReloading) return;
+    var server = trNormLists(res.lists);
+    if (JSON.stringify(server) === JSON.stringify(trNormLists(trMyList))) return;
+    trMyList = server;
+    saveTrList(false);
+    syncReloading = true;
+    clearTimeout(syncTimer);
+    location.reload();
+  }).catch(function() { /* offline: keep this device's list */ });
+}
+
 function syncOnStart() {
   setSyncStatus(syncProfile ? 'syncing' : 'local');
   if (!syncProfile) return;
   pushChanges().then(function(ok) { if (ok) pullServer(); });
+  pullTrList();
 }
 
 function changeProfile() {
@@ -4624,13 +5416,17 @@ function changeProfile() {
   if (id === syncProfile) { syncOnStart(); return; }
 
   var prev = syncProfile;
-  var flushPrev = prev ? pushChanges() : Promise.resolve(true);
+  var flushPrev = prev ? Promise.all([pushChanges(), pushTrList()]) : Promise.resolve(true);
   setSyncStatus('syncing');
   flushPrev.then(function() { return syncApi(id, 'GET'); }).then(function(res) {
     syncProfile = id;
     try { localStorage.setItem(PROFILE_KEY, id); } catch(e) {}
+    /* the list comes from the new profile (taken on the reload / next start) */
+    trListDirty = false;
     if (res && Object.keys(res.progress).length) {
-      /* existing profile → show its progress */
+      /* existing profile → show its progress and list */
+      trMyList = trEmptyLists();
+      saveTrList(false);
       var server = serverToArrays(res.progress);
       writeSnapshot(server);
       reloadWith(server);
@@ -4642,12 +5438,16 @@ function changeProfile() {
         confirm('“' + id + '” is a new profile.\n\nOK = copy this device’s current progress into it\nCancel = start it from zero')) {
       writeSnapshot(null);
       pushChanges();
+      saveTrList(true);       /* and this device's Turkish list */
     } else if (hasAnyProgress(local)) {
+      trMyList = trEmptyLists();
+      saveTrList(true);
       writeSnapshot(zeroArrays());
       reloadWith(zeroArrays());
     } else {
       writeSnapshot(zeroArrays());
       setSyncStatus('synced');
+      saveTrList(true);
     }
   }).catch(function() {
     syncProfile = prev;
@@ -4656,9 +5456,9 @@ function changeProfile() {
   });
 }
 
-window.addEventListener('online', function() { pushChanges(); });
+window.addEventListener('online', function() { pushChanges(); pushTrList(); });
 document.addEventListener('visibilitychange', function() {
-  if (document.visibilityState === 'hidden') { clearTimeout(syncTimer); pushChanges(); }
+  if (document.visibilityState === 'hidden') { clearTimeout(syncTimer); pushChanges(); clearTimeout(listSyncTimer); pushTrList(); }
 });
 
 /* ══════════════════════════════════════════
@@ -4716,7 +5516,10 @@ function toggleTileLearned(tile) {
   if (!grid) return;
   grid.addEventListener('click', function(e) {
     var tile = e.target.closest('.tile');
-    if (tile && grid.contains(tile)) toggleTileLearned(tile);
+    if (!tile || !grid.contains(tile)) return;
+    var trMode = id === 'grid-tverbs' ? 'tverbs' : id === 'grid-tnouns' ? 'tnouns' : null;
+    if (trMode && trEditing[trMode]) trEditTile(trMode, tile);
+    else toggleTileLearned(tile);
   });
 });
 
@@ -5011,6 +5814,7 @@ document.addEventListener('keydown', function(e) {
 loadProgress();
 setupConjInputs();
 setupConjTenses();
+setupTrConjTenses();
 renderLetterGrid();
 renderWordsGrid();
 renderSentencesGrid();

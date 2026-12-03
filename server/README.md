@@ -104,6 +104,8 @@ normal answer.
 | `DELETE`| `/api/admin/words/:deck/:key`| 🔒 Delete an added word                                      |
 | `GET`   | `/api/profiles/:id/progress` | `{ profileId, updatedAt, progress }`, 404 if unused         |
 | `PATCH` | `/api/profiles/:id/progress` | Merge `{ deck: { key: points } }`; creates the profile      |
+| `GET`   | `/api/profiles/:id/lists`    | The profile's own Turkish lists (`{}` if none yet)          |
+| `PUT`   | `/api/profiles/:id/lists`    | Replace them: `{ tr_verbs: { hidden: [keys], added: [{ tr, eng, ex?, exEng? }] }, tr_nouns: … }` |
 
 Decks: `letters`, `vocab`, `nouns`, `de_verbs`, `de_nouns`. Points are clamped
 to 0–10. 🔒 = needs `Authorization: Bearer <ADMIN_PASSWORD>`.
@@ -123,6 +125,9 @@ accounts before opening it up to others.
 - On start it pushes unsent changes first, then loads the server copy.
 - Switching to a name that already has data loads it; a brand-new name asks
   whether to copy this device's progress into it or start from zero.
+- The Turkish word lists (words removed from the built-in lists, words added
+  in Progress → Add word) are saved per profile with `PUT /lists` as a whole;
+  this device's unsaved edits win, otherwise the server copy is taken.
 
 ## Layout
 
@@ -137,6 +142,7 @@ src/
   source.ts             extracts the word arrays from index.html
   store/
     progress-store.ts   per-profile merge with retry
+    list-store.ts       per-profile Turkish word lists
     kv.ts               storage interface + in-memory version (tests)
     blob-kv.ts          Vercel Blob
     file-kv.ts          local JSON files
