@@ -234,10 +234,14 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
 .tense-chip.active.t-past { border-color: rgba(245,197,24,0.5); background: rgba(245,197,24,0.08); color: #f5c518; }
 .tense-chip.active.t-fut { border-color: rgba(76,175,130,0.5); background: rgba(76,175,130,0.1); color: #6fd3a3; }
 .tense-chip.active.t-aor { border-color: rgba(224,86,91,0.5); background: rgba(224,86,91,0.1); color: #f08a8e; }
-@media (max-width: 440px) { .tabs .tab-btn { font-size: 0.74rem; padding-left: 2px; padding-right: 2px; } }
+@media (max-width: 440px) { .tabs { flex-wrap: wrap; } .tabs .tab-btn { flex: 1 0 22%; min-width: 0; font-size: 0.74rem; padding-left: 2px; padding-right: 2px; } }
 .prog-hint { font-size: 0.75rem; color: #4a6275; text-align: center; margin: -4px 0 14px; line-height: 1.5; }
 .prog-hint a { color: #8aa0b2; }
 .tile.learned { border-color: #2d7a55; background: #0f2a1c; }
+/* numbers */
+.num-big { font-size: 3.4rem; font-weight: 800; color: #fff; letter-spacing: 0.02em; line-height: 1.1; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.num-opt-ua { font-size: 1.02rem; }
+.num-opt-n { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Turkish progress: sub-tabs, list editing */
 .tp-tabs { display: flex; gap: 4px; background: #0c151f; border-radius: 12px; padding: 4px; margin: 0 0 16px; }
 .tp-tab { flex: 1; border: none; background: transparent; color: #4a6275; border-radius: 9px; padding: 8px 4px; font-size: 0.84rem; font-weight: 700; cursor: pointer; line-height: 1.2; }
@@ -325,6 +329,7 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   <button class="tab-btn"        onclick="switchTab('conj',         this)">Conjugate</button>
   <button class="tab-btn"        onclick="switchTab('sentences',    this)">Sentences</button>
   <button class="tab-btn"        onclick="switchTab('nouns',        this)">Nouns</button>
+  <button class="tab-btn"        onclick="switchTab('nums',         this)">Numbers</button>
   <button class="tab-btn"        onclick="switchTab('progress',     this)">Progress</button>
 </div>
 
@@ -467,6 +472,30 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   </div>
 </div>
 
+<div class="tab-panel" id="panel-nums">
+  <div class="quiz-wrap" id="nums-quiz-wrap">
+    <div class="q-type-badge" id="nums-badge">number</div>
+    <div class="prompt-verb" id="nums-prompt" style="padding:8px 0"></div>
+    <div class="pts-row">
+      <div class="pts-bar"><div class="pts-fill" id="nums-pts-fill" style="width:0%"></div></div>
+      <div class="pts-text" id="nums-pts-text">0 / 10 pts</div>
+    </div>
+    <div class="options-grid" id="nums-options"></div>
+    <div class="idk-row"><button class="idk-btn" id="nums-idk" onclick="dontKnow('nums')"><span class="key-hint">D</span>I don&rsquo;t know &mdash; show me</button></div>
+    <div class="feedback-row">
+      <div class="feedback-msg" id="nums-fb-msg"></div>
+      <div class="feedback-sub" id="nums-fb-sub"></div>
+    </div>
+    <button class="next-btn" id="nums-next" onclick="nextQ('nums')">Next &#8594;</button>
+  </div>
+  <div class="completion" id="nums-done">
+    <div style="font-size:3rem">&#127881;</div>
+    <h2>All learned!</h2>
+    <p>Everything you picked above is learned.<br>&#1052;&#1086;&#1083;&#1086;&#1076;&#1077;&#1094;&#1100;!</p>
+    <button class="reset-btn" onclick="resetMode('nums')">Start over</button>
+  </div>
+</div>
+
 <!-- ══ PROGRESS TAB ══ -->
 <div class="tab-panel" id="panel-progress">
   <p class="prog-hint">Tap a tile to mark it learned &middot; tap again to undo<br><a href="/admin">Browse or add words</a></p>
@@ -489,6 +518,14 @@ header p  { font-size: 0.82rem; color: #4a6275; margin-top: 4px; }
   <div class="prog-section">
     <h2>Nouns &amp; Questions &mdash; <span id="prog-nouns-count">0</span> / <span id="prog-nouns-total">0</span></h2>
     <div class="vocab-grid" id="grid-nouns"></div>
+  </div>
+  <div class="prog-section">
+    <h2>Numbers &mdash; <span id="prog-nums-count">0</span> / <span id="prog-nums-total">0</span></h2>
+    <div class="vocab-grid" id="grid-nums"></div>
+  </div>
+  <div class="prog-section">
+    <h2>Seasons &mdash; <span id="prog-seasons-count">0</span> / <span id="prog-seasons-total">0</span></h2>
+    <div class="vocab-grid" id="grid-seasons"></div>
   </div>
 </div>
 
@@ -901,7 +938,7 @@ var NOUNS = [
   /* Seasons */
   { ukr: 'весна',         eng: 'spring',                pron: 'ves-NA',             type: 'noun' },
   { ukr: 'осінь',         eng: 'autumn / fall',         pron: 'O-sin',              type: 'noun' },
-  { ukr: 'зима',          eng: 'winter',                pron: 'ZY-ma',              type: 'noun' },
+  { ukr: 'зима',          eng: 'winter',                pron: 'zy-MA',              type: 'noun' },
   { ukr: 'літо',          eng: 'summer',                pron: 'LI-to',              type: 'noun' },
   /* Animals */
   { ukr: 'тварина',       eng: 'animal',                pron: 'tva-RY-na',          type: 'noun' },
@@ -917,6 +954,67 @@ var NOUNS = [
   /* Personal */
   { ukr: "ім'я",          eng: 'first name',            pron: 'I-mya',              type: 'noun' },
   { ukr: 'прізвище',      eng: 'surname / last name',   pron: 'PRIZ-vysh-che',      type: 'noun' },
+];
+
+/* Numbers: 0–20, the tens, the hundreds and the big ones. The quiz also
+   builds compound numbers from them (47 = сорок сім, 347 = триста сорок
+   сім), scored on the tens / hundreds item. pron: CAPS = stressed. */
+var NUMBERS = [
+  { n: 0,    ukr: 'нуль',          pron: 'nul' },
+  { n: 1,    ukr: 'один',          pron: 'o-DYN' },
+  { n: 2,    ukr: 'два',           pron: 'dva' },
+  { n: 3,    ukr: 'три',           pron: 'try' },
+  { n: 4,    ukr: 'чотири',        pron: 'cho-TY-ry' },
+  { n: 5,    ukr: 'п’ять',         pron: 'piat' },
+  { n: 6,    ukr: 'шість',         pron: 'shist' },
+  { n: 7,    ukr: 'сім',           pron: 'sim' },
+  { n: 8,    ukr: 'вісім',         pron: 'VI-sim' },
+  { n: 9,    ukr: 'дев’ять',       pron: 'DE-viat' },
+  { n: 10,   ukr: 'десять',        pron: 'DE-siat' },
+  { n: 11,   ukr: 'одинадцять',    pron: 'o-dy-NAD-tsiat' },
+  { n: 12,   ukr: 'дванадцять',    pron: 'dva-NAD-tsiat' },
+  { n: 13,   ukr: 'тринадцять',    pron: 'try-NAD-tsiat' },
+  { n: 14,   ukr: 'чотирнадцять',  pron: 'cho-tyr-NAD-tsiat' },
+  { n: 15,   ukr: 'п’ятнадцять',   pron: 'piat-NAD-tsiat' },
+  { n: 16,   ukr: 'шістнадцять',   pron: 'shis-NAD-tsiat' },
+  { n: 17,   ukr: 'сімнадцять',    pron: 'sim-NAD-tsiat' },
+  { n: 18,   ukr: 'вісімнадцять',  pron: 'vi-sim-NAD-tsiat' },
+  { n: 19,   ukr: 'дев’ятнадцять', pron: 'de-viat-NAD-tsiat' },
+  { n: 20,   ukr: 'двадцять',      pron: 'DVAD-tsiat' },
+  { n: 30,   ukr: 'тридцять',      pron: 'TRYD-tsiat' },
+  { n: 40,   ukr: 'сорок',         pron: 'SO-rok' },
+  { n: 50,   ukr: 'п’ятдесят',     pron: 'piat-de-SIAT' },
+  { n: 60,   ukr: 'шістдесят',     pron: 'shiz-de-SIAT' },
+  { n: 70,   ukr: 'сімдесят',      pron: 'sim-de-SIAT' },
+  { n: 80,   ukr: 'вісімдесят',    pron: 'vi-sim-de-SIAT' },
+  { n: 90,   ukr: 'дев’яносто',    pron: 'de-via-NO-sto' },
+  { n: 100,  ukr: 'сто',           pron: 'sto' },
+  { n: 200,  ukr: 'двісті',        pron: 'DVI-sti' },
+  { n: 300,  ukr: 'триста',        pron: 'TRY-sta' },
+  { n: 400,  ukr: 'чотириста',     pron: 'cho-TY-ry-sta' },
+  { n: 500,  ukr: 'п’ятсот',       pron: 'piat-SOT' },
+  { n: 600,  ukr: 'шістсот',       pron: 'shist-SOT' },
+  { n: 700,  ukr: 'сімсот',        pron: 'sim-SOT' },
+  { n: 800,  ukr: 'вісімсот',      pron: 'vi-sim-SOT' },
+  { n: 900,  ukr: 'дев’ятсот',     pron: 'de-viat-SOT' },
+  { n: 1000, ukr: 'тисяча',        pron: 'TY-sia-cha' },
+  { n: 2000, ukr: 'дві тисячі',    pron: 'dvi TY-sia-chi',  note: '2, 3, 4 + тисячі' },
+  { n: 5000, ukr: 'п’ять тисяч',   pron: 'piat TY-siach',   note: '5 and up + тисяч' },
+  { n: 1000000, ukr: 'мільйон',    pron: 'mil-YON' }
+];
+
+/* Seasons (Numbers tab): the season and "in …" (взимку = in winter).
+   `pair` links the two, so the quiz can offer зима vs взимку. */
+var SEASONS = [
+  { ukr: 'зима',       eng: 'winter',              pron: 'zy-MA',     pair: 'взимку' },
+  { ukr: 'весна',      eng: 'spring',              pron: 'ves-NA',    pair: 'навесні' },
+  { ukr: 'літо',       eng: 'summer',              pron: 'LI-to',     pair: 'влітку' },
+  { ukr: 'осінь',      eng: 'autumn',              pron: 'O-sin',     pair: 'восени' },
+  { ukr: 'взимку',     eng: 'in winter',           pron: 'VZYM-ku',   pair: 'зима' },
+  { ukr: 'навесні',    eng: 'in spring',           pron: 'na-ves-NI', pair: 'весна' },
+  { ukr: 'влітку',     eng: 'in summer',           pron: 'VLIT-ku',   pair: 'літо' },
+  { ukr: 'восени',     eng: 'in autumn',           pron: 'vo-se-NY',  pair: 'осінь' },
+  { ukr: 'пора року',  eng: 'season (of the year)', pron: 'po-RA RO-ku' }
 ];
 
 /* ══════════════════════════════════════════
@@ -2881,6 +2979,8 @@ var activeLang = 'ua';
 var letterPts  = LETTERS.map(function() { return 0; });
 var vocabPts   = VOCAB.map(function() { return 0; });   /* indexed by VOCAB idx; split into words/sentences queues */
 var nounPts    = NOUNS.map(function() { return 0; });
+var numPts     = NUMBERS.map(function() { return 0; });
+var seasonPts  = SEASONS.map(function() { return 0; });
 var gVerbPts   = DE_VERBS.map(function() { return 0; });
 var gNounPts   = DE_NOUNS.map(function() { return 0; });
 var conjPts    = CONJ.map(function() { return 0; });    /* per verb; questions mix tense and person */
@@ -3090,6 +3190,13 @@ var UA_IDK = {
     attr: 'data-idx',
     text: function(i) { var it = DE_NOUNS[i]; return it.art + ' ' + it.de + ' = ' + it.eng + '\n' + pluralText(it); }
   },
+  nums: {
+    st: function() { return { answered: numsAnswered, current: numsCurrent }; },
+    lock: function() { numsAnswered = true; },
+    queue: function(q) { if (q) numsQueue = q; return numsQueue; },
+    attr: 'data-opt',
+    text: function() { return numAnswerText(); }
+  },
   conj: {
     st: function() { return { answered: conjAnswered, current: conjCurrent }; },
     lock: function() { conjAnswered = true; },
@@ -3113,7 +3220,7 @@ function dontKnow(mode) {
   cfg.lock();
   showIdk(mode, false);
 
-  var want = mode === 'conj' ? conjQ.correct : String(st.current);
+  var want = mode === 'conj' ? conjQ.correct : mode === 'nums' ? numQ.key : String(st.current);
   document.querySelectorAll('#' + mode + '-options .opt-btn').forEach(function(b) {
     b.classList.add('locked');
     if (b.getAttribute(cfg.attr) === want) b.classList.add('correct');
@@ -4475,6 +4582,273 @@ function handleNounsAnswer(chosenIdx) {
 }
 
 /* ══════════════════════════════════════════
+   NUMBERS QUIZ
+   Two directions, picked at random: 47 → choose the Ukrainian, or
+   сорок сім → choose the digits. Tens and hundreds are often asked as a
+   compound (37, 347); the points go to the tens / hundreds item. Wrong
+   options are the usual mix-ups: -надцять vs -дцять (13 / 30), swapped
+   digits (47 / 74), a neighbour (46), два vs двісті, тисячі vs тисяч.
+══════════════════════════════════════════ */
+var numsQueue = [], numsCurrent = null, numsAnswered = false, numQ = null;
+/* what to practise: n = numbers, s = seasons (chips at the top) */
+var NUMS_KINDS_KEY = 'ua_nums_kinds_v1';
+var numsKinds = ['n', 's'];
+try {
+  var savedKinds = JSON.parse(localStorage.getItem(NUMS_KINDS_KEY) || 'null');
+  if (savedKinds && savedKinds.length) numsKinds = ['n', 's'].filter(function(k) { return savedKinds.indexOf(k) !== -1; });
+  if (!numsKinds.length) numsKinds = ['n', 's'];
+} catch(e) {}
+function numsPtsOf(t) { return t.k === 's' ? seasonPts : numPts; }
+var NUM_BY_N = {};
+NUMBERS.forEach(function(it) { NUM_BY_N[it.n] = it; });
+function numDigits(n) { return n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n); }
+/* parts of 0–999 (exact table entries are one part) */
+function numParts(n) {
+  if (NUM_BY_N[n]) return [NUM_BY_N[n]];
+  var out = [], h = Math.floor(n / 100) * 100, r = n % 100;
+  if (h) out.push(NUM_BY_N[h]);
+  if (NUM_BY_N[r]) { if (r) out.push(NUM_BY_N[r]); }
+  else { out.push(NUM_BY_N[Math.floor(r / 10) * 10]); if (r % 10) out.push(NUM_BY_N[r % 10]); }
+  return out;
+}
+function numUa(n)   { return numParts(n).map(function(p) { return p.ukr; }).join(' '); }
+function numPron(n) { return numParts(n).map(function(p) { return p.pron; }).join(' '); }
+/* the number asked for this item: often a compound */
+function numAskFor(item) {
+  var n = item.n;
+  if (n >= 20 && n <= 90 && Math.random() < 0.5) return n + 1 + Math.floor(Math.random() * 9);
+  if (n >= 100 && n <= 900 && Math.random() < 0.5) return n + 1 + Math.floor(Math.random() * 99);
+  return n;
+}
+/* look-alike numbers (0–999), most confusing first */
+function numConfusers(n) {
+  var c = [], u = n % 10, t = Math.floor(n / 10) % 10, h = Math.floor(n / 100) * 100, r = n % 100;
+  var add = function(x) { if (x >= 0 && x <= 999 && x !== n && c.indexOf(x) === -1) c.push(x); };
+  if (r >= 11 && r <= 19) add(h + (r - 10) * 10);           /* 13 → 30, 12 → 20 */
+  if (r >= 20 && u === 0) add(h + 10 + t);                   /* 30 → 13 */
+  if (r >= 21 && u) add(h + u * 10 + t);                     /* 47 → 74 */
+  if (r >= 1 && r <= 9) { add(h + 10 + r); add(h + r * 10); if (!h) add(r * 100); }   /* 7 → 17, 70, 700 */
+  if (h && !r) { add(h / 100); add(h / 10); }                /* 200 → 2, 20 */
+  add(n + 1); add(n - 1); add(n + 10); add(n - 10);
+  if (h) { add(n + 100); add(n - 100); }
+  return c;
+}
+var NUM_BIG_WRONG = { 2000: ['два тисячі', 'дві тисяч', 'дві тисяча'], 5000: ['п’ять тисячі', 'п’ять тисяча'], 1000: ['тисячі'] };
+function buildNumQuestion(item) {
+  var n = numAskFor(item), toUa = Math.random() < 0.5, opts = [];
+  if (n >= 1000) {
+    var bigs = NUMBERS.filter(function(it) { return it.n >= 1000 && it.n !== n; }).map(function(it) { return it.n; });
+    if (toUa) {
+      opts = shuffle(NUM_BIG_WRONG[n] || []).slice(0, 2).concat(shuffle(bigs).map(numUa)).slice(0, 3);
+      return { n: n, toUa: true, key: numUa(n), options: shuffle([numUa(n)].concat(opts)) };
+    }
+    opts = shuffle(bigs.concat([100, 10000])).slice(0, 3);
+  } else {
+    var conf = numConfusers(n);
+    opts = conf.slice(0, 2).concat(shuffle(conf.slice(2))).slice(0, 3);
+    while (opts.length < 3) {
+      var x = NUMBERS[Math.floor(Math.random() * 37)].n;
+      if (x !== n && opts.indexOf(x) === -1) opts.push(x);
+    }
+  }
+  var nums = shuffle([n].concat(opts));
+  return toUa ? { n: n, toUa: true, key: numUa(n), options: nums.map(numUa) }
+              : { n: n, toUa: false, key: String(n), options: nums.map(String) };
+}
+function pickNextNum() {
+  numsQueue = numsQueue.filter(function(t) { return numsKinds.indexOf(t.k) !== -1 && numsPtsOf(t)[t.i] < MAX_PTS; });
+  if (numsQueue.length === 0) {
+    var pool = [];
+    if (numsKinds.indexOf('n') !== -1) NUMBERS.forEach(function(_, i) { if (numPts[i] < MAX_PTS) pool.push({ k: 'n', i: i }); });
+    if (numsKinds.indexOf('s') !== -1) SEASONS.forEach(function(_, i) { if (seasonPts[i] < MAX_PTS) pool.push({ k: 's', i: i }); });
+    numsQueue = shuffle(pool);
+    if (numsQueue.length > 1 && numsCurrent && numsQueue[0].k === numsCurrent.k && numsQueue[0].i === numsCurrent.i) numsQueue.push(numsQueue.shift());
+  }
+  return numsQueue.length ? numsQueue.shift() : null;
+}
+/* season question: Ukrainian → English or English → Ukrainian, 4 options
+   (its зима / взимку partner first, then other seasons) */
+function buildSeasonQuestion(item) {
+  var toUa = Math.random() < 0.5;
+  var others = SEASONS.filter(function(s) { return s !== item; });
+  var partner = others.filter(function(s) { return s.ukr === item.pair; });
+  var rest = shuffle(others.filter(function(s) { return s.ukr !== item.pair; }));
+  var opts = shuffle([item].concat(partner.concat(rest).slice(0, 3)));
+  return { season: item, toUa: toUa, key: toUa ? item.ukr : item.eng,
+           options: opts.map(function(s) { return toUa ? s.ukr : s.eng; }) };
+}
+function renderNumsQuestion() {
+  numsAnswered = false;
+  showIdk('nums', true);
+  numsCurrent = pickNextNum();
+  if (numsCurrent === null) { showCompletion('nums'); return; }
+  var t = numsCurrent, pts = numsPtsOf(t)[t.i];
+  var big = function(text) { return '<div class="num-big">' + text + '</div>'; };
+  var ua = function(word, pron) {
+    return '<div class="vocab-prompt-clickable" onclick="revealPron(\'nums\')">' +
+      '<div class="verb-inf" style="font-size:1.6rem">' + word + '</div>' +
+      '<div class="vocab-pron-reveal" id="nums-pron-reveal">' + pron + '</div>' +
+      '<div class="vocab-tap-hint">tap to see pronunciation</div></div>';
+  };
+  var prompt, badge, optClass;
+  if (t.k === 's') {
+    var it = SEASONS[t.i];
+    numQ = buildSeasonQuestion(it);
+    badge = numQ.toUa ? 'season · say it in Ukrainian' : 'season';
+    prompt = numQ.toUa ? '<div class="verb-inf" style="font-size:1.6rem;color:#fff">' + it.eng + '</div>' : ua(it.ukr, it.pron);
+    optClass = numQ.toUa ? 'num-opt-ua' : '';
+  } else {
+    numQ = buildNumQuestion(NUMBERS[t.i]);
+    badge = numQ.toUa ? 'say it in Ukrainian' : 'which number?';
+    prompt = numQ.toUa ? big(numDigits(numQ.n)) : ua(numUa(numQ.n), numPron(numQ.n));
+    optClass = numQ.toUa ? 'num-opt-ua' : 'num-opt-n';
+  }
+  document.getElementById('nums-badge').textContent = badge;
+  document.getElementById('nums-pts-fill').style.width = (pts / MAX_PTS * 100) + '%';
+  document.getElementById('nums-pts-text').textContent = pts + ' / ' + MAX_PTS + ' pts';
+  clearFeedback('nums');
+  document.getElementById('nums-prompt').innerHTML = prompt;
+  var grid = document.getElementById('nums-options');
+  grid.innerHTML = '';
+  numQ.options.forEach(function(opt, pos) {
+    var btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.setAttribute('data-opt', opt);
+    btn.innerHTML = '<span class="key-hint">' + KEY_LABELS[pos] + '</span>';
+    var label = document.createElement('span');
+    if (optClass) label.className = optClass;
+    label.textContent = optClass === 'num-opt-n' ? numDigits(Number(opt)) : opt;
+    btn.appendChild(label);
+    btn.addEventListener('click', function() { handleNumsAnswer(opt); });
+    grid.appendChild(btn);
+  });
+}
+function numAnswerText() {
+  if (numQ.season) { var se = numQ.season; return se.ukr + ' = ' + se.eng + '\n' + se.pron; }
+  var item = NUMBERS[numsCurrent.i];
+  return numDigits(numQ.n) + ' = ' + numUa(numQ.n) + '\n' + numPron(numQ.n) + (item.note && numQ.n === item.n ? ' · ' + item.note : '');
+}
+function handleNumsAnswer(chosen) {
+  if (numsAnswered) return;
+  numsAnswered = true;
+  showIdk('nums', false);
+  var correct = chosen === numQ.key;
+  var arr = numsPtsOf(numsCurrent), i = numsCurrent.i;
+  var prevPts = arr[i];
+  arr[i] = Math.max(0, Math.min(MAX_PTS, prevPts + (correct ? CORRECT_PT : WRONG_PT)));
+  var newPts = arr[i];
+  document.querySelectorAll('#nums-options .opt-btn').forEach(function(b) {
+    b.classList.add('locked');
+    var o = b.getAttribute('data-opt');
+    if (o === numQ.key) b.classList.add('correct');
+    if (o === chosen && !correct) b.classList.add('wrong');
+  });
+  revealPron('nums');
+  spawnDelta(correct ? '+' + CORRECT_PT : '-1', correct, 'nums-quiz-wrap');
+  var justLearned = newPts >= MAX_PTS && prevPts < MAX_PTS;
+  if (correct) {
+    showFeedback('nums', true, justLearned ? 'Learned!' : '+' + CORRECT_PT + ' pts',
+      justLearned ? (numQ.season ? numQ.season.ukr : NUMBERS[i].ukr) + ' fully learned!' : numAnswerText());
+  } else {
+    showFeedback('nums', false, newPts < prevPts ? '-1 pt' : 'Miss!', 'Correct: ' + numAnswerText());
+  }
+  document.getElementById('nums-pts-fill').style.width = (newPts / MAX_PTS * 100) + '%';
+  document.getElementById('nums-pts-text').textContent = newPts + ' / ' + MAX_PTS + ' pts';
+  if (numsCurrent.k === 's') updateSeasonTile(i); else updateNumsTile(i);
+  updateOverall();
+  saveProgress();
+  document.getElementById('nums-next').className = 'next-btn show';
+  if (correct) setTimeout(function() { if (activeTab === 'nums' && numsAnswered) nextQ('nums'); }, 900);
+}
+function renderNumsGrid() {
+  var grid = document.getElementById('grid-nums');
+  if (!grid) return;
+  grid.innerHTML = '';
+  NUMBERS.forEach(function(item, i) {
+    var learned = numPts[i] >= MAX_PTS;
+    var tile = document.createElement('div');
+    tile.className = 'tile' + (learned ? ' learned' : '');
+    tile.id = 'mtile-' + i;
+    tile.innerHTML =
+      '<div class="tile-main" style="font-size:1.05rem">' + numDigits(item.n) + '</div>' +
+      '<div class="tile-sub">' + item.ukr + '</div>' +
+      '<div class="tile-bar"><div class="tile-fill" style="width:' + (numPts[i] / MAX_PTS * 100) + '%"></div></div>' +
+      '<div class="tile-pts">' + (learned ? 'done' : numPts[i] + ' pts') + '</div>';
+    grid.appendChild(tile);
+  });
+}
+function renderSeasonsGrid() {
+  var grid = document.getElementById('grid-seasons');
+  if (!grid) return;
+  grid.innerHTML = '';
+  SEASONS.forEach(function(item, i) {
+    var learned = seasonPts[i] >= MAX_PTS;
+    var tile = document.createElement('div');
+    tile.className = 'tile' + (learned ? ' learned' : '');
+    tile.id = 'sstile-' + i;
+    tile.innerHTML =
+      '<div class="tile-main" style="font-size:0.95rem">' + item.ukr + '</div>' +
+      '<div class="tile-sub">' + item.eng + '</div>' +
+      '<div class="tile-bar"><div class="tile-fill" style="width:' + (seasonPts[i] / MAX_PTS * 100) + '%"></div></div>' +
+      '<div class="tile-pts">' + (learned ? 'done' : seasonPts[i] + ' pts') + '</div>';
+    grid.appendChild(tile);
+  });
+}
+function updateSeasonTile(i) {
+  var tile = document.getElementById('sstile-' + i);
+  if (!tile) return;
+  var was = tile.classList.contains('learned'), now = seasonPts[i] >= MAX_PTS;
+  tile.className = 'tile' + (now ? ' learned' : '');
+  tile.querySelector('.tile-fill').style.width = (seasonPts[i] / MAX_PTS * 100) + '%';
+  tile.querySelector('.tile-pts').textContent = now ? 'done' : seasonPts[i] + ' pts';
+  if (!was && now) { tile.classList.add('just-learned'); setTimeout(function() { tile.classList.remove('just-learned'); }, 500); }
+}
+/* Numbers / Seasons chips (tab + its "done" screen) */
+function setupNumsKinds() {
+  ['nums-quiz-wrap', 'nums-done'].forEach(function(id, n) {
+    var host = document.getElementById(id);
+    var row = document.createElement('div');
+    row.className = 'tense-pick nums-kinds';
+    row.innerHTML = '<span class="tense-label">Practise</span> ' +
+      '<button type="button" class="tense-chip" data-k="n">Numbers</button>' +
+      '<button type="button" class="tense-chip" data-k="s">Seasons</button>';
+    if (n === 0) { row.style.margin = '0 auto 14px'; host.insertBefore(row, host.firstChild); }
+    else host.insertBefore(row, host.querySelector('.reset-btn'));
+    row.addEventListener('click', function(e) {
+      var b = e.target.closest('.tense-chip');
+      if (!b) return;
+      var k = b.getAttribute('data-k'), on = numsKinds.indexOf(k) !== -1;
+      if (on && numsKinds.length === 1) return;
+      numsKinds = ['n', 's'].filter(function(x) { return x === k ? !on : numsKinds.indexOf(x) !== -1; });
+      try { localStorage.setItem(NUMS_KINDS_KEY, JSON.stringify(numsKinds)); } catch(err) {}
+      syncNumsKinds();
+      numsQueue = [];
+      document.getElementById('nums-done').style.display = 'none';
+      document.getElementById('nums-quiz-wrap').style.display = 'block';
+      if (numsAnswered || !numsCurrent || numsKinds.indexOf(numsCurrent.k) === -1) nextQ('nums');
+      updateOverall();
+    });
+  });
+  syncNumsKinds();
+}
+function syncNumsKinds() {
+  document.querySelectorAll('.nums-kinds .tense-chip').forEach(function(b) {
+    var on = numsKinds.indexOf(b.getAttribute('data-k')) !== -1;
+    b.classList.toggle('active', on);
+    b.disabled = on && numsKinds.length === 1;
+  });
+}
+function updateNumsTile(i) {
+  var tile = document.getElementById('mtile-' + i);
+  if (!tile) return;
+  var was = tile.classList.contains('learned'), now = numPts[i] >= MAX_PTS;
+  tile.className = 'tile' + (now ? ' learned' : '');
+  tile.querySelector('.tile-fill').style.width = (numPts[i] / MAX_PTS * 100) + '%';
+  tile.querySelector('.tile-pts').textContent = now ? 'done' : numPts[i] + ' pts';
+  if (!was && now) { tile.classList.add('just-learned'); setTimeout(function() { tile.classList.remove('just-learned'); }, 500); }
+}
+
+/* ══════════════════════════════════════════
    GERMAN VERBS QUIZ
 ══════════════════════════════════════════ */
 function refillGVerbsQueue() {
@@ -4664,6 +5038,7 @@ function nextQ(mode) {
   else if (mode === 'conj')       renderConjQuestion();
   else if (mode === 'tverbs' || mode === 'tnouns') renderTrWordQuestion(mode);
   else if (mode === 'tconj')      renderTrConjQuestion();
+  else if (mode === 'nums')       renderNumsQuestion();
   else                            renderNounsQuestion();
 }
 
@@ -4769,6 +5144,15 @@ function resetMode(mode) {
     renderGVerbsQuestion();
   } else if (mode === 'tverbs' || mode === 'tnouns' || mode === 'tconj') {
     resetTrMode(mode);
+  } else if (mode === 'nums') {
+    if (numsKinds.indexOf('n') !== -1) numPts = NUMBERS.map(function() { return 0; });
+    if (numsKinds.indexOf('s') !== -1) seasonPts = SEASONS.map(function() { return 0; });
+    numsQueue = [];
+    document.getElementById('nums-quiz-wrap').style.display = 'block';
+    document.getElementById('nums-done').style.display      = 'none';
+    renderNumsGrid();
+    renderSeasonsGrid();
+    renderNumsQuestion();
   } else if (mode === 'conj') {
     conjPts = CONJ.map(function() { return 0; });
     conjQueue = [];
@@ -4807,6 +5191,9 @@ function updateOverall() {
   var totalS   = VOCAB.filter(function(v) { return v.type === 'phrase'; }).length;
 
   var learnedN = nounPts.filter(function(p) { return p >= MAX_PTS; }).length;
+  var learnedM = numPts.filter(function(p) { return p >= MAX_PTS; }).length;
+  var learnedSe = seasonPts.filter(function(p) { return p >= MAX_PTS; }).length;
+  var numsOn = numsKinds.indexOf('n') !== -1, seasonsOn = numsKinds.indexOf('s') !== -1;
   var learnedGV = gVerbPts.filter(function(p) { return p >= MAX_PTS; }).length;
   var learnedGN = gNounPts.filter(function(p) { return p >= MAX_PTS; }).length;
   var learnedC  = conjPts.filter(function(p) { return p >= MAX_PTS; }).length;
@@ -4824,6 +5211,9 @@ function updateOverall() {
     setOverall('VERBS CONJUGATED', learnedC, CONJ.length);
   } else if (activeTab === 'nouns') {
     setOverall('NOUNS & QUESTIONS LEARNED', learnedN, NOUNS.length);
+  } else if (activeTab === 'nums') {
+    setOverall(numsOn && seasonsOn ? 'NUMBERS & SEASONS LEARNED' : numsOn ? 'NUMBERS LEARNED' : 'SEASONS LEARNED',
+               (numsOn ? learnedM : 0) + (seasonsOn ? learnedSe : 0), (numsOn ? NUMBERS.length : 0) + (seasonsOn ? SEASONS.length : 0));
   } else if (activeTab === 'words') {
     setOverall('VERBS LEARNED', learnedW, totalW);
   } else if (activeTab === 'sentences') {
@@ -4834,7 +5224,7 @@ function updateOverall() {
     setOverall('GERMAN NOUNS LEARNED', learnedGN, DE_NOUNS.length);
   } else if (activeTab === 'progress' || activeTab === 'gprogress') {
     if (activeLang === 'de') setOverall('GERMAN LEARNED', learnedGV + learnedGN, DE_VERBS.length + DE_NOUNS.length);
-    else setOverall('UKRAINIAN LEARNED', learnedL + learnedW + learnedS + learnedN + learnedC, LETTERS.length + totalW + totalS + NOUNS.length + CONJ.length);
+    else setOverall('UKRAINIAN LEARNED', learnedL + learnedW + learnedS + learnedN + learnedC + learnedM + learnedSe, LETTERS.length + totalW + totalS + NOUNS.length + CONJ.length + NUMBERS.length + SEASONS.length);
   } else {
     setOverall('LETTERS LEARNED', learnedL, LETTERS.length);
   }
@@ -4844,6 +5234,10 @@ function updateOverall() {
   document.getElementById('prog-sentences-count').textContent  = learnedS;
   document.getElementById('prog-nouns-count').textContent      = learnedN;
   document.getElementById('prog-nouns-total').textContent      = NOUNS.length;
+  document.getElementById('prog-nums-count').textContent       = learnedM;
+  document.getElementById('prog-nums-total').textContent       = NUMBERS.length;
+  document.getElementById('prog-seasons-count').textContent    = learnedSe;
+  document.getElementById('prog-seasons-total').textContent    = SEASONS.length;
   document.getElementById('prog-letters-total').textContent    = LETTERS.length;
   document.getElementById('prog-words-total').textContent      = totalW;
   document.getElementById('prog-sentences-total').textContent  = totalS;
@@ -5076,7 +5470,7 @@ function saveProgress() {
 }
 
 function setAllPts(arrs) {
-  letterPts = arrs.lp; vocabPts = arrs.vc; nounPts = arrs.np; gVerbPts = arrs.gv; gNounPts = arrs.gn; conjPts = arrs.cj;
+  letterPts = arrs.lp; vocabPts = arrs.vc; nounPts = arrs.np; numPts = arrs.nm; seasonPts = arrs.ss; gVerbPts = arrs.gv; gNounPts = arrs.gn; conjPts = arrs.cj;
   trVerbPts = arrs.tv; trNounPts = arrs.tn; trConjPts = arrs.tc;
 }
 
@@ -5130,6 +5524,8 @@ var SYNC_DECKS = [
   { deck: 'letters',  field: 'lp', list: LETTERS,  key: function(i) { return i.show; } },
   { deck: 'vocab',    field: 'vc', list: VOCAB,    key: function(i) { return i.ukr; } },
   { deck: 'nouns',    field: 'np', list: NOUNS,    key: function(i) { return i.ukr; } },
+  { deck: 'numbers',  field: 'nm', list: NUMBERS,  key: function(i) { return String(i.n); } },
+  { deck: 'seasons',  field: 'ss', list: SEASONS,  key: function(i) { return i.ukr; } },
   { deck: 'de_verbs', field: 'gv', list: DE_VERBS, key: function(i) { return i.de; } },
   { deck: 'de_nouns', field: 'gn', list: DE_NOUNS, key: function(i) { return i.art + ' ' + i.de; } },
   { deck: 'conj',     field: 'cj', list: CONJ,     key: function(i) { return i.inf; } },
@@ -5156,7 +5552,7 @@ var syncTimer = null, syncBusy = false, syncStatus = 'local';
 var syncReloading = false;   /* set once the page is about to reload with new data */
 
 function currentArrays() {
-  return { lp: letterPts.slice(), vc: vocabPts.slice(), np: nounPts.slice(), gv: gVerbPts.slice(), gn: gNounPts.slice(), cj: conjPts.slice(),
+  return { lp: letterPts.slice(), vc: vocabPts.slice(), np: nounPts.slice(), nm: numPts.slice(), ss: seasonPts.slice(), gv: gVerbPts.slice(), gn: gNounPts.slice(), cj: conjPts.slice(),
            tv: trVerbPts.slice(), tn: trNounPts.slice(), tc: trConjPts.slice() };
 }
 function zeroArrays() {
@@ -5469,6 +5865,8 @@ var TILE_TYPES = {
   'wtile-':  { pts: function() { return vocabPts;  }, update: function(i) { updateVocabTile(i);  }, mode: 'words' },
   'stile-':  { pts: function() { return vocabPts;  }, update: function(i) { updateVocabTile(i);  }, mode: 'sentences' },
   'ntile-':  { pts: function() { return nounPts;   }, update: function(i) { updateNounsTile(i);  }, mode: 'nouns' },
+  'mtile-':  { pts: function() { return numPts;    }, update: function(i) { updateNumsTile(i);   }, mode: 'nums' },
+  'sstile-': { pts: function() { return seasonPts; }, update: function(i) { updateSeasonTile(i); }, mode: 'nums' },
   'gvtile-': { pts: function() { return gVerbPts;  }, update: function(i) { updateGVerbsTile(i); }, mode: 'gverbs' },
   'gntile-': { pts: function() { return gNounPts;  }, update: function(i) { updateGNounsTile(i); }, mode: 'gnouns' },
   'ctile-':  { pts: function() { return conjPts;   }, update: function(i) { updateConjTile(i);   }, mode: 'conj' },
@@ -5480,7 +5878,7 @@ var QUESTION_RENDERERS = {
   letters: function() { renderLetterQuestion(); }, words: function() { renderWordsQuestion(); },
   sentences: function() { renderSentencesQuestion(); }, nouns: function() { renderNounsQuestion(); },
   gverbs: function() { renderGVerbsQuestion(); }, gnouns: function() { renderGNounsQuestion(); },
-  conj: function() { renderConjQuestion(); },
+  conj: function() { renderConjQuestion(); }, nums: function() { renderNumsQuestion(); },
   tverbs: function() { renderTrWordQuestion('tverbs'); }, tnouns: function() { renderTrWordQuestion('tnouns'); },
   tconj: function() { renderTrConjQuestion(); }
 };
@@ -5511,7 +5909,7 @@ function toggleTileLearned(tile) {
   saveProgress();
 }
 
-['grid-letters', 'grid-words', 'grid-sentences', 'grid-nouns', 'grid-gverbs', 'grid-gnouns', 'grid-conj', 'grid-tverbs', 'grid-tnouns', 'grid-tconj'].forEach(function(id) {
+['grid-letters', 'grid-words', 'grid-sentences', 'grid-nouns', 'grid-nums', 'grid-seasons', 'grid-gverbs', 'grid-gnouns', 'grid-conj', 'grid-tverbs', 'grid-tnouns', 'grid-tconj'].forEach(function(id) {
   var grid = document.getElementById(id);
   if (!grid) return;
   grid.addEventListener('click', function(e) {
@@ -5779,6 +6177,7 @@ document.addEventListener('keydown', function(e) {
                : tab === 'gverbs'    ? gverbsAnswered
                : tab === 'gnouns'    ? gnounsAnswered
                : tab === 'conj'      ? conjAnswered
+               : tab === 'nums'      ? numsAnswered
                : trState[tab]        ? trState[tab].answered
                : nounsAnswered;
 
@@ -5815,10 +6214,13 @@ loadProgress();
 setupConjInputs();
 setupConjTenses();
 setupTrConjTenses();
+setupNumsKinds();
 renderLetterGrid();
 renderWordsGrid();
 renderSentencesGrid();
 renderNounsGrid();
+renderNumsGrid();
+renderSeasonsGrid();
 renderGVerbsGrid();
 renderGNounsGrid();
 renderConjGrid();
@@ -5830,6 +6232,7 @@ renderLetterQuestion();
 renderWordsQuestion();
 renderSentencesQuestion();
 renderNounsQuestion();
+renderNumsQuestion();
 renderGVerbsQuestion();
 renderGNounsQuestion();
 renderConjQuestion();

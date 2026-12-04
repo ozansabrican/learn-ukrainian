@@ -40,6 +40,24 @@ export const DECK_INFO: Record<DeckName, DeckInfo> = {
       { name: 'exEng', label: 'Example (English)', required: true },
     ],
   },
+  numbers: {
+    label: 'UA numbers',
+    addable: false,
+    fields: [
+      { name: 'n', label: 'Number', required: true },
+      { name: 'ukr', label: 'Ukrainian', required: true },
+      { name: 'pron', label: 'Pronunciation', required: true },
+    ],
+  },
+  seasons: {
+    label: 'UA seasons',
+    addable: false,
+    fields: [
+      { name: 'ukr', label: 'Ukrainian', required: true },
+      { name: 'eng', label: 'English', required: true },
+      { name: 'pron', label: 'Pronunciation', required: true },
+    ],
+  },
   vocab: {
     label: 'UA verbs & sentences',
     addable: true,
