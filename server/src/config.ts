@@ -8,15 +8,22 @@ try {
 
 const env = process.env;
 const onVercel = Boolean(env.VERCEL);
+const redisUrl = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL || '';
+const redisToken = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN || '';
 
 export const config = {
   port: Number(env.PORT ?? 3000),
   /** On Vercel leave it to the platform (as in Vercel's examples). */
   host: onVercel ? undefined : (env.HOST ?? '127.0.0.1'),
-  /** 'blob' = Vercel Blob, 'file' = JSON files in DATA_DIR (local dev) */
-  storage: (env.STORAGE ?? (onVercel ? 'blob' : 'file')) as 'blob' | 'file',
+  /**
+   * 'redis' = Upstash Redis (used whenever its REST URL + token are set),
+   * 'blob' = Vercel Blob, 'file' = JSON files in DATA_DIR (local dev)
+   */
+  storage: (env.STORAGE ?? (redisUrl && redisToken ? 'redis' : onVercel ? 'blob' : 'file')) as 'redis' | 'blob' | 'file',
+  redisUrl,
+  redisToken,
   dataDir: resolve(env.DATA_DIR ?? 'data'),
-  /** Prefix for blob pathnames, e.g. "dev/" to keep test data apart */
+  /** Prefix for blob pathnames / Redis keys, e.g. "dev/" to keep test data apart */
   blobPrefix: env.BLOB_PREFIX ?? '',
   /** Local dev only: serve index.html live from here. On Vercel the bundled copy is used. */
   webRoot: onVercel ? undefined : resolve(env.WEB_ROOT ?? '..'),

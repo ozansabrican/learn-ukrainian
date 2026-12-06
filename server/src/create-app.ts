@@ -12,6 +12,8 @@ import type { ProgressStore } from './store/progress-store.js';
 import type { CustomWordsStore } from './words.js';
 
 export interface AppOptions {
+  /** Where data is kept, shown by /api/health */
+  storage?: string;
   store: ProgressStore;
   /** Each profile's own word lists (removed / added words) */
   lists: ListStore;
@@ -50,11 +52,11 @@ export async function buildApp(opts: AppOptions) {
 /** Registers plugins and routes on an existing Fastify instance. */
 export async function configureApp(
   app: FastifyInstance,
-  { store, lists, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
+  { storage, store, lists, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
 ) {
   await app.register(cors, { origin: corsOrigin, methods: ['GET', 'PATCH', 'PUT'] });
 
-  app.get('/api/health', async () => ({ ok: true }));
+  app.get('/api/health', async () => ({ ok: true, storage: storage ?? 'unknown' }));
   deckRoutes(app, decks, words);
   progressRoutes(app, store);
   listRoutes(app, lists);

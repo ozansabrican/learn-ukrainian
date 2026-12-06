@@ -7,13 +7,20 @@ import { adminHtml, indexHtml } from './generated/page.js';
 import { BlobKV } from './store/blob-kv.js';
 import { FileKV } from './store/file-kv.js';
 import { ListStore } from './store/list-store.js';
+import { RedisKV } from './store/redis-kv.js';
 import { ProgressStore } from './store/progress-store.js';
 import { CustomWordsStore } from './words.js';
 
-const kv = config.storage === 'blob' ? new BlobKV(config.blobPrefix) : new FileKV(config.dataDir);
+const kv =
+  config.storage === 'redis'
+    ? new RedisKV(config.redisUrl, config.redisToken, config.blobPrefix)
+    : config.storage === 'blob'
+      ? new BlobKV(config.blobPrefix)
+      : new FileKV(config.dataDir);
 
 const app = Fastify(serverOptions({ level: config.logLevel }));
 await configureApp(app, {
+  storage: config.storage,
   store: new ProgressStore(kv),
   lists: new ListStore(kv),
   words: new CustomWordsStore(kv, decks),
@@ -28,7 +35,8 @@ await configureApp(app, {
 
 if (!config.adminPassword) app.log.warn('ADMIN_PASSWORD is not set — /admin is read-only.');
 app.log.info(
-  `storage: ${config.storage === 'blob' ? `Vercel Blob${config.blobPrefix ? ` (prefix "${config.blobPrefix}")` : ''}` : config.dataDir}`,
+  `storage: ${config.storage === 'redis' ? 'Upstash Redis' : config.storage === 'blob' ? 'Vercel Blob' : config.dataDir}` +
+    (config.storage !== 'file' && config.blobPrefix ? ` (prefix "${config.blobPrefix}")` : ''),
 );
 
 // Not awaited, on purpose: on Vercel, listen() is intercepted and its promise

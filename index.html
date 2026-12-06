@@ -5651,7 +5651,7 @@ function syncApi(profile, method, body) {
     keepalive: method === 'PATCH' && !API_BASE   /* keepalive + a cross-origin preflight isn't supported everywhere */
   }).then(function(r) {
     if (r.status === 404) return null;
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (!r.ok) { var err = new Error('HTTP ' + r.status); err.server = true; throw err; }
     return r.json();
   });
 }
@@ -5671,6 +5671,7 @@ function setSyncStatus(s) {
 
 /* Push unsent changes. Resolves true when the server is up to date. */
 function pushChanges() {
+  syncPendingSince = 0;
   if (!syncProfile || syncReloading) return Promise.resolve(false);
   if (syncBusy) { scheduleSync(); return Promise.resolve(false); }
   var cur  = currentArrays();
@@ -5694,10 +5695,18 @@ function pushChanges() {
   });
 }
 
+/* Saving costs a storage write, so answers are collected and sent after a
+   20 s pause (at most 2 minutes after the first unsaved one), and right
+   away when the page is hidden or closed. */
+var SYNC_IDLE_MS = 20000, SYNC_MAX_WAIT_MS = 120000, syncPendingSince = 0;
+try { SYNC_IDLE_MS = Number(localStorage.getItem('ua_sync_idle_ms')) || SYNC_IDLE_MS; } catch(e) {}   /* tests use a shorter pause */
 function scheduleSync() {
   if (!syncProfile || syncReloading) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(pushChanges, 1200);
+  var now = Date.now();
+  if (!syncPendingSince) syncPendingSince = now;
+  var wait = Math.min(SYNC_IDLE_MS, Math.max(0, syncPendingSince + SYNC_MAX_WAIT_MS - now));
+  syncTimer = setTimeout(function() { syncPendingSince = 0; pushChanges(); }, wait);
 }
 
 /* Load the server copy; reloads the page if it differs from this device. */
@@ -5705,7 +5714,13 @@ function pullServer() {
   var profile = syncProfile;
   return syncApi(profile, 'GET').then(function(res) {
     if (profile !== syncProfile) return;
-    if (!res) { setSyncStatus('synced'); return; }   /* name not used yet */
+    if (!res) {
+      /* the server has nothing for this name (new name, or storage was
+         moved): upload everything this device has */
+      if (hasAnyProgress(currentArrays())) { writeSnapshot(zeroArrays()); pushChanges(); return; }
+      setSyncStatus('synced');
+      return;
+    }
     var server = serverToArrays(res.progress);
     writeSnapshot(server);
     if (JSON.stringify(server) !== JSON.stringify(currentArrays())) { reloadWith(server); return; }
@@ -5728,6 +5743,7 @@ function refreshCustomWords() {
     });
     var json = Object.keys(decks).length ? JSON.stringify(decks) : null;
     if (json === customWordsJson) return;
+    if (!res.updatedAt && customWordsJson) return;   /* the server has no word list at all (e.g. new storage): keep ours */
     try { json ? localStorage.setItem(CUSTOM_KEY, json) : localStorage.removeItem(CUSTOM_KEY); } catch(e) { return; }
     syncReloading = true;
     clearTimeout(syncTimer);
@@ -5773,6 +5789,8 @@ function pullTrList() {
   return listsApi(profile, 'GET').then(function(res) {
     if (profile !== syncProfile || trListDirty || syncReloading) return;
     var server = trNormLists(res.lists);
+    var mine = trNormLists(trMyList);
+    if (!res.updatedAt && JSON.stringify(mine) !== JSON.stringify(trEmptyLists())) { saveTrList(true); return; }   /* nothing saved there yet: upload ours */
     if (JSON.stringify(server) === JSON.stringify(trNormLists(trMyList))) return;
     trMyList = server;
     saveTrList(false);
@@ -5845,14 +5863,17 @@ function changeProfile() {
       setSyncStatus('synced');
       saveTrList(true);
     }
-  }).catch(function() {
+  }).catch(function(err) {
     syncProfile = prev;
     setSyncStatus(prev ? 'offline' : 'local');
-    alert('Couldn’t reach the sync server, so the profile wasn’t changed. Try again when you’re online.');
+    alert(err && err.server
+      ? 'The sync server has a problem right now (' + err.message + '), so the profile wasn’t changed. Your progress is still saved on this device.'
+      : 'Couldn’t reach the sync server, so the profile wasn’t changed. Try again when you’re online.');
   });
 }
 
 window.addEventListener('online', function() { pushChanges(); pushTrList(); });
+window.addEventListener('pagehide', function() { clearTimeout(syncTimer); pushChanges(); });
 document.addEventListener('visibilitychange', function() {
   if (document.visibilityState === 'hidden') { clearTimeout(syncTimer); pushChanges(); clearTimeout(listSyncTimer); pushTrList(); }
 });

@@ -2,8 +2,9 @@
 
 Small API for the app in `../index.html`: serves the word lists and syncs
 learning progress across devices. Node + TypeScript + Fastify, deployed on
-**Vercel**, with progress stored in **Vercel Blob** (one private JSON file per
-profile). Locally it stores the same JSON files in `data/`, so you don't need
+**Vercel**, with progress stored in **Upstash Redis** (one JSON document per
+profile; Vercel Blob is still supported but its free plan allows only 2,000
+writes a month, which a daily learner uses up). Locally it stores the same JSON files in `data/`, so you don't need
 Vercel to develop.
 
 ## Local development
@@ -36,9 +37,11 @@ restart dev) if you change the word lists themselves.
      settings at their defaults.
    - Keep "Include files outside the root directory in the Build Step"
      enabled (the default) — the build reads `../index.html`.
-3. **Create the Blob store**: in the project → *Storage* → *Create* → *Blob*,
-   choose **Private**, and connect it to the project (all environments).
-4. **Redeploy** (Deployments → ⋯ → Redeploy) so the function picks up the store.
+3. **Add the database**: in the project → *Storage* → *Create Database* →
+   **Upstash** (Redis), free plan, and connect it to the project (all
+   environments). It sets `KV_REST_API_URL` / `KV_REST_API_TOKEN`; when those
+   exist the server uses Redis (`/api/health` shows `"storage":"redis"`).
+4. **Redeploy** (Deployments → ⋯ → Redeploy) so the function picks up the variables.
 5. Open `https://<project>.vercel.app`, tap the profile button, enter your
    name. On the iPhone: open the same URL → Share → *Add to Home Screen*.
 
@@ -144,6 +147,7 @@ src/
     progress-store.ts   per-profile merge with retry
     list-store.ts       per-profile Turkish word lists
     kv.ts               storage interface + in-memory version (tests)
+    redis-kv.ts         Upstash Redis (REST, compare-and-set in Lua)
     blob-kv.ts          Vercel Blob
     file-kv.ts          local JSON files
 admin/admin.html        the /admin page (bundled into the function by gen)
