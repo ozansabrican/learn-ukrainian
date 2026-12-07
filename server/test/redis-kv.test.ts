@@ -50,3 +50,57 @@ test('redis kv: progress merges through it, errors surface', async () => {
     new Response(JSON.stringify({ error: 'WRONGPASS' }), { status: 401 })) as unknown as typeof fetch);
   await assert.rejects(broken.read('a'), /WRONGPASS/);
 });
+
+test('import from the old store: max per item, lists and words only when missing', async () => {
+  const { MemoryKV } = await import('../src/store/kv.js');
+  const { ListStore } = await import('../src/store/list-store.js');
+  const { importAll } = await import('../src/import.js');
+  const old = new MemoryKV(), cur = new MemoryKV();
+  const oldStore = new ProgressStore(old), oldLists = new ListStore(old);
+  await oldStore.merge('ozan', { letters: { а: 10, б: 6 }, vocab: { писати: 1 } });
+  await oldLists.put('ozan', { tr_verbs: { hidden: ['olmak'], added: [] } });
+  await old.write('words/custom.json', '{"v":1,"updatedAt":"x","decks":{}}', null);
+  const store = new ProgressStore(cur), lists = new ListStore(cur);
+  await store.merge('ozan', { vocab: { писати: 2 }, conj: { перевіряти: 2 } });   // saved after the move
+  const res = await importAll(old, { kv: cur, store, lists });
+  assert.deepEqual(res, { profiles: ['ozan'], lists: ['ozan'], words: 'copied' });
+  assert.deepEqual((await store.get('ozan'))!.progress, { letters: { а: 10, б: 6 }, vocab: { писати: 2 }, conj: { перевіряти: 2 } });
+  assert.deepEqual((await lists.get('ozan')).lists, { tr_verbs: { hidden: ['olmak'], added: [] } });
+  // again: nothing changes, words kept
+  const again = await importAll(old, { kv: cur, store, lists });
+  assert.equal(again.words, 'kept');
+  assert.deepEqual(again.lists, []);
+  assert.equal((await store.get('ozan'))!.progress.letters!['а'], 10);
+});
+
+test('POST /api/admin/import: needs the password, reports, 502 when the old store fails', async () => {
+  const { MemoryKV } = await import('../src/store/kv.js');
+  const { ListStore } = await import('../src/store/list-store.js');
+  const { buildApp } = await import('../src/create-app.js');
+  const { CustomWordsStore } = await import('../src/words.js');
+  const { readDecksFromHtml } = await import('../src/source.js');
+  const { resolve } = await import('node:path');
+  const { withKeys } = await import('../src/keyed.js');
+  const decks = withKeys(readDecksFromHtml(resolve('..', 'index.html')));
+  const old = new MemoryKV(), kv = new MemoryKV();
+  await new ProgressStore(old).merge('ozan', { letters: { а: 10 } });
+  const mk = (source: InstanceType<typeof MemoryKV> | { read(): Promise<never>; write(): Promise<never>; list(): Promise<never> }) =>
+    buildApp({
+      kv, importSource: source as never, store: new ProgressStore(kv), lists: new ListStore(kv),
+      words: new CustomWordsStore(kv, decks), decks, adminPassword: 'pw',
+      adminHtml: '<!DOCTYPE html>', indexHtml: '<!DOCTYPE html>',
+    });
+  const app = await mk(old);
+  assert.equal((await app.inject({ method: 'POST', url: '/api/admin/import' })).statusCode, 401);
+  const ok = await app.inject({ method: 'POST', url: '/api/admin/import', headers: { authorization: 'Bearer pw' } });
+  assert.equal(ok.statusCode, 200);
+  assert.deepEqual(ok.json().profiles, ['ozan']);
+  await app.close();
+  const blocked = { read: async () => { throw new Error('403 Forbidden'); }, write: async () => { throw new Error('x'); },
+                    list: async () => { throw new Error('Vercel Blob: 403 Your store is blocked'); } };
+  const app2 = await mk(blocked as never);
+  const res = await app2.inject({ method: 'POST', url: '/api/admin/import', headers: { authorization: 'Bearer pw' } });
+  assert.equal(res.statusCode, 502);
+  assert.match(res.json().error, /blocked/);
+  await app2.close();
+});

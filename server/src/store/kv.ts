@@ -15,6 +15,8 @@ export interface KV {
    * (`null` = the key must not exist yet). Returns false on a conflict.
    */
   write(key: string, data: string, expected: string | null): Promise<boolean>;
+  /** Keys starting with `prefix` (only needed to import from an old store). */
+  list?(prefix: string): Promise<string[]>;
 }
 
 /** In-memory KV, used by the tests. */
@@ -31,6 +33,10 @@ export class MemoryKV implements KV {
     if (current !== expected) return false;
     this.items.set(key, { data, version: String(++this.counter) });
     return true;
+  }
+
+  async list(prefix: string) {
+    return [...this.items.keys()].filter((k) => k.startsWith(prefix));
   }
 }
 

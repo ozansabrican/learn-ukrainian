@@ -1,4 +1,4 @@
-import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
+import { BlobPreconditionFailedError, get, list, put } from '@vercel/blob';
 import type { KV, Versioned } from './kv.js';
 
 /**
@@ -38,5 +38,16 @@ export class BlobKV implements KV {
       if (expected === null && (await this.read(key))) return false;
       throw err;
     }
+  }
+
+  async list(prefix: string): Promise<string[]> {
+    const keys: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await list({ prefix: this.prefix + prefix, cursor, limit: 1000 });
+      for (const b of page.blobs) keys.push(b.pathname.slice(this.prefix.length));
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    return keys;
   }
 }

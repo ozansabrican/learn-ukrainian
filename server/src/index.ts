@@ -21,6 +21,9 @@ const kv =
 const app = Fastify(serverOptions({ level: config.logLevel }));
 await configureApp(app, {
   storage: config.storage,
+  kv,
+  // after moving to Redis, the old Blob store can be imported from /admin
+  importSource: config.storage === 'redis' ? new BlobKV(config.blobPrefix) : undefined,
   store: new ProgressStore(kv),
   lists: new ListStore(kv),
   words: new CustomWordsStore(kv, decks),

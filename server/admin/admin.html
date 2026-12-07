@@ -136,6 +136,23 @@ function api(method, path, body) {
     });
 }
 
+/* ── Import from the old Vercel Blob storage (after the move to Redis) ──
+   Progress keeps the higher points per word; lists and added words are
+   only copied where the new storage has none. Safe to run again. */
+function importOld() {
+  if (!confirm('Copy all profiles, lists and added words from the old Vercel Blob storage?\n\nProgress keeps the higher points per word, so nothing is lost. Safe to run more than once.')) return;
+  toast('Importing…');
+  api('POST', '/api/admin/import').then(function (res) {
+    alert('Imported.\n\nProfiles: ' + (res.profiles.join(', ') || 'none') +
+          '\nTurkish lists: ' + (res.lists.join(', ') || 'none (already there)') +
+          '\nAdded words: ' + res.words +
+          '\n\nReload the app on each device to see the progress.');
+  }).catch(function (e) {
+    if (e.status === 404) alert('Import is only available once the server uses the new Redis storage.');
+    else alert('Import failed: ' + e.message + '\n\nIf the old Blob store is still blocked, try again once Vercel unblocks it (or after a Pro upgrade).');
+  });
+}
+
 /* ── Lock / unlock ─────────────────────────────────────── */
 function renderLock() {
   var box = $('lock');
@@ -143,6 +160,7 @@ function renderLock() {
   if (password) {
     box.appendChild(el('span', { class: 'pill ok', text: '● Editing unlocked' }));
     box.appendChild(el('button', { class: 'link', text: 'Lock', on: { click: function () { setPassword(null); } } }));
+    box.appendChild(el('button', { class: 'link', text: 'Import old storage', on: { click: importOld } }));
   } else {
     var input = el('input', { type: 'password', placeholder: 'Admin password', autocomplete: 'current-password' });
     var btn = el('button', { class: 'primary', text: 'Unlock' });

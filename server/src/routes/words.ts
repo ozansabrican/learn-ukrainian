@@ -49,6 +49,11 @@ function deckOf(name: string): DeckName {
   return name;
 }
 
+/** `Authorization: Bearer <password>` matches the admin password */
+export function checkAdmin(header: string | undefined, password: string): boolean {
+  return sameSecret(/^Bearer (.+)$/.exec(header ?? '')?.[1] ?? '', password);
+}
+
 function sameSecret(a: string, b: string): boolean {
   const ha = createHash('sha256').update(a).digest();
   const hb = createHash('sha256').update(b).digest();

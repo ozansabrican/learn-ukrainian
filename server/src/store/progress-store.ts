@@ -49,4 +49,24 @@ export class ProgressStore {
     );
     return { profileId, updatedAt: doc.updatedAt, progress: doc.progress };
   }
+
+  /** Like merge, but every item keeps the higher of the stored and given points. */
+  async mergeMax(profileId: string, incoming: Progress): Promise<ProfileProgress> {
+    const { doc } = await updateJson<StoredDoc, void>(
+      this.kv,
+      this.key(profileId),
+      () => ({ v: 1, updatedAt: '', progress: {} }),
+      (doc) => {
+        for (const [deck, items] of Object.entries(incoming) as [DeckName, Record<string, number>][]) {
+          const target = (doc.progress[deck] ??= {});
+          for (const [itemKey, pts] of Object.entries(items)) {
+            if (typeof pts !== 'number') continue;
+            target[itemKey] = Math.max(target[itemKey] ?? 0, Math.max(MIN_PTS, Math.min(MAX_PTS, pts)));
+          }
+        }
+        doc.updatedAt = new Date().toISOString();
+      },
+    );
+    return { profileId, updatedAt: doc.updatedAt, progress: doc.progress };
+  }
 }

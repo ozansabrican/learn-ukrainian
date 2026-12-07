@@ -5477,12 +5477,17 @@ function setAllPts(arrs) {
 function loadProgress() {
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { setAllPts(fromKeyed(JSON.parse(raw).decks || {})); return; }
     var legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!legacy) return;
-    var arrs = legacyToArrays(JSON.parse(legacy));
-    setAllPts(arrs);
-    writeLocal(arrs);
+    var arrs = raw ? fromKeyed(JSON.parse(raw).decks || {}) : null;
+    if (legacy) {
+      /* an older copy left on this device: fold it in once (higher points win) */
+      var old = legacyToArrays(JSON.parse(legacy));
+      arrs = arrs ? maxArrays(arrs, old) : old;
+      localStorage.setItem(LEGACY_STORAGE_KEY + '_merged', legacy);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      writeLocal(arrs);
+    }
+    if (arrs) setAllPts(arrs);
   } catch(e) {}
 }
 
@@ -5634,9 +5639,37 @@ function diffPayload(cur, base) {
   return n ? body : null;
 }
 
+/* Every item at the higher of the two (arrays by field). */
+function maxArrays(a, b) {
+  var out = {};
+  SYNC_DECKS.forEach(function(d) {
+    out[d.field] = d.keys.map(function(_, i) {
+      return Math.max((a[d.field] && a[d.field][i]) || 0, (b[d.field] && b[d.field][i]) || 0);
+    });
+  });
+  return out;
+}
+function learnedCount(arrs) {
+  var n = 0;
+  SYNC_DECKS.forEach(function(d) { (arrs[d.field] || []).forEach(function(p) { if (p >= MAX_PTS) n++; }); });
+  return n;
+}
+/* Copies of this device's progress taken before it is replaced, newest
+   first (BACKUP_KEY, up to 5). */
+var BACKUP_KEY = 'ua_backup_v1';
+function backupLocal(reason) {
+  try {
+    var cur = currentArrays();
+    if (!hasAnyProgress(cur)) return;
+    var list = JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]');
+    list.unshift({ at: new Date().toISOString(), reason: reason, profile: syncProfile, decks: toKeyed(cur) });
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(list.slice(0, 5)));
+  } catch(e) {}
+}
 /* Replace this device's progress with `arrs` and reload. The in-memory
    arrays are stale from here on, so nothing may be pushed from them. */
 function reloadWith(arrs) {
+  backupLocal('replaced by sync');
   syncReloading = true;
   clearTimeout(syncTimer);
   writeLocal(arrs);
@@ -5674,8 +5707,12 @@ function pushChanges() {
   syncPendingSince = 0;
   if (!syncProfile || syncReloading) return Promise.resolve(false);
   if (syncBusy) { scheduleSync(); return Promise.resolve(false); }
+  var base = readSnapshot();
+  /* no record of what the server has: merge with it first (pullServer sends
+     back whatever this device has more of) instead of overwriting it */
+  if (!base) return pullServer().then(function() { return false; });
   var cur  = currentArrays();
-  var body = diffPayload(cur, readSnapshot());
+  var body = diffPayload(cur, base);
   if (!body) { setSyncStatus('synced'); return Promise.resolve(true); }
   var profile = syncProfile;
   syncBusy = true;
@@ -5711,6 +5748,7 @@ function scheduleSync() {
 
 /* Load the server copy; reloads the page if it differs from this device. */
 function pullServer() {
+  if (syncReloading || !syncProfile) return Promise.resolve();
   var profile = syncProfile;
   return syncApi(profile, 'GET').then(function(res) {
     if (profile !== syncProfile) return;
@@ -5721,9 +5759,14 @@ function pullServer() {
       setSyncStatus('synced');
       return;
     }
+    /* Never lose progress: each word keeps the higher points of this device
+       and the server; whatever this device has more of is sent back. */
     var server = serverToArrays(res.progress);
+    var local = currentArrays();
+    var merged = maxArrays(server, local);
     writeSnapshot(server);
-    if (JSON.stringify(server) !== JSON.stringify(currentArrays())) { reloadWith(server); return; }
+    if (JSON.stringify(merged) !== JSON.stringify(local)) { reloadWith(merged); return; }
+    if (JSON.stringify(merged) !== JSON.stringify(server)) { pushChanges(); return; }
     setSyncStatus('synced');
   }).catch(function() { setSyncStatus('offline'); });
 }

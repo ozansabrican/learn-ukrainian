@@ -4,9 +4,11 @@ import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import type { DeckName } from './decks.js';
 import { deckRoutes, type KeyedItem } from './routes/decks.js';
+import { importAll } from './import.js';
 import { listRoutes } from './routes/lists.js';
+import type { KV } from './store/kv.js';
 import { progressRoutes } from './routes/progress.js';
-import { wordRoutes } from './routes/words.js';
+import { checkAdmin, wordRoutes } from './routes/words.js';
 import type { ListStore } from './store/list-store.js';
 import type { ProgressStore } from './store/progress-store.js';
 import type { CustomWordsStore } from './words.js';
@@ -14,6 +16,10 @@ import type { CustomWordsStore } from './words.js';
 export interface AppOptions {
   /** Where data is kept, shown by /api/health */
   storage?: string;
+  /** The store data is kept in (for the import) */
+  kv?: KV;
+  /** An old store to import from (/api/admin/import) */
+  importSource?: KV;
   store: ProgressStore;
   /** Each profile's own word lists (removed / added words) */
   lists: ListStore;
@@ -52,7 +58,7 @@ export async function buildApp(opts: AppOptions) {
 /** Registers plugins and routes on an existing Fastify instance. */
 export async function configureApp(
   app: FastifyInstance,
-  { storage, store, lists, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
+  { storage, kv, importSource, store, lists, words, decks, adminPassword, adminHtml, adminFile, indexHtml, webRoot, corsOrigin = true }: AppOptions,
 ) {
   await app.register(cors, { origin: corsOrigin, methods: ['GET', 'PATCH', 'PUT'] });
 
@@ -60,6 +66,19 @@ export async function configureApp(
   deckRoutes(app, decks, words);
   progressRoutes(app, store);
   listRoutes(app, lists);
+  if (kv && importSource) {
+    const source = importSource, target = { kv, store, lists };
+    app.post('/api/admin/import', async (req, reply) => {
+      if (!adminPassword || !checkAdmin(req.headers.authorization, adminPassword)) {
+        return reply.code(401).send({ error: 'Wrong admin password' });
+      }
+      try {
+        return await importAll(source, target);
+      } catch (err) {
+        return reply.code(502).send({ error: `Old storage not readable: ${(err as Error).message}` });
+      }
+    });
+  }
   wordRoutes(app, words, adminPassword);
 
   app.get('/admin', async (_req, reply) => {
